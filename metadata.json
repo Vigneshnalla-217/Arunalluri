@@ -1,0 +1,8 @@
+{
+  "name": "Arun Alluri, Advocate — High Court for the State of Telangana",
+  "description": "Official practice website of Arun Alluri, Advocate (TS/2834/2026), practising before the High Court for the State of Telangana and courts across Telangana and Andhra Pradesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "entities": {
+    "GalleryPhoto": {
+      "title": "GalleryPhoto",
+      "description": "Public website gallery photograph managed by authorized chamber administrators.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Chamber", "High Court", "Consultations", "Updates"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "createdDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "caption",
+        "category",
+        "imageUrl",
+        "createdDate",
+        "authorUid",
+        "serverUpdatedAt"
+      ]
+    },
+    "HiddenGalleryPhoto": {
+      "title": "HiddenGalleryPhoto",
+      "description": "Marker hiding a built-in default gallery photograph from public view.",
+      "type": "object",
+      "properties": {
+        "photoId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hiddenByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["photoId", "hiddenByUid", "serverUpdatedAt"]
+    },
+    "SiteArticle": {
+      "title": "SiteArticle",
+      "description": "Legal insight explainer published or updated by an authorized chamber administrator.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "categoryEn": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "categoryTe": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "titleTe": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "summaryEn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "summaryTe": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "bodyEn": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 8000
+        },
+        "bodyTe": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "publishedLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "categoryEn",
+        "titleEn",
+        "summaryEn",
+        "bodyEn",
+        "publishedLabel",
+        "readTime",
+        "authorUid",
+        "serverUpdatedAt"
+      ]
+    },
+    "SiteFaq": {
+      "title": "SiteFaq",
+      "description": "Chamber FAQ entry managed by an authorized administrator.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "areaTitleEn": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "questionEn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "questionTe": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "answerEn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "answerTe": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "areaTitleEn",
+        "questionEn",
+        "answerEn",
+        "authorUid",
+        "serverUpdatedAt"
+      ]
+    },
+    "ConsultationEnquiry": {
+      "title": "ConsultationEnquiry",
+      "description": "Server-managed consultation request submitted by visitors (inaccessible directly from client SDK).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "referenceCode": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "phoneNormalized": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "matterId": { "type": "string", "maxLength": 80 },
+        "matterLabel": { "type": "string", "maxLength": 120 },
+        "modeId": { "type": "string", "maxLength": 80 },
+        "modeLabel": { "type": "string", "maxLength": 120 },
+        "preferredTimeId": { "type": "string", "maxLength": 80 },
+        "preferredTimeLabel": { "type": "string", "maxLength": 120 },
+        "preferredDate": { "type": "string", "maxLength": 20 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "reminderOptIn": { "type": "boolean" },
+        "consentAccepted": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "scheduled", "closed"]
+        },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "referenceCode", "name", "phone", "matterId", "modeId", "preferredTimeId", "status", "createdAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Immutable administrative audit log entry (no administrator emails stored or exposed).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "target": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "serverCreatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "actorUid",
+        "action",
+        "target",
+        "createdDate",
+        "serverCreatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/gallery_photos/{photoId}": {
+      "schema": { "$ref": "#/entities/GalleryPhoto" },
+      "description": "Gallery photographs readable by public visitors and writable only by users with admin custom claim."
+    },
+    "/gallery_hidden/{photoId}": {
+      "schema": { "$ref": "#/entities/HiddenGalleryPhoto" },
+      "description": "Hidden default gallery item markers readable by public visitors and writable only by users with admin custom claim."
+    },
+    "/site_articles/{articleId}": {
+      "schema": { "$ref": "#/entities/SiteArticle" },
+      "description": "Published legal articles readable publicly and managed only by users with admin custom claim."
+    },
+    "/site_faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/SiteFaq" },
+      "description": "Published FAQs readable publicly and managed only by users with admin custom claim."
+    },
+    "/consultations/{enquiryId}": {
+      "schema": { "$ref": "#/entities/ConsultationEnquiry" },
+      "description": "Consultation requests written and read exclusively by server-side Admin SDK routes."
+    },
+    "/admin_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminActivityLog" },
+      "description": "Append-only audit trail readable and creatable solely by users with admin custom claim."
+    }
+  }
+}

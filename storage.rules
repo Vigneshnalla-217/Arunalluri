@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.admin == true;
+    }
+
+    match /gallery/{photoId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isAuthorizedAdmin() &&
+        photoId.size() >= 1 && photoId.size() <= 128 &&
+        photoId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        fileName.size() >= 1 && fileName.size() <= 180 &&
+        request.resource != null &&
+        request.resource.size < 8 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+      allow delete: if isAuthorizedAdmin() &&
+        photoId.size() >= 1 && photoId.size() <= 128 &&
+        photoId.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

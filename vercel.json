@@ -1,0 +1,63 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.ts": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/((?!api/).*)",
+      "headers": [
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/admin/gallery/upload",
+      "destination": "/api/admin/gallery?action=upload"
+    },
+    {
+      "source": "/api/admin/gallery/reset",
+      "destination": "/api/admin/gallery?action=reset"
+    },
+    {
+      "source": "/api/admin/gallery/:id",
+      "destination": "/api/admin/gallery?id=:id"
+    },
+    {
+      "source": "/api/admin/enquiries/:id",
+      "destination": "/api/admin/enquiries?id=:id"
+    },
+    {
+      "source": "/api/admin/articles",
+      "destination": "/api/admin/content?kind=articles"
+    },
+    {
+      "source": "/api/admin/articles/:slug",
+      "destination": "/api/admin/content?kind=articles&id=:slug"
+    },
+    {
+      "source": "/api/admin/faqs",
+      "destination": "/api/admin/content?kind=faqs"
+    },
+    {
+      "source": "/api/admin/faqs/:id",
+      "destination": "/api/admin/content?kind=faqs&id=:id"
+    },
+    {
+      "source": "/api/admin/activity",
+      "destination": "/api/admin/overview"
+    },
+    {
+      "source": "/((?!api/.*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

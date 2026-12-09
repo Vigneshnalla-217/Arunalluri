@@ -1,0 +1,734 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  CalendarPlus,
+  CheckCircle2,
+  CheckSquare,
+  MessageCircle,
+} from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { ADVOCATE_PROFILE, CONSULTATION_MODES, PRACTICE_AREAS } from '../data/advocateData';
+import { isValidIndianPhone, pickText, sanitizeInput, sanitizePhone } from '../utils/sanitize';
+
+interface FormErrors {
+  name?: string;
+  phone?: string;
+  email?: string;
+  description?: string;
+  consent?: string;
+}
+
+function getNextBusinessDateIso(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  if (d.getDay() === 0) {
+    d.setDate(d.getDate() + 1);
+  }
+  return d.toISOString().slice(0, 10);
+}
+
+function escapeIcsText(value: string): string {
+  return value
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r?\n/g, '\\n');
+}
+
+function toUtcIcsTimestamp(dateIso: string, istHour: number, istMinute: number): string {
+  const [y, m, day] = dateIso.split('-').map(Number);
+  // Convert Asia/Kolkata (UTC+05:30) wall time into UTC Date cleanly
+  const utcMs = Date.UTC(y, (m || 1) - 1, day || 1, istHour, istMinute) - 330 * 60 * 1000;
+  const d = new Date(utcMs);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(
+    d.getUTCHours()
+  )}${pad(d.getUTCMinutes())}00Z`;
+}
+
+export const BookingForm: React.FC = () => {
+  const { lang, bookingPrefill, setBookingPrefill } = useApp();
+
+  const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const defaultDateIso = useMemo(() => getNextBusinessDateIso(), []);
+
+  const [step, setStep] = useState<1 | 2>(1);
+  const [matterType, setMatterType] = useState('criminal');
+  const [consultationMode, setConsultationMode] = useState('chamber');
+  const [preferredDate, setPreferredDate] = useState(defaultDateIso);
+  const [preferredTime, setPreferredTime] = useState('evening');
+
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [description, setDescription] = useState('');
+  const [reminderOptIn, setReminderOptIn] = useState(true);
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const inFlightRef = useRef(false);
+
+  const [submittedSummary, setSubmittedSummary] = useState<{
+    referenceCode: string;
+    name: string;
+    phone: string;
+    email?: string;
+    matterId: string;
+    matterLabel: string;
+    modeLabel: string;
+    preferredDate: string;
+    preferredTimeId: string;
+    preferredTimeLabel: string;
+    description: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (bookingPrefill) {
+      if (bookingPrefill.matterType) {
+        setMatterType(bookingPrefill.matterType);
+      }
+      if (bookingPrefill.description) {
+        setDescription(bookingPrefill.description);
+      }
+      setStep(1);
+      setBookingPrefill(null);
+    }
+  }, [bookingPrefill, setBookingPrefill]);
+
+  const timeSlots = [
+    {
+      id: 'morning',
+      startHour: 9,
+      startMinute: 30,
+      endHour: 10,
+      endMinute: 15,
+      label: { en: 'Morning · 9:00 AM – 10:15 AM (Before Court)', te: 'ఉదయం · 9:00 – 10:15 (కోర్టుకు ముందు)' },
+    },
+    {
+      id: 'afternoon',
+      startHour: 13,
+      startMinute: 30,
+      endHour: 14,
+      endMinute: 15,
+      label: { en: 'Afternoon · 1:30 PM – 2:30 PM (Recess Call)', te: 'మధ్యాహ్నం · 1:30 – 2:30 (విరామ సమయం)' },
+    },
+    {
+      id: 'evening',
+      startHour: 17,
+      startMinute: 30,
+      endHour: 18,
+      endMinute: 15,
+      label: { en: 'Evening · 5:30 PM – 8:00 PM (Saroor Nagar Chambers)', te: 'సాయంత్రం · 5:30 – 8:00 (సరూర్‌నగర్ ఛాంబర్)' },
+    },
+  ];
+
+  const handleDownloadCalendarInvite = () => {
+    if (!submittedSummary) return;
+    const slot =
+      timeSlots.find((s) => s.id === submittedSummary.preferredTimeId) ?? timeSlots[2];
+    const dateIso = submittedSummary.preferredDate || defaultDateIso;
+    const dtStart = toUtcIcsTimestamp(dateIso, slot.startHour, slot.startMinute);
+    const dtEnd = toUtcIcsTimestamp(dateIso, slot.endHour, slot.endMinute);
+    const nowStamp = `${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
+
+    const summary = `Consultation Request (${submittedSummary.referenceCode}) - Advocate Arun Alluri`;
+    const location = pickText(ADVOCATE_PROFILE.officeAddress, 'en');
+    const desc = [
+      `Reference ID: ${submittedSummary.referenceCode}`,
+      `Matter: ${submittedSummary.matterLabel}`,
+      `Mode: ${submittedSummary.modeLabel}`,
+      `Requested Window: ${submittedSummary.preferredTimeLabel}`,
+      `Chambers Phone / WhatsApp: +91 ${ADVOCATE_PROFILE.phoneDisplay}`,
+      `Note: Appointment is subject to confirmation by chambers.`,
+    ].join('\n');
+
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Arun Alluri Advocate//Consultation Request//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:${submittedSummary.referenceCode}@arunalluri.in`,
+      `DTSTAMP:${nowStamp}`,
+      `DTSTART:${dtStart}`,
+      `DTEND:${dtEnd}`,
+      `SUMMARY:${escapeIcsText(summary)}`,
+      `LOCATION:${escapeIcsText(location)}`,
+      `DESCRIPTION:${escapeIcsText(desc)}`,
+      'STATUS:TENTATIVE',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${submittedSummary.referenceCode}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (inFlightRef.current || isSubmitting) return;
+    setSubmitError(null);
+
+    const cleanName = sanitizeInput(name, 80);
+    const cleanPhone = sanitizePhone(phone);
+    const cleanEmail = sanitizeInput(email, 120);
+    const cleanDesc = sanitizeInput(description, 600);
+
+    const nextErrors: FormErrors = {};
+    if (cleanName.length < 2) {
+      nextErrors.name =
+        lang === 'te' ? 'దయచేసి మీ పూర్తి పేరును వ్రాయండి.' : 'Please enter your full name.';
+    }
+    if (!isValidIndianPhone(cleanPhone)) {
+      nextErrors.phone =
+        lang === 'te'
+          ? 'దయచేసి చెల్లుబాటు అయ్యే 10 అంకెల మొబైల్ నంబర్ వ్రాయండి.'
+          : 'Please enter a valid 10-digit Indian mobile number.';
+    }
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      nextErrors.email =
+        lang === 'te' ? 'దయచేసి సరైన ఇమెయిల్ చిరునామా వ్రాయండి.' : 'Please enter a valid email address.';
+    }
+    if (cleanDesc.length < 10) {
+      nextErrors.description =
+        lang === 'te'
+          ? 'దయచేసి మీ విషయాన్ని కనీసం 10 అక్షరాలలో క్లుప్తంగా వివరించండి.'
+          : 'Please provide a brief factual summary (at least 10 characters).';
+    }
+    if (!consentAccepted) {
+      nextErrors.consent =
+        lang === 'te'
+          ? 'దయచేసి గోప్యతా మరియు సంప్రదింపు నిబంధనను అంగీకరించండి.'
+          : 'Please accept the privacy and non-confidentiality notice.';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
+
+    const matchedArea = PRACTICE_AREAS.find((a) => a.id === matterType);
+    const matterLabel = matchedArea
+      ? pickText(matchedArea.title, lang)
+      : lang === 'te'
+        ? 'ఇతర న్యాయ విషయం'
+        : 'Other Legal Matter';
+    const modeObj = CONSULTATION_MODES.find((m) => m.id === consultationMode) ?? CONSULTATION_MODES[0];
+    const timeObj = timeSlots.find((t) => t.id === preferredTime) ?? timeSlots[2];
+    const validDate = preferredDate && preferredDate >= todayIso ? preferredDate : defaultDateIso;
+    const combinedWindowLabel = `${validDate} · ${pickText(timeObj.label, lang)}`;
+
+    inFlightRef.current = true;
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/consultations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          phone: cleanPhone,
+          email: cleanEmail || undefined,
+          matterId: matterType,
+          matterLabel,
+          modeId: modeObj.id,
+          modeLabel: pickText(modeObj.label, lang),
+          preferredTimeId: timeObj.id,
+          preferredTimeLabel: combinedWindowLabel,
+          description: cleanDesc,
+          reminderOptIn,
+          consentAccepted,
+        }),
+      });
+
+      const payload = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        referenceCode?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !payload.ok || !payload.referenceCode) {
+        throw new Error(
+          payload.error ||
+            'Unable to save consultation request right now. Please try again or call +91 8790274174.'
+        );
+      }
+
+      setSubmittedSummary({
+        referenceCode: payload.referenceCode,
+        name: cleanName,
+        phone: cleanPhone,
+        email: cleanEmail || undefined,
+        matterId: matterType,
+        matterLabel,
+        modeLabel: pickText(modeObj.label, lang),
+        preferredDate: validDate,
+        preferredTimeId: timeObj.id,
+        preferredTimeLabel: combinedWindowLabel,
+        description: cleanDesc,
+      });
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Failed to submit consultation request. Please call +91 8790274174 directly.'
+      );
+    } finally {
+      inFlightRef.current = false;
+      setIsSubmitting(false);
+    }
+  };
+
+  if (submittedSummary) {
+    const matchedArea = PRACTICE_AREAS.find((a) => a.id === submittedSummary.matterId);
+    const whatsappMessage = encodeURIComponent(
+      `Consultation Request (${submittedSummary.referenceCode}) — ${submittedSummary.name} (${submittedSummary.phone})\nMatter: ${submittedSummary.matterLabel}\nMode: ${submittedSummary.modeLabel}\nRequested Slot: ${submittedSummary.preferredTimeLabel}\nSummary: ${submittedSummary.description}`
+    );
+
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="bg-white dark:bg-[#16283A] border border-[#D9B25F] rounded-lg p-4 sm:p-8 space-y-6"
+      >
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="w-6 h-6 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
+          <div>
+            <p className="font-mono-tabular text-xs font-semibold text-[#8A6518] dark:text-[#D9B25F]">
+              {lang === 'te' ? 'రిఫరెన్స్ సంఖ్య' : 'Reference ID'}: {submittedSummary.referenceCode}
+            </p>
+            <h3 className="font-serif-display text-2xl font-semibold text-[#0F1B26] dark:text-white mt-0.5">
+              {lang === 'te'
+                ? 'సంప్రదింపు అభ్యర్థన నమోదు చేయబడింది'
+                : 'Consultation Request Recorded'}
+            </h3>
+            <p className="text-sm text-[#334454] dark:text-slate-300 mt-1 leading-relaxed">
+              {lang === 'te'
+                ? 'మీ అభ్యర్థన ఛాంబర్ డెస్క్‌లో భద్రపరచబడింది. పై రిఫరెన్స్ సంఖ్యను ఉపయోగించి ఎప్పుడైనా స్థితిని తనిఖీ చేయవచ్చు. ఛాంబర్ నుండి నిర్ధారణ అందిన తర్వాత అపాయింట్‌మెంట్ ఖరారవుతుంది.'
+                : 'Your enquiry is saved with chambers under the reference ID above — save it to check your status anytime. An appointment is confirmed upon response from chambers.'}
+            </p>
+          </div>
+        </div>
+
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-md bg-[#F3F5F6] dark:bg-[#0F1B26] border border-[#E2E7EC] dark:border-[#23394F] text-sm">
+          <div>
+            <dt className="text-xs text-[#526475] dark:text-slate-400">
+              {lang === 'te' ? 'పేరు & ఫోన్' : 'Name & Phone'}
+            </dt>
+            <dd className="font-medium text-[#0F1B26] dark:text-white mt-0.5">
+              {submittedSummary.name} · <span className="font-mono-tabular">{submittedSummary.phone}</span>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-[#526475] dark:text-slate-400">
+              {lang === 'te' ? 'న్యాయ విభాగం' : 'Matter Category'}
+            </dt>
+            <dd className="font-medium text-[#0F1B26] dark:text-white mt-0.5">
+              {submittedSummary.matterLabel}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-[#526475] dark:text-slate-400">
+              {lang === 'te' ? 'సంప్రదింపు విధానం' : 'Consultation Mode'}
+            </dt>
+            <dd className="font-medium text-[#0F1B26] dark:text-white mt-0.5">
+              {submittedSummary.modeLabel}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-[#526475] dark:text-slate-400">
+              {lang === 'te' ? 'తేదీ & సమయం' : 'Preferred Date & Window'}
+            </dt>
+            <dd className="font-medium text-[#0F1B26] dark:text-white mt-0.5">
+              {submittedSummary.preferredTimeLabel}
+            </dd>
+          </div>
+        </dl>
+
+        {matchedArea && (
+          <div className="p-4 rounded-md bg-[#F3F5F6] dark:bg-[#0F1B26] border border-[#E2E7EC] dark:border-[#23394F] space-y-2.5">
+            <p className="text-xs font-semibold text-[#8A6518] dark:text-[#D9B25F]">
+              {lang === 'te'
+                ? 'మీ సంప్రదింపునకు సిద్ధం చేసుకోవాల్సిన పత్రాలు'
+                : 'Recommended Documents to Keep Ready'}
+            </p>
+            <ul className="space-y-1.5 text-xs sm:text-sm text-[#334454] dark:text-slate-200">
+              {matchedArea.documentsToBring.map((doc, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <CheckSquare className="w-4 h-4 text-[#8A6518] dark:text-[#D9B25F] shrink-0 mt-0.5" />
+                  <span>{pickText(doc, lang)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+          <button
+            type="button"
+            onClick={handleDownloadCalendarInvite}
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-[#0F1B26] dark:border-[#D9B25F] text-sm font-semibold text-[#0F1B26] dark:text-[#D9B25F] hover:bg-[#0F1B26] hover:text-white dark:hover:bg-[#D9B25F] dark:hover:text-[#0F1B26] transition-colors cursor-pointer"
+          >
+            <CalendarPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{lang === 'te' ? 'క్యాలెండర్ ఆహ్వానం (.ics)' : 'Add to Calendar (.ics)'}</span>
+          </button>
+
+          <a
+            href={`${ADVOCATE_PROFILE.whatsappHref}?text=${whatsappMessage}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold hover:bg-[#16283A] transition-colors"
+          >
+            <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{lang === 'te' ? 'వాట్సాప్ ద్వారా పంపండి' : 'Send Request on WhatsApp'}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSubmittedSummary(null);
+              setStep(1);
+            }}
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-sm font-medium text-[#334454] dark:text-slate-200 hover:bg-[#F3F5F6] dark:hover:bg-[#0F1B26] cursor-pointer"
+          >
+            {lang === 'te' ? 'కొత్త అభ్యర్థన' : 'Submit Another Request'}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={(e) => void handleSubmit(e)}
+      noValidate
+      className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-8 space-y-6"
+    >
+      {/* 2-Step Progress Header */}
+      <div className="grid grid-cols-2 gap-3 border-b border-[#E2E7EC] dark:border-[#23394F] pb-4 text-xs font-semibold">
+        <button
+          type="button"
+          onClick={() => setStep(1)}
+          className={`text-left pb-2 border-b-2 transition-colors cursor-pointer ${
+            step === 1
+              ? 'border-[#D9B25F] text-[#0F1B26] dark:text-white'
+              : 'border-transparent text-[#526475] dark:text-slate-400'
+          }`}
+        >
+          {lang === 'te' ? '01. విభాగం, విధానం & సమయం' : '01. Matter, Mode & Time'}
+        </button>
+        <button
+          type="button"
+          onClick={() => setStep(2)}
+          className={`text-left pb-2 border-b-2 transition-colors cursor-pointer ${
+            step === 2
+              ? 'border-[#D9B25F] text-[#0F1B26] dark:text-white'
+              : 'border-transparent text-[#526475] dark:text-slate-400'
+          }`}
+        >
+          {lang === 'te' ? '02. సంప్రదింపు వివరాలు & సారాంశం' : '02. Details & Submit'}
+        </button>
+      </div>
+
+      {step === 1 ? (
+        <div className="space-y-5">
+          <div>
+            <label
+              htmlFor="booking-matter"
+              className="block text-sm font-semibold text-[#0F1B26] dark:text-white mb-1.5"
+            >
+              {lang === 'te' ? 'న్యాయ విభాగం' : 'Matter Category'}
+            </label>
+            <select
+              id="booking-matter"
+              value={matterType}
+              onChange={(e) => setMatterType(e.target.value)}
+              className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3.5 py-2.5 text-sm text-[#0F1B26] dark:text-white focus:border-[#D9B25F] focus:outline-none"
+            >
+              {PRACTICE_AREAS.map((area) => (
+                <option key={area.id} value={area.id}>
+                  {area.indexLabel}. {pickText(area.title, lang)}
+                </option>
+              ))}
+              <option value="other">{lang === 'te' ? 'ఇతర న్యాయ విషయం' : 'Other Legal Matter'}</option>
+            </select>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-[#0F1B26] dark:text-white mb-2">
+              {lang === 'te' ? 'సంప్రదింపు విధానం' : 'Preferred Consultation Mode'}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {CONSULTATION_MODES.map((mode) => {
+                const active = consultationMode === mode.id;
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    onClick={() => setConsultationMode(mode.id)}
+                    className={`p-3 rounded-md border text-left text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[#D9B25F] bg-[#0F1B26] text-white dark:bg-[#D9B25F] dark:text-[#0F1B26]'
+                        : 'border-[#E2E7EC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-[#0F1B26] dark:text-slate-200'
+                    }`}
+                  >
+                    {pickText(mode.label, lang)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="booking-date"
+                className="block text-sm font-semibold text-[#0F1B26] dark:text-white mb-1.5"
+              >
+                {lang === 'te' ? 'కోరిన తేదీ' : 'Preferred Date'}
+              </label>
+              <input
+                id="booking-date"
+                type="date"
+                min={todayIso}
+                value={preferredDate}
+                onChange={(e) => setPreferredDate(e.target.value)}
+                className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3.5 py-2.5 text-sm font-mono-tabular text-[#0F1B26] dark:text-white focus:border-[#D9B25F] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="booking-time"
+                className="block text-sm font-semibold text-[#0F1B26] dark:text-white mb-1.5"
+              >
+                {lang === 'te' ? 'అనుకూల సమయం' : 'Preferred Time Window'}
+              </label>
+              <select
+                id="booking-time"
+                value={preferredTime}
+                onChange={(e) => setPreferredTime(e.target.value)}
+                className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3.5 py-2.5 text-sm text-[#0F1B26] dark:text-white focus:border-[#D9B25F] focus:outline-none"
+              >
+                {timeSlots.map((slot) => (
+                  <option key={slot.id} value={slot.id}>
+                    {pickText(slot.label, lang)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#E2E7EC] dark:border-[#23394F]">
+            <p className="text-xs text-[#526475] dark:text-slate-400">
+              {lang === 'te'
+                ? 'ఛాంబర్ నుండి నిర్ధారణ అందిన తర్వాత అపాయింట్‌మెంట్ సమయం ఖరారు చేయబడుతుంది.'
+                : 'Chamber slots are confirmed directly upon review of your request.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => setStep(2)}
+              className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold hover:bg-[#16283A] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center shrink-0"
+            >
+              <span>{lang === 'te' ? 'తదుపరి: వివరాలు వ్రాయండి' : 'Continue to Step 2'}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="booking-name"
+                className="block text-sm font-semibold text-[#0F1B26] dark:text-white mb-1.5"
+              >
+                {lang === 'te' ? 'పూర్తి పేరు *' : 'Full Name *'}
+              </label>
+              <input
+                id="booking-name"
+                type="text"
+                required
+                maxLength={80}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                aria-invalid={Boolean(errors.name)}
+                placeholder={lang === 'te' ? 'మీ పేరు' : 'Enter your full name'}
+                className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3.5 py-2.5 text-sm text-[#0F1B26] dark:text-white placeholder:text-slate-400 focus:border-[#D9B25F] focus:outline-none"
+              />
+              {errors.name && (
+                <p className="mt-1.5 text-xs text-[#9E1C20] dark:text-red-400 font-medium">
+                  {errors.name}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="booking-phone"
+                className="block text-sm font-semibold text-[#0F1B26] dark:text-white mb-1.5"
+              >
+                {lang === 'te' ? 'ఫోన్ / వాట్సాప్ నంబర్ *' : 'Phone / WhatsApp *'}
+              </label>
+              <input
+                id="booking-phone"
+                type="tel"
+                required
+                maxLength={20}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                aria-invalid={Boolean(errors.phone)}
+                placeholder="98XXXXXXXX"
+                className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3.5 py-2.5 text-sm font-mono-tabular text-[#0F1B26] dark:text-white placeholder:text-slate-400 focus:border-[#D9B25F] focus:outline-none"
+              />
+              {errors.phone && (
+                <p className="mt-1.5 text-xs text-[#9E1C20] dark:text-red-400 font-medium">
+                  {errors.phone}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="booking-email"
+              className="block text-sm font-semibold text-[#0F1B26] dark:text-white mb-1.5"
+            >
+              {lang === 'te' ? 'ఇమెయిల్ (ఐచ్ఛికం)' : 'Email Address (Optional)'}
+            </label>
+            <input
+              id="booking-email"
+              type="email"
+              maxLength={120}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={Boolean(errors.email)}
+              placeholder="name@example.com"
+              className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3.5 py-2.5 text-sm text-[#0F1B26] dark:text-white placeholder:text-slate-400 focus:border-[#D9B25F] focus:outline-none"
+            />
+            {errors.email && (
+              <p className="mt-1.5 text-xs text-[#9E1C20] dark:text-red-400 font-medium">
+                {errors.email}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="booking-description"
+              className="block text-sm font-semibold text-[#0F1B26] dark:text-white mb-1.5"
+            >
+              {lang === 'te' ? 'వాస్తవ సారాంశం *' : 'Brief Factual Summary *'}
+            </label>
+            <textarea
+              id="booking-description"
+              rows={3}
+              required
+              maxLength={600}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              aria-invalid={Boolean(errors.description)}
+              placeholder={
+                lang === 'te'
+                  ? 'కోర్టు లేదా పోలీస్ స్టేషన్ పేరు, నోటీసు తేదీ, మరియు క్లుప్త వివరాలు వ్రాయండి. దయచేసి రహస్య పత్రాలు పంచుకోవద్దు.'
+                  : 'Briefly state the court/authority, date of notice/order, and core facts. Do not include confidential documents here.'
+              }
+              className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3.5 py-2.5 text-sm text-[#0F1B26] dark:text-white placeholder:text-slate-400 focus:border-[#D9B25F] focus:outline-none"
+            />
+            {errors.description && (
+              <p className="mt-1.5 text-xs text-[#9E1C20] dark:text-red-400 font-medium">
+                {errors.description}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-2.5">
+            <div className="flex items-start gap-2.5">
+              <input
+                id="booking-reminder"
+                type="checkbox"
+                checked={reminderOptIn}
+                onChange={(e) => setReminderOptIn(e.target.checked)}
+                className="mt-1 h-4 w-4 rounded border-[#CBD4DC] text-[#0F1B26] focus:ring-[#D9B25F]"
+              />
+              <label htmlFor="booking-reminder" className="text-xs sm:text-sm text-[#334454] dark:text-slate-300">
+                {lang === 'te'
+                  ? 'అపాయింట్‌మెంట్ మరియు విచారణ తేదీ రిమైండర్‌లను స్వీకరించడానికి అంగీకరిస్తున్నాను.'
+                  : 'Opt in to appointment & hearing date reminders via SMS / WhatsApp.'}
+              </label>
+            </div>
+
+            <div className="flex items-start gap-2.5">
+              <input
+                id="booking-consent"
+                type="checkbox"
+                checked={consentAccepted}
+                onChange={(e) => setConsentAccepted(e.target.checked)}
+                aria-invalid={Boolean(errors.consent)}
+                className="mt-1 h-4 w-4 rounded border-[#CBD4DC] text-[#0F1B26] focus:ring-[#D9B25F]"
+              />
+              <label htmlFor="booking-consent" className="text-xs sm:text-sm text-[#334454] dark:text-slate-300">
+                {lang === 'te'
+                  ? 'ఈ ఫారమ్ సమర్పించడం వల్ల న్యాయవాది-క్లయింట్ సంబంధం ఏర్పడదని మరియు రహస్య పత్రాలను ఇక్కడ పంచుకోకూడదని నేను అర్థం చేసుకున్నాను. *'
+                  : 'I understand submitting this request does not establish an advocate-client relationship, and I have not attached confidential documents. *'}
+              </label>
+            </div>
+            {errors.consent && (
+              <p className="text-xs text-[#9E1C20] dark:text-red-400 font-medium">
+                {errors.consent}
+              </p>
+            )}
+          </div>
+
+          {submitError && (
+            <div
+              role="alert"
+              className="p-3 rounded-md bg-[#FFF8F6] dark:bg-[#2B1717] border border-[#9E1C20]/40 text-xs text-[#7F1D1D] dark:text-red-200 flex items-start gap-2"
+            >
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{submitError}</span>
+            </div>
+          )}
+
+          <div className="pt-2 border-t border-[#E2E7EC] dark:border-[#23394F] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              disabled={isSubmitting}
+              className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start gap-1.5 text-sm font-medium text-[#334454] dark:text-slate-300 hover:underline cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>{lang === 'te' ? 'దశ 1 కు వెళ్లండి' : 'Back to Step 1'}</span>
+            </button>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-5 sm:px-6 py-3 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold hover:bg-[#16283A] dark:hover:bg-[#e3be6d] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center shrink-0 disabled:opacity-50"
+            >
+              {isSubmitting
+                ? lang === 'te'
+                  ? 'నమోదు అవుతోంది...'
+                  : 'Submitting...'
+                : lang === 'te'
+                  ? 'సంప్రదింపు అభ్యర్థన పంపండి'
+                  : 'Submit Consultation Request'}
+            </button>
+          </div>
+        </div>
+      )}
+    </form>
+  );
+};

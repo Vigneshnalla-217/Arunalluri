@@ -1,0 +1,204 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.admin == true;
+    }
+
+    function isValidGalleryPhoto(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'caption', 'category', 'imageUrl',
+          'createdDate', 'authorUid', 'serverUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'caption', 'category', 'imageUrl',
+          'storagePath', 'alt', 'createdDate', 'authorUid', 'serverUpdatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.caption is string && data.caption.size() <= 400 &&
+        data.category in ['Chamber', 'High Court', 'Consultations', 'Updates'] &&
+        data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 2048 &&
+        (!('storagePath' in data) || (data.storagePath is string && data.storagePath.size() <= 300)) &&
+        (!('alt' in data) || (data.alt is string && data.alt.size() <= 180)) &&
+        data.createdDate is string && data.createdDate.size() >= 4 && data.createdDate.size() <= 20 &&
+        data.authorUid is string && data.authorUid == request.auth.uid &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidHiddenGalleryItem(data) {
+      return data.keys().hasAll(['photoId', 'hiddenByUid', 'serverUpdatedAt']) &&
+        data.keys().hasOnly(['photoId', 'hiddenByUid', 'serverUpdatedAt']) &&
+        isValidId(data.photoId) &&
+        data.hiddenByUid is string && data.hiddenByUid == request.auth.uid &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidSiteArticle(data) {
+      return data.keys().hasAll([
+          'slug', 'categoryEn', 'titleEn', 'summaryEn', 'bodyEn',
+          'publishedLabel', 'readTime', 'authorUid', 'serverUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug', 'categoryEn', 'categoryTe', 'titleEn', 'titleTe',
+          'summaryEn', 'summaryTe', 'bodyEn', 'bodyTe',
+          'publishedLabel', 'readTime', 'authorUid', 'serverUpdatedAt'
+        ]) &&
+        data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 120 && data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.categoryEn is string && data.categoryEn.size() >= 1 && data.categoryEn.size() <= 80 &&
+        (!('categoryTe' in data) || (data.categoryTe is string && data.categoryTe.size() <= 120)) &&
+        data.titleEn is string && data.titleEn.size() >= 2 && data.titleEn.size() <= 180 &&
+        (!('titleTe' in data) || (data.titleTe is string && data.titleTe.size() <= 240)) &&
+        data.summaryEn is string && data.summaryEn.size() >= 5 && data.summaryEn.size() <= 600 &&
+        (!('summaryTe' in data) || (data.summaryTe is string && data.summaryTe.size() <= 800)) &&
+        data.bodyEn is string && data.bodyEn.size() >= 10 && data.bodyEn.size() <= 8000 &&
+        (!('bodyTe' in data) || (data.bodyTe is string && data.bodyTe.size() <= 10000)) &&
+        data.publishedLabel is string && data.publishedLabel.size() >= 1 && data.publishedLabel.size() <= 40 &&
+        data.readTime is string && data.readTime.size() >= 1 && data.readTime.size() <= 40 &&
+        data.authorUid is string && data.authorUid == request.auth.uid &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidSiteFaq(data) {
+      return data.keys().hasAll([
+          'id', 'areaTitleEn', 'questionEn', 'answerEn',
+          'authorUid', 'serverUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'areaTitleEn', 'questionEn', 'questionTe', 'answerEn', 'answerTe',
+          'authorUid', 'serverUpdatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.areaTitleEn is string && data.areaTitleEn.size() >= 1 && data.areaTitleEn.size() <= 120 &&
+        data.questionEn is string && data.questionEn.size() >= 5 && data.questionEn.size() <= 300 &&
+        (!('questionTe' in data) || (data.questionTe is string && data.questionTe.size() <= 400)) &&
+        data.answerEn is string && data.answerEn.size() >= 5 && data.answerEn.size() <= 1500 &&
+        (!('answerTe' in data) || (data.answerTe is string && data.answerTe.size() <= 2000)) &&
+        data.authorUid is string && data.authorUid == request.auth.uid &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidAdminLog(data) {
+      return data.keys().hasAll([
+          'id', 'actorUid', 'action', 'target', 'createdDate', 'serverCreatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'actorUid', 'action', 'target', 'detail', 'createdDate', 'serverCreatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.actorUid is string && data.actorUid == request.auth.uid &&
+        data.action is string && data.action.size() >= 2 && data.action.size() <= 120 &&
+        data.target is string && data.target.size() >= 1 && data.target.size() <= 200 &&
+        (!('detail' in data) || (data.detail is string && data.detail.size() <= 400)) &&
+        data.createdDate is string && data.createdDate.size() >= 4 && data.createdDate.size() <= 40 &&
+        data.serverCreatedAt == request.time;
+    }
+
+    match /gallery_photos/{photoId} {
+      allow get: if isValidId(photoId);
+      allow list: if true;
+      allow create: if isValidId(photoId) &&
+        isAuthorizedAdmin() &&
+        isValidGalleryPhoto(incoming()) &&
+        incoming().id == photoId;
+      allow update: if isValidId(photoId) &&
+        isAuthorizedAdmin() &&
+        isValidGalleryPhoto(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdDate == existing().createdDate &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'caption', 'category', 'imageUrl', 'storagePath',
+          'alt', 'authorUid', 'serverUpdatedAt'
+        ]);
+      allow delete: if isValidId(photoId) && isAuthorizedAdmin();
+    }
+
+    match /gallery_hidden/{photoId} {
+      allow get: if isValidId(photoId);
+      allow list: if true;
+      allow create, update: if isValidId(photoId) &&
+        isAuthorizedAdmin() &&
+        isValidHiddenGalleryItem(incoming()) &&
+        incoming().photoId == photoId;
+      allow delete: if isValidId(photoId) && isAuthorizedAdmin();
+    }
+
+    match /site_articles/{articleId} {
+      allow get: if isValidId(articleId);
+      allow list: if true;
+      allow create: if isValidId(articleId) &&
+        isAuthorizedAdmin() &&
+        isValidSiteArticle(incoming()) &&
+        incoming().slug == articleId;
+      allow update: if isValidId(articleId) &&
+        isAuthorizedAdmin() &&
+        isValidSiteArticle(incoming()) &&
+        incoming().slug == existing().slug &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'categoryEn', 'categoryTe', 'titleEn', 'titleTe',
+          'summaryEn', 'summaryTe', 'bodyEn', 'bodyTe',
+          'publishedLabel', 'readTime', 'authorUid', 'serverUpdatedAt'
+        ]);
+      allow delete: if isValidId(articleId) && isAuthorizedAdmin();
+    }
+
+    match /site_faqs/{faqId} {
+      allow get: if isValidId(faqId);
+      allow list: if true;
+      allow create: if isValidId(faqId) &&
+        isAuthorizedAdmin() &&
+        isValidSiteFaq(incoming()) &&
+        incoming().id == faqId;
+      allow update: if isValidId(faqId) &&
+        isAuthorizedAdmin() &&
+        isValidSiteFaq(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'areaTitleEn', 'questionEn', 'questionTe', 'answerEn', 'answerTe',
+          'authorUid', 'serverUpdatedAt'
+        ]);
+      allow delete: if isValidId(faqId) && isAuthorizedAdmin();
+    }
+
+    match /consultations/{enquiryId} {
+      allow read, write: if false;
+    }
+
+    match /rate_limits/{bucketKey} {
+      allow read, write: if false;
+    }
+
+    match /admin_logs/{logId} {
+      allow get: if isValidId(logId) && isAuthorizedAdmin();
+      allow list: if isAuthorizedAdmin();
+      allow create: if isValidId(logId) &&
+        isAuthorizedAdmin() &&
+        isValidAdminLog(incoming()) &&
+        incoming().id == logId;
+      allow update, delete: if false;
+    }
+  }
+}

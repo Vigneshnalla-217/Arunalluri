@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: "Playfair Display", "Noto Sans Telugu", Georgia, serif;
+    --font-sans: "Manrope", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #D9B25F;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Clean 1-Page Chamber Profile & Checklist @media print styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0F1B26 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  header,
+  footer,
+  [role="dialog"],
+  [role="region"][aria-label="Quick Contact Actions"] {
+    display: none !important;
+  }
+
+  body.print-chamber-only .print-hide-when-chamber {
+    display: none !important;
+  }
+
+  body.print-checklist-only .print-hide-when-checklist {
+    display: none !important;
+  }
+
+  body.print-brief-only .print-hide-when-brief {
+    display: none !important;
+  }
+
+  body.print-brief-only .consultation-brief-sheet {
+    display: block !important;
+    border: 1px solid #cbd4dc !important;
+    background: #ffffff !important;
+    color: #0F1B26 !important;
+  }
+
+  .print-surface {
+    border: 1px solid #cbd4dc !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0F1B26 !important;
+    break-inside: avoid;
+  }
+}
