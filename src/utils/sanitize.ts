@@ -1,4 +1,4 @@
-import { SITE_URL } from '../config/site';
+import { SITE_ALTERNATE_NAME, SITE_URL } from '../config/site';
 import { ADVOCATE_PROFILE } from '../data/advocateData';
 import { BilingualText, Language } from '../types/legal';
 
@@ -113,6 +113,7 @@ export function updateDocumentSeo({ title, description, path }: SeoConfig): void
         '@type': 'LegalService',
         '@id': `${origin}/#legalservice`,
         name: 'Arun Alluri, Advocate',
+        alternateName: SITE_ALTERNATE_NAME,
         url: origin,
         telephone: `+91-${ADVOCATE_PROFILE.phoneDisplay}`,
         email: ADVOCATE_PROFILE.email,
@@ -134,7 +135,9 @@ export function updateDocumentSeo({ title, description, path }: SeoConfig): void
         '@type': 'Attorney',
         '@id': `${origin}/#attorney`,
         name: 'Arun Alluri',
+        alternateName: SITE_ALTERNATE_NAME,
         jobTitle: 'Advocate',
+        url: origin,
         identifier: ADVOCATE_PROFILE.barNumber,
         worksFor: { '@id': `${origin}/#legalservice` },
         knowsLanguage: ['English', 'Telugu'],

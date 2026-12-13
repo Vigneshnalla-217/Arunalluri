@@ -4,6 +4,7 @@ import { PhotoGallerySection } from '../components/PhotoGallerySection';
 import { useApp } from '../context/AppContext';
 import { useFirebaseAuth } from '../context/FirebaseAuthContext';
 import { usePublicContent } from '../services/publicContentService';
+import { useAutoReveal } from '../hooks/useAutoReveal';
 import { pickText } from '../utils/sanitize';
 
 export const GalleryPage: React.FC = () => {
@@ -12,9 +13,10 @@ export const GalleryPage: React.FC = () => {
   const { articles } = usePublicContent();
 
   const latestUpdates = articles.slice(0, 3);
+  const revealRef = useAutoReveal(`${lang}-${latestUpdates.length}`);
 
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0F1E36]">
+    <div ref={revealRef} className="bg-white dark:bg-[#0F1E36] overflow-x-clip">
       {/* Header Banner */}
       <section className="bg-[#0F1E36] text-white border-b border-[#B5945B]/40 py-10 sm:py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -64,7 +66,7 @@ export const GalleryPage: React.FC = () => {
 
       {/* Recent Legal Guides & Procedural Updates */}
       {latestUpdates.length > 0 && (
-        <section className="py-12 sm:py-16 bg-[#F9F7F2] dark:bg-[#0F1E36]">
+        <section className="py-12 sm:py-16 bg-[#F8F8F6] dark:bg-[#0F1E36]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#B5945B]/40 pb-4">
               <div>

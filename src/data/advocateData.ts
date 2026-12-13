@@ -295,11 +295,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       en: 'High Court for the State of Telangana & Sessions / Special Courts',
       te: 'తెలంగాణ రాష్ట్ర హైకోర్టు & సెషన్స్ / ప్రత్యేక కోర్టులు',
     },
-    image: EDITORIAL_IMAGES.criminalAppellate,
-    imageAlt: {
-      en: 'Bound criminal and appellate case files arranged with a leather portfolio on a courtroom library table',
-      te: 'కోర్టు లైబ్రరీ బల్లపై క్రమంగా అమర్చిన క్రిమినల్ మరియు అప్పీల్ కేసు ఫైళ్లు',
-    },
     commonQuestions: [
       {
         question: {
@@ -372,11 +367,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       en: 'High Court for the State of Telangana (Single Judge & Division Bench)',
       te: 'తెలంగాణ రాష్ట్ర హైకోర్టు (సింగిల్ జడ్జి & డివిజన్ బెంచ్)',
     },
-    image: EDITORIAL_IMAGES.constitutionalWrit,
-    imageAlt: {
-      en: 'Bound constitutional law volumes, research notebooks, and brass scales on a dark wood chamber table',
-      te: 'ఛాంబర్ టేబుల్‌పై భారత రాజ్యాంగ పుస్తకాలు మరియు ఇత్తడి న్యాయ త్రాసు',
-    },
     commonQuestions: [
       {
         question: {
@@ -441,11 +431,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     courtForum: {
       en: 'City Civil Courts, District Courts & High Court for the State of Telangana / AP',
       te: 'సిటీ సివిల్ కోర్టులు, జిల్లా కోర్టులు & తెలంగాణ / ఆంధ్రప్రదేశ్ హైకోర్టులు',
-    },
-    image: EDITORIAL_IMAGES.civilProperty,
-    imageAlt: {
-      en: 'Property deed plans, land survey maps, reading glasses, and a fountain pen on an oak desk in Hyderabad',
-      te: 'హైదరాబాద్ కార్యాలయ బల్లపై ఆస్తి దస్తావేజు పటాలు, అద్దాలు మరియు ఫౌంటెన్ పెన్',
     },
     commonQuestions: [
       {
@@ -512,11 +497,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       en: 'Family Courts in Hyderabad / Districts & High Court',
       te: 'హైదరాబాద్ / జిల్లా ఫ్యామిలీ కోర్టులు & హైకోర్టు',
     },
-    image: EDITORIAL_IMAGES.clientConsultation,
-    imageAlt: {
-      en: 'Private, calm legal consultation room in Hyderabad with two armchairs and natural daylight',
-      te: 'హైదరాబాద్‌లో ప్రశాంతమైన ప్రైవేట్ న్యాయ సంప్రదింపు గది',
-    },
     commonQuestions: [
       {
         question: {
@@ -577,11 +557,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     courtForum: {
       en: 'Motor Accident Claims Tribunals (MACT) & High Court (MACMA)',
       te: 'మోటార్ యాక్సిడెంట్ క్లెయిమ్స్ ట్రిబ్యునల్ (MACT) & హైకోర్టు (MACMA)',
-    },
-    image: EDITORIAL_IMAGES.ladyJustice,
-    imageAlt: {
-      en: 'Sculpture of Lady Justice holding balanced brass scales in warm light',
-      te: 'న్యాయ త్రాసును పట్టుకున్న న్యాయదేవత శిల్పం',
     },
     commonQuestions: [
       {
@@ -645,11 +620,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       en: 'Commercial Courts, Arbitral Tribunals, NCLT / NCLAT & High Court',
       te: 'కమర్షియల్ కోర్టులు, ఆర్బిట్రల్ ట్రిబ్యునల్స్, NCLT / NCLAT & హైకోర్టు',
     },
-    image: EDITORIAL_IMAGES.corporateArbitration,
-    imageAlt: {
-      en: 'Modern glass-and-walnut legal boardroom in Hyderabad prepared for contract and arbitration review',
-      te: 'హైదరాబాద్‌లో ఒప్పందాలు మరియు ఆర్బిట్రేషన్ సమీక్ష కోసం సిద్ధమైన ఆధునిక లీగల్ బోర్డ్‌రూమ్',
-    },
     commonQuestions: [
       {
         question: {
@@ -709,11 +679,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     courtForum: {
       en: 'High Court (Designated Election Bench) & Election Tribunals',
       te: 'హైకోర్టు (ఎన్నికల ధర్మాసనం) & ఎన్నికల ట్రిబ్యునల్స్',
-    },
-    image: EDITORIAL_IMAGES.justiceGavel,
-    imageAlt: {
-      en: 'Wooden judicial gavel and brass scales resting atop bound statutory law books',
-      te: 'చట్ట పుస్తకాలపై ఉన్న న్యాయమూర్తి గ్యావెల్ మరియు న్యాయ త్రాసు',
     },
     commonQuestions: [
       {
@@ -1441,7 +1406,7 @@ export const INITIAL_GALLERY_PHOTOS: GalleryPhoto[] = [
     id: 'gal-high-court-portrait',
     title: 'High Court for the State of Telangana',
     caption:
-      'Advocate Arun Alluri in court robes outside the historic High Court premises in Hyderabad.',
+      'Advocate Arun Alluri in court robes outside the High Court premises in Hyderabad.',
     category: 'High Court',
     imageUrl: '/assets/chambers/arun-hero.webp',
     createdAt: '2026-11-18',
@@ -1460,47 +1425,14 @@ export const INITIAL_GALLERY_PHOTOS: GalleryPhoto[] = [
     isDefault: true,
   },
   {
-    id: 'gal-consultation-room',
-    title: 'Saroor Nagar Consultation Chamber',
+    id: 'gal-chambers-appearance',
+    title: 'Telangana High Court Practice Record',
     caption:
-      'Private client briefing room at 10-12, Saradhanagar, Saroor Nagar, prepared for confidential document reviews.',
-    category: 'Consultations',
-    imageUrl: EDITORIAL_IMAGES.clientConsultation,
-    createdAt: '2026-11-04',
-    alt: 'Private legal consultation room in Saroor Nagar, Hyderabad for confidential client meetings',
-    isDefault: true,
-  },
-  {
-    id: 'gal-writ-briefs',
-    title: 'Constitutional & Writ Petition Drafting',
-    caption:
-      'Structured brief compilation and index preparation for Article 226 petitions before the High Court.',
+      'Advocate Arun Alluri at the High Court for the State of Telangana in court attire.',
     category: 'High Court',
-    imageUrl: EDITORIAL_IMAGES.constitutionalWrit,
-    createdAt: '2026-10-26',
-    alt: 'Bound writ petition briefs and statutory volumes arranged for High Court filing',
-    isDefault: true,
-  },
-  {
-    id: 'gal-chambers-library',
-    title: 'Chambers Reference Library',
-    caption:
-      'Statutory commentaries, bare acts, and procedural digests maintained for daily High Court and trial court research.',
-    category: 'Chamber',
-    imageUrl: EDITORIAL_IMAGES.justiceGavel,
-    createdAt: '2026-10-15',
-    alt: 'Brass scales of justice and wooden gavel resting on bound legal volumes in chambers',
-    isDefault: true,
-  },
-  {
-    id: 'gal-legal-research',
-    title: 'Evening Case Notes & Procedural Updates',
-    caption:
-      'Preparing plain-language bilingual case briefs and statutory timelines for upcoming hearings.',
-    category: 'Updates',
-    imageUrl: EDITORIAL_IMAGES.legalResearch,
-    createdAt: '2026-10-08',
-    alt: 'Advocate reviewing statutory notes and preparing legal briefs under warm desk light',
+    imageUrl: '/assets/chambers/arun-chambers-full.webp',
+    createdAt: '2026-11-04',
+    alt: 'Advocate Arun Alluri standing in court attire at the High Court for the State of Telangana',
     isDefault: true,
   },
 ];

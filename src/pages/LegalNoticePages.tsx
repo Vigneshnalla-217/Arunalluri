@@ -2,14 +2,16 @@ import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, LEGAL_DOCUMENTS } from '../data/advocateData';
+import { useAutoReveal } from '../hooks/useAutoReveal';
 import { pickText } from '../utils/sanitize';
 
 export const LegalNoticePage: React.FC<{ type: 'privacy' | 'terms' }> = ({ type }) => {
   const { lang, navigate } = useApp();
   const doc = type === 'privacy' ? LEGAL_DOCUMENTS.privacyPolicy : LEGAL_DOCUMENTS.terms;
+  const revealRef = useAutoReveal(`${type}-${lang}`);
 
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0B1526] py-12 sm:py-16">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-16 overflow-x-clip">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <button
           type="button"

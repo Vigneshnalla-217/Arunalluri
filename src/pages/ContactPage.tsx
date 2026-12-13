@@ -2,11 +2,10 @@ import React from 'react';
 import { ExternalLink, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BookingForm } from '../components/BookingForm';
 import { BookingStatusLookup } from '../components/BookingStatusLookup';
-import { EditorialImage } from '../components/EditorialImage';
 import { PublicResourcesSection } from '../components/PublicResourcesSection';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, UI_COPY } from '../data/advocateData';
-import { EDITORIAL_IMAGES } from '../data/editorialAssets';
+import { useAutoReveal } from '../hooks/useAutoReveal';
 import { pickText } from '../utils/sanitize';
 
 export const ContactPage: React.FC = () => {
@@ -16,11 +15,12 @@ export const ContactPage: React.FC = () => {
   );
   const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${addressQuery}`;
   const mapsEmbedUrl = `https://www.google.com/maps?q=${addressQuery}&z=16&output=embed`;
+  const revealRef = useAutoReveal(lang);
 
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0F1E36] py-12 sm:py-16">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-20 overflow-x-clip">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-        <header className="space-y-2 border-b border-[#B5945B]/40 pb-6 max-w-3xl">
+        <header className="space-y-2 border-b border-[#B5945B]/45 pb-6 max-w-3xl">
           <p className="font-mono-tabular text-xs font-semibold text-[#7A5E2E] dark:text-[#B5945B]">
             {pickText(ADVOCATE_PROFILE.fullTitle, lang)} · {ADVOCATE_PROFILE.barNumber}
           </p>
@@ -35,22 +35,9 @@ export const ContactPage: React.FC = () => {
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Consultation Room Photo + Direct Channels + Google Map */}
+          {/* Left Column: Direct Channels + Google Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-lg overflow-hidden border border-[#E6E1D6] dark:border-[#243A57]">
-              <EditorialImage
-                src={EDITORIAL_IMAGES.clientConsultation}
-                alt={
-                  lang === 'te'
-                    ? 'హైదరాబాద్‌లోని ప్రైవేట్ న్యాయ సంప్రదింపు గది'
-                    : 'Private legal consultation room in Hyderabad prepared for confidential client meetings'
-                }
-                fallbackTitle={pickText(UI_COPY.sections.contactTitle, lang)}
-                aspectClass="aspect-[4/3]"
-              />
-            </div>
-
-            <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-6 space-y-5">
+            <div className="bg-[#F8F8F6] dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-6 space-y-5">
               <h2 className="font-serif-display text-2xl font-semibold text-[#0F1E36] dark:text-white">
                 {lang === 'te' ? 'నేరుగా సంప్రదించండి' : 'Direct Chamber Contact'}
               </h2>
@@ -59,7 +46,7 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-[#7A5E2E] dark:text-[#B5945B] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs text-[#4A5568] dark:text-slate-400">
+                    <p className="text-xs text-[#475569] dark:text-slate-400">
                       {lang === 'te' ? 'ఫోన్ (కాల్ చేయడానికి క్లిక్ చేయండి)' : 'Click to Call'}
                     </p>
                     <a
@@ -74,7 +61,7 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-[#7A5E2E] dark:text-[#B5945B] shrink-0 mt-1" />
                   <div className="min-w-0">
-                    <p className="text-xs text-[#4A5568] dark:text-slate-400">
+                    <p className="text-xs text-[#475569] dark:text-slate-400">
                       {lang === 'te' ? 'ఇమెయిల్' : 'Email'}
                     </p>
                     <a
@@ -89,7 +76,7 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#7A5E2E] dark:text-[#B5945B] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs text-[#4A5568] dark:text-slate-400">
+                    <p className="text-xs text-[#475569] dark:text-slate-400">
                       {lang === 'te' ? 'కార్యాలయ చిరునామా' : 'Office Address'}
                     </p>
                     <p className="font-medium text-[#0F1E36] dark:text-white">
@@ -101,7 +88,7 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <Instagram className="w-4 h-4 text-[#7A5E2E] dark:text-[#B5945B] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs text-[#4A5568] dark:text-slate-400">
+                    <p className="text-xs text-[#475569] dark:text-slate-400">
                       {lang === 'te' ? 'ఇన్‌స్టాగ్రామ్' : 'Instagram'}
                     </p>
                     <a
@@ -130,7 +117,7 @@ export const ContactPage: React.FC = () => {
                   href={ADVOCATE_PROFILE.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] hover:bg-[#11213A] dark:hover:bg-[#E5C16E] text-xs font-semibold transition-colors text-center"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] hover:bg-[#162B4A] dark:hover:bg-[#C6A770] text-xs font-semibold transition-colors text-center"
                 >
                   <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{pickText(UI_COPY.hero.secondaryCta, lang)}</span>
@@ -139,7 +126,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             {/* Interactive Google Map */}
-            <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg overflow-hidden">
+            <div className="bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg overflow-hidden">
               <div className="aspect-[16/10] w-full bg-[#0F1E36]">
                 <iframe
                   title="Chambers of Arun Alluri, Saroor Nagar, Hyderabad"
@@ -169,7 +156,7 @@ export const ContactPage: React.FC = () => {
           {/* Right Column: Booking Form */}
           <div id="booking-form" className="lg:col-span-7 space-y-4">
             <BookingForm />
-            <p className="text-xs text-[#4A5568] dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-[#475569] dark:text-slate-400 leading-relaxed">
               {pickText(ADVOCATE_PROFILE.bciDisclaimer, lang)}
             </p>
           </div>
@@ -178,7 +165,7 @@ export const ContactPage: React.FC = () => {
         {/* Consultation Status Check */}
         <BookingStatusLookup />
 
-        <div className="pt-4 border-t border-[#E6E1D6] dark:border-[#243A57]">
+        <div className="pt-4 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20">
           <PublicResourcesSection />
         </div>
       </div>

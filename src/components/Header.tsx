@@ -101,8 +101,8 @@ export const Header: React.FC = () => {
   ];
 
   return (
-    <header className="no-print w-full sticky top-0 z-40 bg-[#F9F7F2]/95 dark:bg-[#0B1526]/95 backdrop-blur-md border-b border-[#0F1E36]/12 dark:border-[#B5945B]/20">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <header className="no-print w-full sticky top-0 z-40 bg-white/95 dark:bg-[#0B1526]/95 backdrop-blur-md border-b border-[#0F1E36]/12 dark:border-[#B5945B]/20">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand Wordmark */}
         <button
           type="button"
@@ -216,7 +216,7 @@ export const Header: React.FC = () => {
       <div
         id="mobile-nav-drawer"
         aria-hidden={!mobileOpen}
-        className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out bg-[#F9F7F2] dark:bg-[#0B1526] ${
+        className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out bg-white dark:bg-[#0B1526] ${
           mobileOpen
             ? 'grid-rows-[1fr] opacity-100 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20'
             : 'grid-rows-[0fr] opacity-0 pointer-events-none'
@@ -237,8 +237,8 @@ export const Header: React.FC = () => {
                   onClick={() => handleNav(item.path)}
                   className={`w-full min-h-[44px] flex items-center text-left px-3 py-2 text-sm font-medium rounded-md cursor-pointer transition-colors ${
                     isActive
-                      ? 'bg-[#FFFFFF] dark:bg-[#11213A] text-[#0F1E36] dark:text-[#B5945B] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 font-semibold'
-                      : 'text-[#0F1E36] dark:text-slate-100 hover:bg-[#F1EFEA] dark:hover:bg-[#11213A]'
+                      ? 'bg-[#F8F8F6] dark:bg-[#11213A] text-[#0F1E36] dark:text-[#B5945B] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 font-semibold'
+                      : 'text-[#0F1E36] dark:text-slate-100 hover:bg-[#F8F8F6] dark:hover:bg-[#11213A]'
                   }`}
                 >
                   {item.label}

@@ -9,6 +9,7 @@ import { BciDisclaimerModal } from './components/BciDisclaimerModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { ScrollProgress } from './components/Reveal';
 import { SiteSearchModal } from './components/SiteSearchModal';
 import { StickyMobileBar } from './components/StickyMobileBar';
 import { AppProvider, useApp } from './context/AppContext';
@@ -192,7 +193,7 @@ const AppRouter: React.FC = () => {
     if (cleanPath === '/admin') return <AdminDashboardPage />;
 
     return (
-      <div className="py-24 bg-[#F9F7F2] dark:bg-[#0B1526]">
+      <div className="py-24 bg-white dark:bg-[#0B1526]">
         <div className="max-w-xl mx-auto px-4 text-center space-y-5">
           <p className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#7A5E2E] dark:text-[#B5945B]">
             404
@@ -218,7 +219,8 @@ const AppRouter: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F7F2] dark:bg-[#0B1526] text-[#0F1E36] dark:text-[#F4F1EA]">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#0B1526] text-[#0F1E36] dark:text-[#F4F1EA]">
+      <ScrollProgress />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#0F1E36] focus:text-white focus:border focus:border-[#B5945B] focus:text-sm focus:font-semibold"

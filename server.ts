@@ -33,11 +33,6 @@ async function startDevServer() {
     next();
   });
 
-  app.get('/sitemap.xml', (req, res) => {
-    req.url = '/api/public/content?format=sitemap';
-    void publicContentHandler(req, res);
-  });
-
   app.all('/api/health', (req, res) => void healthHandler(req, res));
   app.all('/api/ask-arun', (req, res) => void askArunHandler(req, res));
   app.all('/api/public/gallery', (req, res) => void publicGalleryHandler(req, res));

@@ -18,6 +18,7 @@ import {
   HIGH_COURT_CASE_TYPES,
   UI_COPY,
 } from '../data/advocateData';
+import { useAutoReveal } from '../hooks/useAutoReveal';
 import { pickText, sanitizeInput } from '../utils/sanitize';
 
 type ToolTab = 'guide' | 'checklist' | 'timelines' | 'templates' | 'status';
@@ -114,8 +115,10 @@ export const ClientToolsPage: React.FC = () => {
     },
   ];
 
+  const revealRef = useAutoReveal(`${activeTab}-${lang}`);
+
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0B1526] py-12 sm:py-16">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-16 overflow-x-clip">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
         <header className="space-y-2 border-b border-[#B5945B]/40 pb-6">
           <p className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.12em] text-[#7A5E2E] dark:text-[#B5945B]">

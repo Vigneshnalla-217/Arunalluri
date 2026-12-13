@@ -1,6 +1,5 @@
 {
   "framework": "vite",
-  "cleanUrls": true,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
@@ -20,10 +19,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/sitemap.xml",
-      "destination": "/api/public/content?format=sitemap"
-    },
     {
       "source": "/api/admin/gallery/upload",
       "destination": "/api/admin/gallery?action=upload"

@@ -16,7 +16,6 @@ import {
 import { useApp } from '../context/AppContext';
 import { useFirebaseAuth } from '../context/FirebaseAuthContext';
 import { INITIAL_GALLERY_PHOTOS } from '../data/advocateData';
-import { EDITORIAL_IMAGES } from '../data/editorialAssets';
 import {
   adminCreateGalleryPhoto,
   adminDeleteGalleryPhoto,
@@ -29,7 +28,7 @@ import {
 import { GalleryPhoto, GalleryPhotoCategory } from '../types/legal';
 import { sanitizeImageUrl, sanitizeInput } from '../utils/sanitize';
 
-const DEFAULT_UPDATE_IMAGE_URL = EDITORIAL_IMAGES.legalResearch;
+const DEFAULT_UPDATE_IMAGE_URL = '/assets/chambers/arun-studio.webp';
 
 const CATEGORIES: Array<'All' | GalleryPhotoCategory> = [
   'All',

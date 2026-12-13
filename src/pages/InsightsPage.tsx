@@ -4,6 +4,7 @@ import { PublicResourcesSection } from '../components/PublicResourcesSection';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, LEGAL_GLOSSARY, UI_COPY } from '../data/advocateData';
 import { usePublicContent } from '../services/publicContentService';
+import { useAutoReveal } from '../hooks/useAutoReveal';
 import { InsightArticle } from '../types/legal';
 import { pickText } from '../utils/sanitize';
 
@@ -60,8 +61,10 @@ export const InsightsIndexPage: React.FC = () => {
     });
   }, [searchQuery]);
 
+  const revealRef = useAutoReveal(`${selectedCategory}-${filteredArticles.length}-${lang}`);
+
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0F1E36] py-12 sm:py-16">
+    <div ref={revealRef} className="bg-white dark:bg-[#0F1E36] py-12 sm:py-16 overflow-x-clip">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
         <header className="space-y-4 border-b border-[#B5945B]/40 pb-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -251,9 +254,10 @@ export const InsightsIndexPage: React.FC = () => {
 
 export const InsightDetailPage: React.FC<{ article: InsightArticle }> = ({ article }) => {
   const { lang, navigate, openAskArun } = useApp();
+  const revealRef = useAutoReveal(`${article.slug}-${lang}`);
 
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0F1E36] py-12 sm:py-16">
+    <div ref={revealRef} className="bg-white dark:bg-[#0F1E36] py-12 sm:py-16 overflow-x-clip">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <button
           type="button"

@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
   const { lang, navigate } = useApp();
 
   return (
-    <footer className="bg-[#0F1E36] text-slate-200 border-t border-[#B5945B]/35 pb-20 md:pb-0">
+    <footer className="bg-[#0F1E36] text-slate-200 border-t border-[#B5945B]/35 pb-32 md:pb-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
           {/* Identity & Chambers */}

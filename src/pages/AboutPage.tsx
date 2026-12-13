@@ -2,22 +2,22 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AdvocateImage } from '../components/AdvocateImage';
 import { ChamberProfileCard } from '../components/ChamberProfileCard';
-import { EditorialImage } from '../components/EditorialImage';
-import { PhotoGallerySection } from '../components/PhotoGallerySection';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, PRACTICE_AREAS, UI_COPY } from '../data/advocateData';
-import { HERITAGE_PORTRAITS } from '../data/editorialAssets';
+import { useAutoReveal } from '../hooks/useAutoReveal';
 import { pickText } from '../utils/sanitize';
 
 export const AboutPage: React.FC = () => {
   const { lang, navigate } = useApp();
+  const revealRef = useAutoReveal(lang);
 
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0F1E36] py-12 sm:py-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
-        <div className="print-hide-when-chamber grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-10">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-20 overflow-x-clip">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-14">
+        {/* Profile Overview */}
+        <section className="print-hide-when-chamber grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-10">
           <div className="lg:col-span-5">
-            <div className="rounded-lg overflow-hidden border border-[#E6E1D6] dark:border-[#243A57] max-w-sm mx-auto">
+            <div className="rounded-lg overflow-hidden border border-[#0F1E36]/12 dark:border-[#B5945B]/30 max-w-sm mx-auto">
               <AdvocateImage variant="about-full" className="w-full" />
             </div>
           </div>
@@ -26,9 +26,18 @@ export const AboutPage: React.FC = () => {
             <p className="text-xs font-mono-tabular font-semibold text-[#7A5E2E] dark:text-[#B5945B]">
               {ADVOCATE_PROFILE.barNumber} · {pickText(ADVOCATE_PROFILE.experienceLabel, lang)}
             </p>
-            <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0F1E36] dark:text-white">
-              {pickText(ADVOCATE_PROFILE.fullTitle, lang)}
-            </h1>
+
+            <div>
+              <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0F1E36] dark:text-white">
+                {pickText(ADVOCATE_PROFILE.fullTitle, lang)}
+              </h1>
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-slate-300 mt-1">
+                {lang === 'te'
+                  ? 'అల్లూరి అరుణ్ (Alluri Arun)'
+                  : 'Also searched as "Alluri Arun"'}
+              </p>
+            </div>
+
             <p className="text-base font-medium text-[#334155] dark:text-slate-200">
               {pickText(UI_COPY.aboutBio.heading, lang)}
             </p>
@@ -41,9 +50,9 @@ export const AboutPage: React.FC = () => {
               ))}
             </div>
 
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#E6E1D6] dark:border-[#243A57] text-sm">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20 text-sm">
               <div>
-                <dt className="text-xs text-[#4A5568] dark:text-slate-400">
+                <dt className="text-xs text-[#475569] dark:text-slate-400">
                   {lang === 'te' ? 'బార్ నమోదు సంఖ్య' : 'Bar Enrolment Number'}
                 </dt>
                 <dd className="font-mono-tabular font-semibold text-[#0F1E36] dark:text-white mt-0.5">
@@ -51,7 +60,7 @@ export const AboutPage: React.FC = () => {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#4A5568] dark:text-slate-400">
+                <dt className="text-xs text-[#475569] dark:text-slate-400">
                   {lang === 'te' ? 'భాషలు' : 'Working Languages'}
                 </dt>
                 <dd className="font-semibold text-[#0F1E36] dark:text-white mt-0.5">
@@ -59,7 +68,7 @@ export const AboutPage: React.FC = () => {
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs text-[#4A5568] dark:text-slate-400">
+                <dt className="text-xs text-[#475569] dark:text-slate-400">
                   {lang === 'te' ? 'న్యాయస్థానాలు' : 'Courts & Territorial Practice'}
                 </dt>
                 <dd className="font-semibold text-[#0F1E36] dark:text-white mt-0.5">
@@ -67,7 +76,7 @@ export const AboutPage: React.FC = () => {
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs text-[#4A5568] dark:text-slate-400">
+                <dt className="text-xs text-[#475569] dark:text-slate-400">
                   {lang === 'te' ? 'ఛాంబర్ చిరునామా' : 'Chamber Address'}
                 </dt>
                 <dd className="font-semibold text-[#0F1E36] dark:text-white mt-0.5">
@@ -80,93 +89,53 @@ export const AboutPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/contact#booking-form')}
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#11213A] dark:hover:bg-[#E5C16E] transition-colors cursor-pointer text-center"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0B1526] text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer text-center"
               >
                 <span>{pickText(UI_COPY.nav.bookConsultation, lang)}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Printable 1-Page Chamber Profile Card */}
         <ChamberProfileCard />
 
         {/* Matters Assisted On Summary */}
-        <section className="print-hide-when-chamber bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-8 space-y-6">
+        <section className="print-hide-when-chamber bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-8 space-y-6">
           <div>
-            <h2 className="font-serif-display text-2xl font-semibold text-[#0F1E36] dark:text-white">
+            <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#0F1E36] dark:text-white">
               {lang === 'te'
                 ? 'ఇంటర్న్‌షిప్ & ప్రాక్టీస్ అనుభవంలోని ప్రధాన విభాగాలు'
-                : 'Areas Assisted On Under Senior Guidance & Practice'}
+                : 'Practice Areas & Courts'}
             </h2>
-            <p className="text-sm text-[#4A5568] dark:text-slate-400 mt-1">
+            <p className="text-sm text-[#475569] dark:text-slate-400 mt-1">
               {pickText(ADVOCATE_PROFILE.experienceDetail, lang)}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <ul className="divide-y divide-[#0F1E36]/12 dark:divide-[#B5945B]/20 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20">
             {PRACTICE_AREAS.map((area) => (
-              <button
-                key={area.id}
-                type="button"
-                onClick={() => navigate(`/${area.slug}`)}
-                className="text-left p-4 rounded-md bg-[#F9F7F2] dark:bg-[#0F1E36] border border-[#E6E1D6] dark:border-[#243A57] hover:border-[#B5945B] transition-colors cursor-pointer"
-              >
-                <p className="font-mono-tabular text-xs text-[#7A5E2E] dark:text-[#B5945B]">
-                  {area.indexLabel}
-                </p>
-                <p className="font-semibold text-sm text-[#0F1E36] dark:text-white mt-1">
-                  {pickText(area.title, lang)}
-                </p>
-              </button>
+              <li key={area.id}>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/${area.slug}`)}
+                  className="w-full py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F8F8F6] dark:hover:bg-[#0B1526]/60 px-2 transition-colors cursor-pointer"
+                >
+                  <div className="min-w-0">
+                    <p className="font-mono-tabular text-xs text-[#7A5E2E] dark:text-[#B5945B]">
+                      {area.indexLabel} · {pickText(area.courtForum, lang)}
+                    </p>
+                    <p className="font-serif-display font-semibold text-lg text-[#0F1E36] dark:text-white mt-0.5">
+                      {pickText(area.title, lang)}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#7A5E2E] dark:text-[#B5945B] shrink-0" aria-hidden="true" />
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
-
-        {/* Constitutional & Indian Bar Heritage Tribute */}
-        <section className="print-hide-when-chamber bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-8 space-y-6">
-          <div className="space-y-1 border-b border-[#E6E1D6] dark:border-[#243A57] pb-4">
-            <p className="text-xs font-medium text-[#7A5E2E] dark:text-[#B5945B]">
-              {lang === 'te' ? 'రాజ్యాంగ & న్యాయ వారసత్వం' : 'Constitutional & Legal Heritage'}
-            </p>
-            <h2 className="font-serif-display text-2xl font-semibold text-[#0F1E36] dark:text-white">
-              {lang === 'te'
-                ? 'భారత రాజ్యాంగ మరియు న్యాయవాద స్ఫూర్తి'
-                : 'Inspiration from Indian Constitutional & Bar Pioneers'}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {HERITAGE_PORTRAITS.map((person) => (
-              <figure
-                key={person.id}
-                className="bg-[#F9F7F2] dark:bg-[#0F1E36] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg overflow-hidden flex flex-col"
-              >
-                <EditorialImage
-                  src={person.src}
-                  alt={pickText(person.alt, lang)}
-                  fallbackTitle={pickText(person.name, lang)}
-                  aspectClass="aspect-[3/4]"
-                  objectPositionClass="object-top"
-                  className="grayscale contrast-105"
-                />
-                <figcaption className="p-4 space-y-1">
-                  <p className="font-serif-display text-base font-semibold text-[#0F1E36] dark:text-white">
-                    {pickText(person.name, lang)}
-                  </p>
-                  <p className="text-xs text-[#4A5568] dark:text-slate-400 leading-relaxed">
-                    {pickText(person.caption, lang)}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      <div className="mt-12">
-        <PhotoGallerySection />
       </div>
     </div>
   );

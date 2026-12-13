@@ -1,18 +1,19 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckSquare, ChevronDown, Lock } from 'lucide-react';
-import { EditorialImage } from '../components/EditorialImage';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, PRACTICE_AREAS, UI_COPY } from '../data/advocateData';
+import { useAutoReveal } from '../hooks/useAutoReveal';
 import { PracticeArea } from '../types/legal';
 import { pickText } from '../utils/sanitize';
 
 export const PracticeAreasIndexPage: React.FC = () => {
   const { lang, navigate, openBookingWithMatter } = useApp();
+  const revealRef = useAutoReveal(lang);
 
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0F1E36] py-12 sm:py-16">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-20 overflow-x-clip">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-        <div className="max-w-3xl space-y-3 border-b border-[#B5945B]/40 pb-6">
+        <header className="max-w-3xl space-y-3 border-b border-[#B5945B]/45 pb-6">
           <p className="font-mono-tabular text-xs font-semibold text-[#7A5E2E] dark:text-[#B5945B]">
             {pickText(ADVOCATE_PROFILE.primaryCourtShort, lang)} · {ADVOCATE_PROFILE.barNumber}
           </p>
@@ -25,26 +26,16 @@ export const PracticeAreasIndexPage: React.FC = () => {
               ? 'సాధారణ సమాచారం మాత్రమే — ఇది న్యాయ సలహా కాదు.'
               : 'General information only — not legal advice.'}
           </p>
-        </div>
+        </header>
 
         <div className="space-y-6">
           {PRACTICE_AREAS.map((area) => (
             <section
               key={area.id}
-              className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-8 hover:border-[#B5945B]/70 transition-colors"
+              className="bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-8 hover:border-[#B5945B]/75 transition-colors"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div className="lg:col-span-7 space-y-4">
-                  {area.image && (
-                    <div className="rounded-md overflow-hidden border border-[#E6E1D6] dark:border-[#243A57] max-w-md">
-                      <EditorialImage
-                        src={area.image}
-                        alt={area.imageAlt ? pickText(area.imageAlt, lang) : pickText(area.title, lang)}
-                        fallbackTitle={pickText(area.title, lang)}
-                        aspectClass="aspect-[16/10]"
-                      />
-                    </div>
-                  )}
                   <p className="font-mono-tabular text-xs font-semibold text-[#7A5E2E] dark:text-[#B5945B]">
                     {area.indexLabel} · {pickText(area.courtForum, lang)}
                   </p>
@@ -55,15 +46,15 @@ export const PracticeAreasIndexPage: React.FC = () => {
                     {pickText(area.plainExplanation, lang)}
                   </p>
                   {area.confidentialityNotice && (
-                    <p className="flex items-start gap-2 text-xs text-[#6B1D1D] dark:text-amber-100 bg-[#F9F7F2] dark:bg-[#6B1D1D]/30 p-3 rounded border border-[#6B1D1D]/25 dark:border-[#6B1D1D]">
+                    <p className="flex items-start gap-2 text-xs text-[#6B1D1D] dark:text-amber-100 bg-[#F8F8F6] dark:bg-[#6B1D1D]/30 p-3 rounded border border-[#6B1D1D]/25 dark:border-[#6B1D1D]">
                       <Lock className="w-4 h-4 text-[#6B1D1D] dark:text-[#B5945B] shrink-0 mt-0.5" />
                       <span>{pickText(area.confidentialityNotice, lang)}</span>
                     </p>
                   )}
                 </div>
 
-                <div className="lg:col-span-5 space-y-4 lg:border-l lg:border-[#E6E1D6] dark:lg:border-[#243A57] lg:pl-6">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#4A5568] dark:text-slate-400">
+                <div className="lg:col-span-5 space-y-4 lg:border-l lg:border-[#0F1E36]/12 dark:lg:border-[#B5945B]/20 lg:pl-6">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-slate-400">
                     {pickText(UI_COPY.labels.subMattersHeading, lang)}
                   </p>
                   <ul className="space-y-1.5 text-sm text-[#0F1E36] dark:text-slate-200">
@@ -83,7 +74,7 @@ export const PracticeAreasIndexPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openBookingWithMatter({ matterType: area.id })}
-                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 sm:py-2 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-semibold hover:bg-[#11213A] dark:hover:bg-[#E5C16E] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 sm:py-2 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center"
                     >
                       {pickText(UI_COPY.labels.bookThisMatter, lang)}
                     </button>
@@ -101,11 +92,12 @@ export const PracticeAreasIndexPage: React.FC = () => {
 export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area }) => {
   const { lang, navigate, openBookingWithMatter } = useApp();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const revealRef = useAutoReveal(`${area.id}-${lang}`);
 
   const relatedAreas = PRACTICE_AREAS.filter((candidate) => candidate.id !== area.id).slice(0, 3);
 
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0F1E36] py-12 sm:py-16">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-20 overflow-x-clip">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
         <button
           type="button"
@@ -116,49 +108,36 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
           <span>{pickText(UI_COPY.sections.practiceAreasTitle, lang)}</span>
         </button>
 
-        {/* Header Card */}
-        <header className="bg-[#0F1E36] text-white rounded-lg p-5 sm:p-10 border border-[#B5945B]/40 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          <div className={`${area.image ? 'lg:col-span-7' : 'lg:col-span-12'} space-y-5`}>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#B5945B]">
-              <span className="font-mono-tabular">
-                {area.indexLabel} · {ADVOCATE_PROFILE.barNumber}
-              </span>
-              <span>{pickText(area.courtForum, lang)}</span>
-            </div>
-
-            <h1 className="font-serif-display text-3xl sm:text-5xl font-semibold text-white">
-              {pickText(area.title, lang)}
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
-              {pickText(area.plainExplanation, lang)}
-            </p>
-
-            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4">
-              <button
-                type="button"
-                onClick={() => openBookingWithMatter({ matterType: area.id })}
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#B5945B] text-[#0F1E36] text-sm font-bold hover:bg-[#E5C16E] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center"
-              >
-                <span>{pickText(UI_COPY.labels.bookThisMatter, lang)}</span>
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
-              <span className="text-xs text-slate-300">
-                {pickText(UI_COPY.labels.generalInfoNote, lang)}
-              </span>
-            </div>
+        {/* Typographic Navy Header Card */}
+        <header className="bg-[#0F1E36] text-white rounded-lg p-6 sm:p-10 border border-[#B5945B]/45 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#B5945B]">
+            <span className="font-mono-tabular">
+              {area.indexLabel} · {ADVOCATE_PROFILE.barNumber}
+            </span>
+            <span>{pickText(area.courtForum, lang)}</span>
           </div>
 
-          {area.image && (
-            <div className="lg:col-span-5 rounded-lg overflow-hidden border border-[#B5945B]/40">
-              <EditorialImage
-                src={area.image}
-                alt={area.imageAlt ? pickText(area.imageAlt, lang) : pickText(area.title, lang)}
-                fallbackTitle={pickText(area.title, lang)}
-                aspectClass="aspect-[4/3]"
-              />
-            </div>
-          )}
+          <h1 className="font-serif-display text-3xl sm:text-5xl font-semibold text-white">
+            {pickText(area.title, lang)}
+          </h1>
+
+          <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
+            {pickText(area.plainExplanation, lang)}
+          </p>
+
+          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4">
+            <button
+              type="button"
+              onClick={() => openBookingWithMatter({ matterType: area.id })}
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#B5945B] text-[#0F1E36] text-sm font-bold hover:bg-[#C6A770] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center"
+            >
+              <span>{pickText(UI_COPY.labels.bookThisMatter, lang)}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+            <span className="text-xs text-slate-300">
+              {pickText(UI_COPY.labels.generalInfoNote, lang)}
+            </span>
+          </div>
         </header>
 
         {/* Strict Confidentiality Notice for POCSO & Family Matters */}
@@ -178,14 +157,14 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
 
         {/* Sub-matters + Documents Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <section className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-6 space-y-4">
+          <section className="bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-6 space-y-4">
             <h2 className="font-serif-display text-2xl font-semibold text-[#0F1E36] dark:text-white">
               {pickText(UI_COPY.labels.subMattersHeading, lang)}
             </h2>
-            <p className="text-xs text-[#4A5568] dark:text-slate-400">
+            <p className="text-xs text-[#475569] dark:text-slate-400">
               {pickText(ADVOCATE_PROFILE.experienceDetail, lang)}
             </p>
-            <ul className="space-y-2.5 pt-2 border-t border-[#E6E1D6] dark:border-[#243A57]">
+            <ul className="space-y-2.5 pt-2 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20">
               {area.subMatters.map((sub, idx) => (
                 <li
                   key={idx}
@@ -200,16 +179,16 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
             </ul>
           </section>
 
-          <section className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-6 space-y-4">
+          <section className="bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-6 space-y-4">
             <h2 className="font-serif-display text-2xl font-semibold text-[#0F1E36] dark:text-white">
               {pickText(UI_COPY.labels.documentsHeading, lang)}
             </h2>
-            <p className="text-xs text-[#4A5568] dark:text-slate-400">
+            <p className="text-xs text-[#475569] dark:text-slate-400">
               {lang === 'te'
                 ? 'మొదటి సంప్రదింపునకు తీసుకురావాల్సిన ముఖ్యమైన కాపీలు:'
                 : 'Recommended copies to bring or share during initial review:'}
             </p>
-            <ul className="space-y-2.5 pt-2 border-t border-[#E6E1D6] dark:border-[#243A57]">
+            <ul className="space-y-2.5 pt-2 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20">
               {area.documentsToBring.map((doc, idx) => (
                 <li
                   key={idx}
@@ -227,11 +206,11 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
         </div>
 
         {/* Common Questions */}
-        <section className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-8 space-y-4">
+        <section className="bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-8 space-y-4">
           <h2 className="font-serif-display text-2xl font-semibold text-[#0F1E36] dark:text-white">
             {pickText(UI_COPY.labels.commonQuestionsHeading, lang)}
           </h2>
-          <div className="divide-y divide-[#E6E1D6] dark:divide-[#243A57]">
+          <div className="divide-y divide-[#0F1E36]/12 dark:divide-[#B5945B]/20">
             {area.commonQuestions.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -271,7 +250,7 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
                 key={rel.id}
                 type="button"
                 onClick={() => navigate(`/${rel.slug}`)}
-                className="text-left p-5 rounded-lg bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] hover:border-[#B5945B] transition-colors space-y-2 cursor-pointer"
+                className="text-left p-5 rounded-lg bg-[#F8F8F6] dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 hover:border-[#B5945B] transition-colors space-y-2 cursor-pointer"
               >
                 <p className="font-mono-tabular text-xs text-[#7A5E2E] dark:text-[#B5945B] font-semibold">
                   {rel.indexLabel} · {pickText(rel.courtForum, lang)}
@@ -288,14 +267,14 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
         </section>
 
         {/* Bottom CTA */}
-        <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-[#F8F8F6] dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-xs sm:text-sm text-[#334155] dark:text-slate-300">
             {pickText(ADVOCATE_PROFILE.bciDisclaimer, lang)}
           </p>
           <button
             type="button"
             onClick={() => openBookingWithMatter({ matterType: area.id })}
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#11213A] dark:hover:bg-[#E5C16E] transition-colors whitespace-normal sm:whitespace-nowrap shrink-0 cursor-pointer text-center"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors whitespace-normal sm:whitespace-nowrap shrink-0 cursor-pointer text-center"
           >
             {pickText(UI_COPY.labels.bookThisMatter, lang)}
           </button>

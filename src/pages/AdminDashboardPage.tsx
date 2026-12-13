@@ -24,7 +24,6 @@ import {
 import { useApp } from '../context/AppContext';
 import { useFirebaseAuth } from '../context/FirebaseAuthContext';
 import { INITIAL_GALLERY_PHOTOS, INSIGHT_ARTICLES } from '../data/advocateData';
-import { EDITORIAL_IMAGES } from '../data/editorialAssets';
 import {
   adminCreateGalleryPhoto,
   adminDeleteGalleryPhoto,
@@ -84,7 +83,7 @@ interface AdminActivityEntry {
   createdAt: string;
 }
 
-const DEFAULT_UPDATE_IMAGE_URL = EDITORIAL_IMAGES.legalResearch;
+const DEFAULT_UPDATE_IMAGE_URL = '/assets/chambers/arun-studio.webp';
 
 const GALLERY_CATEGORIES: GalleryPhotoCategory[] = [
   'Chamber',
@@ -630,7 +629,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   if (!authReady) {
     return (
-      <div className="py-24 bg-[#F9F7F2] dark:bg-[#0B1526] text-center">
+      <div className="py-24 bg-white dark:bg-[#0B1526] text-center">
         <p className="text-sm font-mono-tabular text-[#334155] dark:text-slate-300">
           Verifying administrator session...
         </p>
@@ -640,7 +639,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   if (!isAdmin) {
     return (
-      <div className="bg-[#F9F7F2] dark:bg-[#0B1526] py-16 sm:py-24">
+      <div className="bg-white dark:bg-[#0B1526] py-16 sm:py-24">
         <div className="max-w-lg mx-auto px-4">
           <div className="bg-white dark:bg-[#11213A] border border-[#B5945B]/65 rounded-xl p-5 sm:p-9 space-y-6 shadow-sm">
             <div className="flex items-start gap-3">
@@ -717,7 +716,7 @@ export const AdminDashboardPage: React.FC = () => {
   ).length;
 
   return (
-    <div className="bg-[#F9F7F2] dark:bg-[#0B1526] py-10 sm:py-14">
+    <div className="bg-white dark:bg-[#0B1526] py-10 sm:py-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Admin Header */}
         <div className="bg-[#0F1E36] text-white border border-[#B5945B]/55 rounded-xl p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
