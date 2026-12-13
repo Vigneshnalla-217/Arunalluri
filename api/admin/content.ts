@@ -1,13 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { authenticateAdminRequest } from '../../server/auth.js';
+import { authenticateAdminRequest } from '../../server/auth.ts';
 import {
   deleteArticleRecord,
   deleteFaqRecord,
   upsertArticleRecord,
   upsertFaqRecord,
-} from '../../server/firestoreStore.js';
-import { getPathSegments, getQueryParams, readJsonBody, sendJson } from '../../server/http.js';
-import { sanitizeSafeId, sanitizeServerText, sanitizeSlug } from '../../server/validation.js';
+} from '../../server/firestoreStore.ts';
+import { getPathSegments, getQueryParams, readJsonBody, sendJson } from '../../server/http.ts';
+import { sanitizeSafeId, sanitizeServerText, sanitizeSlug } from '../../server/validation.ts';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const admin = await authenticateAdminRequest(req, res);

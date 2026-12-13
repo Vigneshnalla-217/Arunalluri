@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { authenticateAdminRequest } from '../../server/auth.js';
-import { sendJson } from '../../server/http.js';
+import { authenticateAdminRequest } from '../../server/auth.ts';
+import { sendJson } from '../../server/http.ts';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (req.method && req.method !== 'GET') {

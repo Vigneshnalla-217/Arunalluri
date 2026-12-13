@@ -237,15 +237,15 @@ export const IntakeAssistant: React.FC = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-8">
-      <div className="print-hide-when-brief flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2E7EC] dark:border-[#23394F]">
+    <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-8">
+      <div className="print-hide-when-brief flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E6E1D6] dark:border-[#243A57]">
         <div>
-          <p className="text-xs font-medium text-[#8A6518] dark:text-[#D9B25F]">
+          <p className="text-xs font-medium text-[#7A5E2E] dark:text-[#B5945B]">
             {lang === 'te'
               ? '3-ప్రశ్నల మార్గదర్శి · సాధారణ సమాచారం మాత్రమే'
               : '3-Question Guide · General Information Only'}
           </p>
-          <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#0F1B26] dark:text-white mt-1">
+          <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#0F1E36] dark:text-white mt-1">
             {lang === 'te' ? 'సరైన సహాయం కనుగొనండి' : 'Find the Right Help'}
           </h3>
         </div>
@@ -253,7 +253,7 @@ export const IntakeAssistant: React.FC = () => {
         <div className="flex items-center gap-3">
           <a
             href={ADVOCATE_PROFILE.phoneHref}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#9E1C20] hover:bg-[#b52227] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#6B1D1D] hover:bg-[#6E2439] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
           >
             <Phone className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{pickText(UI_COPY.utility.urgentShortcut, lang)}</span>
@@ -263,7 +263,7 @@ export const IntakeAssistant: React.FC = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-md border border-[#E2E7EC] dark:border-slate-600 text-xs font-medium text-[#334454] dark:text-slate-200 hover:bg-[#F3F5F6] dark:hover:bg-[#0F1B26] cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-medium text-[#334155] dark:text-slate-200 hover:bg-[#F9F7F2] dark:hover:bg-[#0F1E36] cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{lang === 'te' ? 'మళ్లీ ప్రారంభించండి' : 'Start Over'}</span>
@@ -287,10 +287,10 @@ export const IntakeAssistant: React.FC = () => {
             onClick={() => item.num < step && setStep(item.num as 1 | 2 | 3 | 4)}
             className={`text-left py-2 border-b-2 transition-colors truncate ${
               step === item.num
-                ? 'border-[#D9B25F] text-[#0F1B26] dark:text-white font-semibold'
+                ? 'border-[#B5945B] text-[#0F1E36] dark:text-white font-semibold'
                 : step > item.num
-                  ? 'border-[#0F1B26]/30 dark:border-slate-500 text-[#334454] dark:text-slate-300 cursor-pointer'
-                  : 'border-[#E2E7EC] dark:border-slate-700 text-slate-400 cursor-not-allowed'
+                  ? 'border-[#0F1E36]/30 dark:border-slate-500 text-[#334155] dark:text-slate-300 cursor-pointer'
+                  : 'border-[#E6E1D6] dark:border-[#243A57] text-slate-400 cursor-not-allowed'
             }`}
           >
             {item.label}
@@ -302,7 +302,7 @@ export const IntakeAssistant: React.FC = () => {
       {step === 1 && (
         <div className="space-y-5 pt-2">
           <div>
-            <p className="text-sm font-semibold text-[#0F1B26] dark:text-white mb-2">
+            <p className="text-sm font-semibold text-[#0F1E36] dark:text-white mb-2">
               {lang === 'te'
                 ? 'ప్రశ్న 1: మీ న్యాయ విషయం ఏ వర్గానికి చెందుతుంది?'
                 : 'Question 1 of 3: Which best describes your situation?'}
@@ -313,7 +313,7 @@ export const IntakeAssistant: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => handleQuickSelect(item)}
-                  className="text-left px-3.5 py-2.5 rounded-md border border-[#E2E7EC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] hover:border-[#D9B25F] text-sm text-[#0F1B26] dark:text-slate-100 transition-colors cursor-pointer"
+                  className="text-left px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0F1E36] hover:border-[#B5945B] text-sm text-[#0F1E36] dark:text-slate-100 transition-colors cursor-pointer"
                 >
                   {pickText(item.label, lang)}
                 </button>
@@ -323,7 +323,7 @@ export const IntakeAssistant: React.FC = () => {
             <div className="space-y-2">
               <label
                 htmlFor="intake-area-select"
-                className="block text-xs font-semibold text-[#334454] dark:text-slate-300"
+                className="block text-xs font-semibold text-[#334155] dark:text-slate-300"
               >
                 {lang === 'te'
                   ? 'లేదా నేరుగా న్యాయ విభాగాన్ని ఎంచుకోండి:'
@@ -333,7 +333,7 @@ export const IntakeAssistant: React.FC = () => {
                 id="intake-area-select"
                 value={selectedAreaId}
                 onChange={(e) => setSelectedAreaId(e.target.value)}
-                className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3.5 py-2.5 text-sm text-[#0F1B26] dark:text-white focus:border-[#D9B25F] focus:outline-none"
+                className="w-full rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-white dark:bg-[#0F1E36] px-3.5 py-2.5 text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
               >
                 {PRACTICE_AREAS.map((area) => (
                   <option key={area.id} value={area.id}>
@@ -346,7 +346,7 @@ export const IntakeAssistant: React.FC = () => {
             <div className="mt-4">
               <label
                 htmlFor="intake-situation"
-                className="block text-xs font-semibold text-[#334454] dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#334155] dark:text-slate-300 mb-1.5"
               >
                 {lang === 'te'
                   ? 'ఐచ్ఛిక చిన్న గమనిక (రహస్య వివరాలు వ్రాయవద్దు):'
@@ -366,12 +366,12 @@ export const IntakeAssistant: React.FC = () => {
                     ? 'ఉదా: పోలీసు నోటీసు అందింది, లేదా రెవెన్యూ ఉత్తర్వుపై హైకోర్టులో పిటిషన్ వేయాలి...'
                     : 'Optional: e.g., Received a notice last week and need procedural guidance...'
                 }
-                className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3.5 py-2.5 text-sm text-[#0F1B26] dark:text-white placeholder:text-slate-400 focus:border-[#D9B25F] focus:outline-none"
+                className="w-full rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-white dark:bg-[#0F1E36] px-3.5 py-2.5 text-sm text-[#0F1E36] dark:text-white placeholder:text-slate-400 focus:border-[#B5945B] focus:outline-none"
               />
             </div>
 
             {validationError && (
-              <p className="mt-2 text-xs text-[#9E1C20] dark:text-red-400 font-medium">
+              <p className="mt-2 text-xs text-[#6B1D1D] dark:text-rose-300 font-medium">
                 {validationError}
               </p>
             )}
@@ -381,7 +381,7 @@ export const IntakeAssistant: React.FC = () => {
             <button
               type="button"
               onClick={handleQuestion1Next}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold hover:bg-[#16283A] dark:hover:bg-[#e3be6d] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#11213A] dark:hover:bg-[#E5C16E] transition-colors cursor-pointer"
             >
               <span>{lang === 'te' ? 'తదుపరి ప్రశ్న' : 'Next Question'}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -393,7 +393,7 @@ export const IntakeAssistant: React.FC = () => {
       {/* Question 2: Urgency */}
       {step === 2 && (
         <div className="space-y-5 pt-2">
-          <p className="text-sm font-semibold text-[#0F1B26] dark:text-white">
+          <p className="text-sm font-semibold text-[#0F1E36] dark:text-white">
             {lang === 'te'
               ? 'ప్రశ్న 2 / 3: మీ విషయంలో కాలపరిమితి ఎంత అత్యవసరం?'
               : 'Question 2 of 3: How time-sensitive is this matter?'}
@@ -431,9 +431,9 @@ export const IntakeAssistant: React.FC = () => {
                   className={`w-full text-left p-3.5 rounded-md border transition-colors cursor-pointer ${
                     selected
                       ? item.id === 'immediate'
-                        ? 'border-[#9E1C20] bg-[#9E1C20]/10 text-[#0F1B26] dark:text-white'
-                        : 'border-[#D9B25F] bg-[#0F1B26] text-white dark:bg-[#D9B25F] dark:text-[#0F1B26]'
-                      : 'border-[#E2E7EC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-[#0F1B26] dark:text-slate-100'
+                        ? 'border-[#6B1D1D] bg-[#6B1D1D]/10 text-[#0F1E36] dark:text-white'
+                        : 'border-[#B5945B] bg-[#0F1E36] text-white dark:bg-[#B5945B] dark:text-[#0F1E36]'
+                      : 'border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0F1E36] text-[#0F1E36] dark:text-slate-100'
                   }`}
                 >
                   <p className="text-sm font-medium">{pickText(item.title, lang)}</p>
@@ -446,14 +446,14 @@ export const IntakeAssistant: React.FC = () => {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="text-sm font-medium text-[#334454] dark:text-slate-300 hover:underline cursor-pointer"
+              className="text-sm font-medium text-[#334155] dark:text-slate-300 hover:underline cursor-pointer"
             >
               {lang === 'te' ? 'వెనుకకు' : 'Back'}
             </button>
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold hover:bg-[#16283A] cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#11213A] dark:hover:bg-[#E5C16E] cursor-pointer"
             >
               <span>{lang === 'te' ? 'తదుపరి ప్రశ్న' : 'Next Question'}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -465,7 +465,7 @@ export const IntakeAssistant: React.FC = () => {
       {/* Question 3: Document Readiness */}
       {step === 3 && (
         <div className="space-y-5 pt-2">
-          <p className="text-sm font-semibold text-[#0F1B26] dark:text-white">
+          <p className="text-sm font-semibold text-[#0F1E36] dark:text-white">
             {lang === 'te'
               ? 'ప్రశ్న 3 / 3: మీ వద్ద సంబంధిత పత్రాలు సిద్ధంగా ఉన్నాయా?'
               : 'Question 3 of 3: Are your notices, orders, or key papers ready?'}
@@ -502,8 +502,8 @@ export const IntakeAssistant: React.FC = () => {
                   onClick={() => setDocReadiness(item.id)}
                   className={`w-full text-left p-3.5 rounded-md border transition-colors cursor-pointer ${
                     selected
-                      ? 'border-[#D9B25F] bg-[#0F1B26] text-white dark:bg-[#D9B25F] dark:text-[#0F1B26]'
-                      : 'border-[#E2E7EC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-[#0F1B26] dark:text-slate-100'
+                      ? 'border-[#B5945B] bg-[#0F1E36] text-white dark:bg-[#B5945B] dark:text-[#0F1E36]'
+                      : 'border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0F1E36] text-[#0F1E36] dark:text-slate-100'
                   }`}
                 >
                   <p className="text-sm font-medium">{pickText(item.title, lang)}</p>
@@ -516,14 +516,14 @@ export const IntakeAssistant: React.FC = () => {
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="min-h-[44px] sm:min-h-0 text-sm font-medium text-[#334454] dark:text-slate-300 hover:underline cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 text-sm font-medium text-[#334155] dark:text-slate-300 hover:underline cursor-pointer"
             >
               {lang === 'te' ? 'వెనుకకు' : 'Back'}
             </button>
             <button
               type="button"
               onClick={() => setStep(4)}
-              className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold hover:bg-[#16283A] cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#11213A] dark:hover:bg-[#E5C16E] cursor-pointer"
             >
               <span>{lang === 'te' ? 'సూచనలు చూడండి' : 'Show My Guide'}</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -537,7 +537,7 @@ export const IntakeAssistant: React.FC = () => {
         <div className="space-y-5 pt-2">
           <div className="print-hide-when-brief space-y-5">
             {urgency === 'immediate' && (
-              <div className="p-4 rounded-md bg-[#9E1C20] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-md bg-[#6B1D1D] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5">
                   <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="text-xs sm:text-sm">
@@ -555,7 +555,7 @@ export const IntakeAssistant: React.FC = () => {
                 </div>
                 <a
                   href={ADVOCATE_PROFILE.phoneHref}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-white text-[#9E1C20] text-xs font-bold whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-white text-[#6B1D1D] text-xs font-bold whitespace-nowrap shrink-0"
                 >
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{ADVOCATE_PROFILE.phoneDisplay}</span>
@@ -563,48 +563,48 @@ export const IntakeAssistant: React.FC = () => {
               </div>
             )}
 
-            <div className="p-5 rounded-md bg-[#F3F5F6] dark:bg-[#0F1B26] border border-[#E2E7EC] dark:border-[#2A435B] space-y-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2E7EC] dark:border-[#22384E] pb-3">
+            <div className="p-5 rounded-md bg-[#F9F7F2] dark:bg-[#0F1E36] border border-[#E6E1D6] dark:border-[#243A57] space-y-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E6E1D6] dark:border-[#243A57] pb-3">
                 <div>
-                  <p className="text-xs text-[#526475] dark:text-slate-400">
+                  <p className="text-xs text-[#4A5568] dark:text-slate-400">
                     {pickText(UI_COPY.labels.courtForumLabel, lang)}
                   </p>
-                  <h4 className="font-serif-display text-xl font-semibold text-[#0F1B26] dark:text-white">
+                  <h4 className="font-serif-display text-xl font-semibold text-[#0F1E36] dark:text-white">
                     {pickText(selectedArea.title, lang)}
                   </h4>
                 </div>
-                <p className="text-xs text-[#334454] dark:text-slate-300">
+                <p className="text-xs text-[#334155] dark:text-slate-300">
                   {pickText(selectedArea.courtForum, lang)}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F]">
-                  <span className="text-[#526475] dark:text-slate-400">
+                <div className="p-3 rounded bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57]">
+                  <span className="text-[#4A5568] dark:text-slate-400">
                     {lang === 'te' ? 'అత్యవసర స్థాయి' : 'Time Sensitivity'}:
                   </span>{' '}
-                  <span className="font-semibold text-[#0F1B26] dark:text-white">{urgencyLabel}</span>
+                  <span className="font-semibold text-[#0F1E36] dark:text-white">{urgencyLabel}</span>
                 </div>
-                <div className="p-3 rounded bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F]">
-                  <span className="text-[#526475] dark:text-slate-400">
+                <div className="p-3 rounded bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57]">
+                  <span className="text-[#4A5568] dark:text-slate-400">
                     {lang === 'te' ? 'పత్రాల సిద్ధత' : 'Documents'}:
                   </span>{' '}
-                  <span className="font-semibold text-[#0F1B26] dark:text-white">{readinessLabel}</span>
+                  <span className="font-semibold text-[#0F1E36] dark:text-white">{readinessLabel}</span>
                 </div>
               </div>
 
               <div>
-                <p className="text-sm font-semibold text-[#0F1B26] dark:text-white mb-2.5">
+                <p className="text-sm font-semibold text-[#0F1E36] dark:text-white mb-2.5">
                   {pickText(UI_COPY.labels.documentsHeading, lang)}
                 </p>
                 <ul className="space-y-2">
                   {selectedArea.documentsToBring.map((doc, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2.5 text-sm text-[#334454] dark:text-slate-200"
+                      className="flex items-start gap-2.5 text-sm text-[#334155] dark:text-slate-200"
                     >
                       <CheckSquare
-                        className="w-4 h-4 text-[#8A6518] dark:text-[#D9B25F] shrink-0 mt-0.5"
+                        className="w-4 h-4 text-[#7A5E2E] dark:text-[#B5945B] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{pickText(doc, lang)}</span>
@@ -614,21 +614,21 @@ export const IntakeAssistant: React.FC = () => {
               </div>
 
               {selectedArea.confidentialityNotice && (
-                <p className="text-xs text-[#334454] dark:text-slate-300 pt-2 border-t border-[#E2E7EC] dark:border-[#22384E]">
+                <p className="text-xs text-[#334155] dark:text-slate-300 pt-2 border-t border-[#E6E1D6] dark:border-[#243A57]">
                   {pickText(selectedArea.confidentialityNotice, lang)}
                 </p>
               )}
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-              <p className="text-xs text-[#526475] dark:text-slate-400">
+              <p className="text-xs text-[#4A5568] dark:text-slate-400">
                 {pickText(UI_COPY.labels.generalInfoNote, lang)}
               </p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={handleDownloadBriefText}
-                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#0F1B26] dark:text-white hover:bg-[#F3F5F6] dark:hover:bg-[#0F1B26] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#0F1E36] dark:text-white hover:bg-[#F9F7F2] dark:hover:bg-[#0F1E36] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{lang === 'te' ? 'సారాంశం (.txt)' : 'Download (.txt)'}</span>
@@ -637,7 +637,7 @@ export const IntakeAssistant: React.FC = () => {
                 <button
                   type="button"
                   onClick={handlePrintBrief}
-                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md border border-[#0F1B26] dark:border-[#D9B25F] text-xs font-semibold text-[#0F1B26] dark:text-[#D9B25F] hover:bg-[#0F1B26] hover:text-white dark:hover:bg-[#D9B25F] dark:hover:text-[#0F1B26] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center shrink-0"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md border border-[#0F1E36] dark:border-[#B5945B] text-xs font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:bg-[#0F1E36] hover:text-white dark:hover:bg-[#B5945B] dark:hover:text-[#0F1E36] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center shrink-0"
                 >
                   <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
@@ -648,7 +648,7 @@ export const IntakeAssistant: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleBookFromIntake}
-                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold hover:bg-[#16283A] dark:hover:bg-[#e3be6d] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center shrink-0"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#11213A] dark:hover:bg-[#E5C16E] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center shrink-0"
                 >
                   <span>{pickText(UI_COPY.labels.bookThisMatter, lang)}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -661,17 +661,17 @@ export const IntakeAssistant: React.FC = () => {
             <div
               className={`${
                 isPrintingBrief ? 'consultation-brief-sheet' : 'print-hide-when-brief'
-              } rounded-lg border border-[#D9B25F]/60 bg-[#F3F5F6] dark:bg-[#0F1B26] p-6 space-y-4`}
+              } rounded-lg border border-[#B5945B]/60 bg-[#F9F7F2] dark:bg-[#0F1E36] p-6 space-y-4`}
             >
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#CBD4DC] dark:border-[#23394F] pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E6E1D6] dark:border-[#243A57] pb-4">
                 <div>
-                  <p className="font-mono-tabular text-xs font-semibold text-[#8A6518] dark:text-[#D9B25F]">
+                  <p className="font-mono-tabular text-xs font-semibold text-[#7A5E2E] dark:text-[#B5945B]">
                     REF ID: {briefRefId} · {generatedDate}
                   </p>
-                  <h4 className="font-serif-display text-xl font-semibold text-[#0F1B26] dark:text-white mt-1">
+                  <h4 className="font-serif-display text-xl font-semibold text-[#0F1E36] dark:text-white mt-1">
                     {lang === 'te' ? 'సంప్రదింపు సిద్ధత సారాంశం' : 'Consultation Preparation Summary'}
                   </h4>
-                  <p className="text-xs text-[#334454] dark:text-slate-300 mt-0.5">
+                  <p className="text-xs text-[#334155] dark:text-slate-300 mt-0.5">
                     {pickText(selectedArea.title, lang)} · {pickText(selectedArea.courtForum, lang)}
                   </p>
                 </div>
@@ -680,7 +680,7 @@ export const IntakeAssistant: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleDownloadBriefText}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#CBD4DC] dark:border-slate-600 bg-white dark:bg-[#16283A] text-xs font-semibold text-[#0F1B26] dark:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E6E1D6] dark:border-[#243A57] bg-white dark:bg-[#11213A] text-xs font-semibold text-[#0F1E36] dark:text-white cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{lang === 'te' ? 'డౌన్‌లోడ్ (.txt)' : 'Download (.txt)'}</span>
@@ -688,7 +688,7 @@ export const IntakeAssistant: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowBriefPreview(false)}
-                    className="px-3 py-1.5 rounded text-xs font-medium text-[#526475] dark:text-slate-400 hover:underline cursor-pointer"
+                    className="px-3 py-1.5 rounded text-xs font-medium text-[#4A5568] dark:text-slate-400 hover:underline cursor-pointer"
                   >
                     {lang === 'te' ? 'దాచండి' : 'Hide'}
                   </button>
@@ -696,30 +696,30 @@ export const IntakeAssistant: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div className="p-4 rounded bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] space-y-2">
-                  <p className="font-semibold text-[#0F1B26] dark:text-white">
+                <div className="p-4 rounded bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] space-y-2">
+                  <p className="font-semibold text-[#0F1E36] dark:text-white">
                     {lang === 'te' ? 'విషయ వివరాలు & ప్రాధాన్యత' : 'Matter Overview & Readiness'}
                   </p>
-                  <p className="text-xs text-[#334454] dark:text-slate-300">
+                  <p className="text-xs text-[#334155] dark:text-slate-300">
                     <span className="font-semibold">{lang === 'te' ? 'అత్యవసర స్థాయి:' : 'Urgency:'}</span>{' '}
                     {urgencyLabel}
                   </p>
-                  <p className="text-xs text-[#334454] dark:text-slate-300">
+                  <p className="text-xs text-[#334155] dark:text-slate-300">
                     <span className="font-semibold">{lang === 'te' ? 'పత్రాల స్థితి:' : 'Documents:'}</span>{' '}
                     {readinessLabel}
                   </p>
                   {cleanSummary && (
-                    <p className="text-xs text-[#334454] dark:text-slate-300 leading-relaxed pt-1">
+                    <p className="text-xs text-[#334155] dark:text-slate-300 leading-relaxed pt-1">
                       {cleanSummary}
                     </p>
                   )}
                 </div>
 
-                <div className="p-4 rounded bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] space-y-2">
-                  <p className="font-semibold text-[#0F1B26] dark:text-white">
+                <div className="p-4 rounded bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] space-y-2">
+                  <p className="font-semibold text-[#0F1E36] dark:text-white">
                     {pickText(UI_COPY.labels.documentsHeading, lang)}
                   </p>
-                  <ul className="space-y-1 text-xs text-[#334454] dark:text-slate-300">
+                  <ul className="space-y-1 text-xs text-[#334155] dark:text-slate-300">
                     {selectedArea.documentsToBring.map((doc, idx) => (
                       <li key={idx}>□ {pickText(doc, lang)}</li>
                     ))}
@@ -727,15 +727,15 @@ export const IntakeAssistant: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#CBD4DC] dark:border-[#23394F] text-xs text-[#334454] dark:text-slate-300 space-y-1">
-                <p className="font-semibold text-[#0F1B26] dark:text-white">
+              <div className="pt-3 border-t border-[#E6E1D6] dark:border-[#243A57] text-xs text-[#334155] dark:text-slate-300 space-y-1">
+                <p className="font-semibold text-[#0F1E36] dark:text-white">
                   {pickText(ADVOCATE_PROFILE.fullTitle, lang)} · {ADVOCATE_PROFILE.barNumber}
                 </p>
                 <p>
                   {pickText(ADVOCATE_PROFILE.officeAddress, lang)} · +91 {ADVOCATE_PROFILE.phoneDisplay} ·{' '}
                   {ADVOCATE_PROFILE.email}
                 </p>
-                <p className="text-[#526475] dark:text-slate-400 pt-1">
+                <p className="text-[#4A5568] dark:text-slate-400 pt-1">
                   {pickText(ADVOCATE_PROFILE.bciDisclaimer, lang)}
                 </p>
               </div>

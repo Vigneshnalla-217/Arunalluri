@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { getAdminDb, hasServiceAccountCredentials } from './firebaseAdmin.js';
+import { getAdminDb, hasServiceAccountCredentials } from './firebaseAdmin.ts';
 
 interface MemoryBucket {
   count: number;

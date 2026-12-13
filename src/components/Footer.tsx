@@ -7,16 +7,16 @@ export const Footer: React.FC = () => {
   const { lang, navigate } = useApp();
 
   return (
-    <footer className="bg-[#0F1B26] text-slate-200 border-t border-[#D9B25F]/40 pb-20 md:pb-0">
+    <footer className="bg-[#0F1E36] text-slate-200 border-t border-[#B5945B]/35 pb-20 md:pb-0">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
           {/* Identity & Chambers */}
           <div className="md:col-span-5 space-y-4">
             <div>
               <p className="font-serif-display text-2xl font-semibold text-white">
                 {pickText(ADVOCATE_PROFILE.fullTitle, lang)}
               </p>
-              <p className="mt-1 text-xs font-mono-tabular tracking-wider text-[#D9B25F]">
+              <p className="mt-1 text-xs font-mono-tabular tracking-wider text-[#B5945B]">
                 {lang === 'te' ? 'బార్ నమోదు సంఖ్య' : 'Bar Enrolment'}: {ADVOCATE_PROFILE.barNumber}
               </p>
             </div>
@@ -28,16 +28,16 @@ export const Footer: React.FC = () => {
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <a
                   href={ADVOCATE_PROFILE.phoneHref}
-                  className="hover:text-[#D9B25F] transition-colors font-mono-tabular whitespace-nowrap"
+                  className="hover:text-[#B5945B] transition-colors font-mono-tabular whitespace-nowrap"
                 >
                   +91 {ADVOCATE_PROFILE.phoneDisplay}
                 </a>
-                <span aria-hidden="true" className="text-slate-600 hidden sm:inline">
+                <span aria-hidden="true" className="text-slate-500 hidden sm:inline">
                   ·
                 </span>
                 <a
                   href={`mailto:${ADVOCATE_PROFILE.email}`}
-                  className="hover:text-[#D9B25F] transition-colors break-all sm:break-normal"
+                  className="hover:text-[#B5945B] transition-colors break-all sm:break-normal"
                 >
                   {ADVOCATE_PROFILE.email}
                 </a>
@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
                   href={ADVOCATE_PROFILE.socialLinks.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#D9B25F] transition-colors"
+                  className="hover:text-[#B5945B] transition-colors"
                 >
                   Instagram: {ADVOCATE_PROFILE.socialLinks.instagramHandle}
                 </a>
@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-xs font-semibold tracking-wider text-[#D9B25F]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B5945B]">
               {lang === 'te' ? 'త్వరిత లింకులు' : 'Quick Links'}
             </h3>
             <ul className="space-y-2 text-sm text-slate-300">
@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
                   onClick={() => navigate('/')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  {lang === 'te' ? 'హోమ్' : 'Home'}
+                  {lang === 'te' ? 'హోమ్ / ఛాంబర్' : 'Chambers Home'}
                 </button>
               </li>
               <li>
@@ -138,7 +138,7 @@ export const Footer: React.FC = () => {
 
           {/* Practice Areas Links */}
           <div className="md:col-span-4 space-y-3">
-            <h3 className="text-xs font-semibold tracking-wider text-[#D9B25F]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B5945B]">
               {pickText(UI_COPY.sections.practiceAreasTitle, lang)}
             </h3>
             <ul className="space-y-2 text-sm text-slate-300">
@@ -159,18 +159,25 @@ export const Footer: React.FC = () => {
 
         {/* Mandatory Bar Council of India Disclaimer & Bottom Links */}
         <div className="pt-8 space-y-4">
-          <div className="p-4 bg-[#16283A] border border-[#D9B25F]/30 rounded-md">
+          <div className="p-4 sm:p-5 bg-[#142744] border border-[#B5945B]/30 rounded-lg">
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
               {pickText(ADVOCATE_PROFILE.bciDisclaimer, lang)}
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-300">
             <p>
               © {new Date().getFullYear()} {pickText(ADVOCATE_PROFILE.fullTitle, lang)} ·{' '}
-              {ADVOCATE_PROFILE.barNumber}
+              <span className="font-mono-tabular">{ADVOCATE_PROFILE.barNumber}</span>
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <button
+                type="button"
+                onClick={() => navigate('/legal-notice')}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                {lang === 'te' ? 'చట్టపరమైన నోటీసు (BCI)' : 'Legal Notice (BCI)'}
+              </button>
               <button
                 type="button"
                 onClick={() => navigate('/privacy-policy')}
@@ -188,7 +195,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/admin')}
-                className="text-slate-400 hover:text-[#D9B25F] transition-colors cursor-pointer"
+                className="text-slate-300 hover:text-[#B5945B] transition-colors cursor-pointer"
               >
                 {lang === 'te' ? 'అడ్మిన్' : 'Admin'}
               </button>

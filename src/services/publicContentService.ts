@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { collection, limit, onSnapshot, query } from 'firebase/firestore';
 import { INSIGHT_ARTICLES } from '../data/advocateData';
-import { db } from '../lib/firebase';
 import { InsightArticle } from '../types/legal';
 
 export const PUBLIC_CONTENT_REFRESH_EVENT = 'chambers-content-updated';
@@ -82,102 +80,36 @@ export function usePublicContent(): {
 
   useEffect(() => {
     let active = true;
-    let apiArticles: PublicCustomArticle[] = [];
-    let apiFaqs: PublicCustomFaq[] = [];
-    let fsArticles: PublicCustomArticle[] = [];
-    let fsFaqs: PublicCustomFaq[] = [];
 
-    const emitMerged = () => {
-      if (!active) return;
-      const artBySlug = new Map<string, PublicCustomArticle>();
-      for (const a of fsArticles) {
-        if (a.slug && a.titleEn) artBySlug.set(a.slug, a);
-      }
-      for (const a of apiArticles) {
-        if (a.slug && a.titleEn) artBySlug.set(a.slug, a);
-      }
-      setCustomArticles(Array.from(artBySlug.values()).map(mapCustomArticleToInsight));
-
-      const faqById = new Map<string, PublicCustomFaq>();
-      for (const f of fsFaqs) {
-        if (f.id && f.questionEn) faqById.set(f.id, f);
-      }
-      for (const f of apiFaqs) {
-        if (f.id && f.questionEn) faqById.set(f.id, f);
-      }
-      setCustomFaqs(Array.from(faqById.values()));
-    };
-
-    const loadContent = async () => {
+    const loadContent = async (forceFresh = false) => {
       try {
-        const res = await fetch('/api/public/content');
+        const endpoint = forceFresh ? '/api/public/content?fresh=1' : '/api/public/content';
+        const res = await fetch(endpoint, forceFresh ? { cache: 'no-store' } : undefined);
         if (!res.ok || !active) return;
         const data = (await res.json()) as {
           articles?: PublicCustomArticle[];
           faqs?: PublicCustomFaq[];
         };
         if (!active) return;
-        apiArticles = Array.isArray(data.articles) ? data.articles : [];
-        apiFaqs = Array.isArray(data.faqs) ? data.faqs : [];
-        emitMerged();
+        const apiArticles = Array.isArray(data.articles) ? data.articles : [];
+        const apiFaqs = Array.isArray(data.faqs) ? data.faqs : [];
+
+        setCustomArticles(
+          apiArticles.filter((a) => a.slug && a.titleEn).map(mapCustomArticleToInsight)
+        );
+        setCustomFaqs(apiFaqs.filter((f) => f.id && f.questionEn));
       } catch {
         // Non-blocking fallback to built-in articles
       }
     };
-    void loadContent();
 
-    const unsubArticles = onSnapshot(
-      query(collection(db, 'site_articles'), limit(100)),
-      (snap) => {
-        fsArticles = snap.docs.map((d) => {
-          const data = d.data();
-          return {
-            slug: String(data.slug || d.id),
-            categoryEn: String(data.categoryEn || 'Legal Procedure'),
-            categoryTe: String(data.categoryTe || data.categoryEn || 'చట్టపరమైన ప్రక్రియ'),
-            titleEn: String(data.titleEn || ''),
-            titleTe: String(data.titleTe || data.titleEn || ''),
-            summaryEn: String(data.summaryEn || ''),
-            summaryTe: String(data.summaryTe || data.summaryEn || ''),
-            bodyEn: String(data.bodyEn || ''),
-            bodyTe: String(data.bodyTe || data.bodyEn || ''),
-            publishedLabel: String(data.publishedLabel || ''),
-            readTime: String(data.readTime || '4 min read'),
-          };
-        });
-        emitMerged();
-        void loadContent();
-      },
-      () => undefined
-    );
+    void loadContent(false);
 
-    const unsubFaqs = onSnapshot(
-      query(collection(db, 'site_faqs'), limit(100)),
-      (snap) => {
-        fsFaqs = snap.docs.map((d) => {
-          const data = d.data();
-          return {
-            id: String(d.id || data.id),
-            areaTitleEn: String(data.areaTitleEn || 'General Practice'),
-            questionEn: String(data.questionEn || ''),
-            questionTe: String(data.questionTe || data.questionEn || ''),
-            answerEn: String(data.answerEn || ''),
-            answerTe: String(data.answerTe || data.answerEn || ''),
-          };
-        });
-        emitMerged();
-        void loadContent();
-      },
-      () => undefined
-    );
-
-    const onRefresh = () => void loadContent();
+    const onRefresh = () => void loadContent(true);
     window.addEventListener(PUBLIC_CONTENT_REFRESH_EVENT, onRefresh);
 
     return () => {
       active = false;
-      unsubArticles();
-      unsubFaqs();
       window.removeEventListener(PUBLIC_CONTENT_REFRESH_EVENT, onRefresh);
     };
   }, []);

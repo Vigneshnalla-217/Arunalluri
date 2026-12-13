@@ -1,8 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { generateAskArunReply } from '../server/gemini.js';
-import { getClientIp, readJsonBody, sendJson } from '../server/http.js';
-import { checkDistributedRateLimit } from '../server/rateLimit.js';
-import { sanitizeServerText } from '../server/validation.js';
+import { generateAskArunReply } from '../server/gemini.ts';
+import { getClientIp, readJsonBody, sendJson } from '../server/http.ts';
+import { checkDistributedRateLimit } from '../server/rateLimit.ts';
+import { sanitizeServerText } from '../server/validation.ts';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (req.method !== 'POST') {

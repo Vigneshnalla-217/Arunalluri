@@ -1,20 +1,20 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { authenticateAdminRequest } from '../../server/auth.js';
+import { authenticateAdminRequest } from '../../server/auth.ts';
 import {
   deleteGalleryPhotoRecord,
   resetDefaultGalleryRecords,
   updateGalleryPhotoMetadataRecord,
   upsertGalleryPhotoRecord,
-} from '../../server/firestoreStore.js';
-import { getPathSegments, getQueryParams, readJsonBody, sendJson } from '../../server/http.js';
-import { appendActivityLog } from '../../server/firestoreStore.js';
-import { uploadGalleryImageToStorage } from '../../server/storageUpload.js';
+} from '../../server/firestoreStore.ts';
+import { getPathSegments, getQueryParams, readJsonBody, sendJson } from '../../server/http.ts';
+import { appendActivityLog } from '../../server/firestoreStore.ts';
+import { uploadGalleryImageToStorage } from '../../server/storageUpload.ts';
 import {
   VALID_GALLERY_CATEGORIES,
   sanitizeSafeId,
   sanitizeSafeImageUrl,
   sanitizeServerText,
-} from '../../server/validation.js';
+} from '../../server/validation.ts';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const admin = await authenticateAdminRequest(req, res);

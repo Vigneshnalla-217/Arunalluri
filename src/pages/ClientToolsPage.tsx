@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Check,
   Copy,
@@ -34,7 +34,26 @@ const CASE_PREFIX_MAP: Record<string, string> = {
 
 export const ClientToolsPage: React.FC = () => {
   const { lang } = useApp();
-  const [activeTab, setActiveTab] = useState<ToolTab>('guide');
+  const [activeTab, setActiveTab] = useState<ToolTab>(() => {
+    if (typeof window !== 'undefined') {
+      const h = window.location.hash.replace('#', '');
+      if (h === 'checklist' || h === 'timelines' || h === 'templates' || h === 'status') {
+        return h;
+      }
+    }
+    return 'guide';
+  });
+
+  useEffect(() => {
+    const syncHash = () => {
+      const h = window.location.hash.replace('#', '');
+      if (h === 'guide' || h === 'checklist' || h === 'timelines' || h === 'templates' || h === 'status') {
+        setActiveTab(h);
+      }
+    };
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
 
   // High Court Case Status & Cause List Quick-Launcher State
   const [hcCaseType, setHcCaseType] = useState<string>(HIGH_COURT_CASE_TYPES[0].code);
@@ -75,7 +94,7 @@ export const ClientToolsPage: React.FC = () => {
   const tabs: { id: ToolTab; label: string }[] = [
     {
       id: 'guide',
-      label: lang === 'te' ? 'సరైన సహాయం కనుగొనండి' : 'Find the Right Help',
+      label: lang === 'te' ? 'సరైన సహాయం కనుగొనండి' : 'Matter Categorization Guide',
     },
     {
       id: 'checklist',
@@ -91,51 +110,51 @@ export const ClientToolsPage: React.FC = () => {
     },
     {
       id: 'status',
-      label: lang === 'te' ? 'బుకింగ్ స్థితి తనిఖీ' : 'Check Booking Status',
+      label: lang === 'te' ? 'బుకింగ్ స్థితి తనిఖీ' : 'Booking Status Lookup',
     },
   ];
 
   return (
-    <div className="bg-[#F3F5F6] dark:bg-[#0F1B26] py-12 sm:py-16">
+    <div className="bg-[#F9F7F2] dark:bg-[#0B1526] py-12 sm:py-16">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
-        <header className="space-y-2 border-b border-[#D9B25F]/40 pb-6">
-          <p className="text-xs font-medium text-[#8A6518] dark:text-[#D9B25F]">
+        <header className="space-y-2 border-b border-[#B5945B]/40 pb-6">
+          <p className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.12em] text-[#7A5E2E] dark:text-[#B5945B]">
             {pickText(UI_COPY.labels.generalInfoNote, lang)}
           </p>
-          <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0F1B26] dark:text-white">
+          <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0F1E36] dark:text-white">
             {pickText(UI_COPY.nav.helpTools, lang)}
           </h1>
-          <p className="text-sm sm:text-base text-[#334454] dark:text-slate-300 max-w-3xl">
+          <p className="text-sm sm:text-base text-[#334155] dark:text-slate-300 max-w-3xl">
             {lang === 'te'
               ? 'సరైన విభాగాన్ని కనుగొనే 3-ప్రశ్నల మార్గదర్శి, పత్రాల జాబితాలు, కోర్టు దశలు, హైకోర్టు కేసు రిఫరెన్స్ మరియు బుకింగ్ స్థితి తనిఖీ.'
-              : 'Use the 3-question guide, printable document checklists, court stage timelines, High Court citation helper, and booking status checker.'}
+              : 'Matter categorization wizard, printable document checklists, Telangana High Court citation formatter, monospace procedural timelines, and consultation booking lookup.'}
           </p>
         </header>
 
         {/* High Court Case Reference & eCourts Helper Card */}
         <section
           aria-labelledby="hc-case-helper-title"
-          className="print-hide-when-checklist print-hide-when-brief bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-8 space-y-6"
+          className="print-hide-when-checklist print-hide-when-brief bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-4 sm:p-8 space-y-6"
         >
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#E2E7EC] dark:border-[#23394F] pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#0F1E36]/12 dark:border-[#B5945B]/20 pb-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-[#8A6518] dark:text-[#D9B25F]">
+              <div className="inline-flex items-center gap-2 text-xs font-mono-tabular uppercase tracking-wider font-medium text-[#7A5E2E] dark:text-[#B5945B]">
                 <Scale className="w-4 h-4" aria-hidden="true" />
                 <span>
                   {lang === 'te'
                     ? 'తెలంగాణ హైకోర్టు కేసు స్థితి & కాజ్ లిస్ట్ లాంచర్'
-                    : 'Telangana High Court Case Status & Cause List Quick-Launcher'}
+                    : 'Telangana High Court Citation & Portal Launcher'}
                 </span>
               </div>
               <h2
                 id="hc-case-helper-title"
-                className="font-serif-display text-2xl font-semibold text-[#0F1B26] dark:text-white"
+                className="font-serif-display text-2xl font-semibold text-[#0F1E36] dark:text-white"
               >
                 {lang === 'te'
                   ? 'హైకోర్టు కేసు రిఫరెన్స్ & ఇ-కోర్ట్స్ సహాయకుడు'
                   : 'High Court Case Reference & eCourts Helper'}
               </h2>
-              <p className="text-xs sm:text-sm text-[#526475] dark:text-slate-400">
+              <p className="text-xs sm:text-sm text-[#334155] dark:text-slate-400">
                 {lang === 'te'
                   ? 'కేసు రకం, నంబర్ మరియు సంవత్సరం నమోదు చేసి అధికారిక సైటేషన్‌ను కాపీ చేయండి లేదా tshc.gov.in లో తనిఖీ చేయండి.'
                   : 'Format your High Court case citation for quick lookup and open the official Telangana High Court portal in a new tab.'}
@@ -146,7 +165,7 @@ export const ClientToolsPage: React.FC = () => {
               href="https://tshc.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-xs font-semibold hover:bg-[#16283A] dark:hover:bg-[#e3be6d] transition-colors whitespace-normal sm:whitespace-nowrap shrink-0 text-center"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-[#F9F7F2] dark:text-[#0B1526] text-xs font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors whitespace-normal sm:whitespace-nowrap shrink-0 text-center"
             >
               <span>{lang === 'te' ? 'tshc.gov.in తెరవండి' : 'Open tshc.gov.in'}</span>
               <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -157,7 +176,7 @@ export const ClientToolsPage: React.FC = () => {
             <div className="md:col-span-5">
               <label
                 htmlFor="hc-case-type"
-                className="block text-xs font-semibold text-[#334454] dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#334155] dark:text-slate-300 mb-1.5"
               >
                 {lang === 'te' ? 'కేసు రకం (Case Type)' : 'Case Type'}
               </label>
@@ -165,7 +184,7 @@ export const ClientToolsPage: React.FC = () => {
                 id="hc-case-type"
                 value={hcCaseType}
                 onChange={(e) => setHcCaseType(e.target.value)}
-                className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3 py-2.5 text-sm text-[#0F1B26] dark:text-white focus:border-[#D9B25F] focus:outline-none"
+                className="w-full rounded-md border border-[#0F1E36]/15 dark:border-[#B5945B]/25 bg-[#F9F7F2] dark:bg-[#0B1526] px-3 py-2.5 text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
               >
                 {HIGH_COURT_CASE_TYPES.map((item) => (
                   <option key={item.code} value={item.code}>
@@ -178,7 +197,7 @@ export const ClientToolsPage: React.FC = () => {
             <div className="md:col-span-4">
               <label
                 htmlFor="hc-case-number"
-                className="block text-xs font-semibold text-[#334454] dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#334155] dark:text-slate-300 mb-1.5"
               >
                 {lang === 'te' ? 'కేసు నంబర్ (Case Number)' : 'Case Number'}
               </label>
@@ -190,14 +209,14 @@ export const ClientToolsPage: React.FC = () => {
                 value={hcCaseNumber}
                 onChange={(e) => setHcCaseNumber(e.target.value)}
                 placeholder={lang === 'te' ? 'ఉదా: 1245' : 'e.g. 1245'}
-                className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3 py-2.5 text-sm font-mono-tabular text-[#0F1B26] dark:text-white placeholder:text-slate-400 focus:border-[#D9B25F] focus:outline-none"
+                className="w-full rounded-md border border-[#0F1E36]/15 dark:border-[#B5945B]/25 bg-[#F9F7F2] dark:bg-[#0B1526] px-3 py-2.5 text-sm font-mono-tabular text-[#0F1E36] dark:text-white placeholder:text-slate-400 focus:border-[#B5945B] focus:outline-none"
               />
             </div>
 
             <div className="md:col-span-3">
               <label
                 htmlFor="hc-case-year"
-                className="block text-xs font-semibold text-[#334454] dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#334155] dark:text-slate-300 mb-1.5"
               >
                 {lang === 'te' ? 'సంవత్సరం (Year)' : 'Year'}
               </label>
@@ -209,17 +228,17 @@ export const ClientToolsPage: React.FC = () => {
                 value={hcCaseYear}
                 onChange={(e) => setHcCaseYear(e.target.value)}
                 placeholder="2026"
-                className="w-full rounded-md border border-[#CBD4DC] dark:border-[#2C455E] bg-white dark:bg-[#0F1B26] px-3 py-2.5 text-sm font-mono-tabular text-[#0F1B26] dark:text-white placeholder:text-slate-400 focus:border-[#D9B25F] focus:outline-none"
+                className="w-full rounded-md border border-[#0F1E36]/15 dark:border-[#B5945B]/25 bg-[#F9F7F2] dark:bg-[#0B1526] px-3 py-2.5 text-sm font-mono-tabular text-[#0F1E36] dark:text-white placeholder:text-slate-400 focus:border-[#B5945B] focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="p-4 rounded-md bg-[#F3F5F6] dark:bg-[#0F1B26] border border-[#E2E7EC] dark:border-[#2A435B] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-md bg-[#F1EFEA] dark:bg-[#0B1526] border border-[#0F1E36]/12 dark:border-[#B5945B]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs text-[#526475] dark:text-slate-400">
+              <p className="text-xs text-[#334155] dark:text-slate-400">
                 {lang === 'te' ? 'ఫార్మాట్ చేసిన కేసు రిఫరెన్స్' : 'Formatted Citation String'}
               </p>
-              <p className="font-mono-tabular text-sm sm:text-base font-semibold text-[#0F1B26] dark:text-white mt-0.5 break-words">
+              <p className="font-mono-tabular text-sm sm:text-base font-semibold text-[#0F1E36] dark:text-white mt-0.5 break-words">
                 {formattedCitation}
               </p>
             </div>
@@ -227,7 +246,7 @@ export const ClientToolsPage: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyCitation}
-              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md border border-[#CBD4DC] dark:border-slate-600 bg-white dark:bg-[#16283A] text-xs font-semibold text-[#0F1B26] dark:text-white hover:border-[#D9B25F] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md border border-[#0F1E36]/15 dark:border-[#B5945B]/25 bg-white dark:bg-[#11213A] text-xs font-semibold text-[#0F1E36] dark:text-white hover:border-[#B5945B] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap shrink-0"
             >
               {copiedCitation ? (
                 <>
@@ -246,9 +265,10 @@ export const ClientToolsPage: React.FC = () => {
 
         {/* Functional Tab Bar */}
         <div
+          id={activeTab}
           role="tablist"
           aria-label="Help Tools Navigation"
-          className="print-hide-when-checklist print-hide-when-brief flex flex-wrap gap-2 p-1.5 bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg"
+          className="print-hide-when-checklist print-hide-when-brief flex flex-wrap gap-2 p-1.5 bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/20 rounded-lg"
         >
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
@@ -261,8 +281,8 @@ export const ClientToolsPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[40px] px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-normal sm:whitespace-nowrap sm:shrink-0 cursor-pointer text-center ${
                   active
-                    ? 'bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26]'
-                    : 'text-[#334454] dark:text-slate-300 hover:bg-[#F3F5F6] dark:hover:bg-[#0F1B26]'
+                    ? 'bg-[#0F1E36] dark:bg-[#B5945B] text-[#F9F7F2] dark:text-[#0B1526]'
+                    : 'text-[#334155] dark:text-slate-300 hover:bg-[#F1EFEA] dark:hover:bg-[#0B1526]'
                 }`}
               >
                 {tab.label}
@@ -278,11 +298,7 @@ export const ClientToolsPage: React.FC = () => {
         {activeTab === 'checklist' && <ChecklistBuilder />}
 
         {/* 3. Educational Court Stage Timelines */}
-        {activeTab === 'timelines' && (
-          <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-8">
-            <CaseTimelines />
-          </div>
-        )}
+        {activeTab === 'timelines' && <CaseTimelines />}
 
         {/* 4. Downloadable Sample Outlines */}
         {activeTab === 'templates' && (
@@ -293,26 +309,26 @@ export const ClientToolsPage: React.FC = () => {
                 return (
                   <article
                     key={tpl.id}
-                    className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-6 space-y-4 flex flex-col justify-between"
+                    className="bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-4 sm:p-6 space-y-4 flex flex-col justify-between"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-xs text-[#8A6518] dark:text-[#D9B25F] font-semibold">
+                      <div className="flex items-center gap-2 text-xs font-mono-tabular uppercase tracking-wider text-[#7A5E2E] dark:text-[#B5945B] font-semibold">
                         <FileText className="w-4 h-4" aria-hidden="true" />
                         <span>{lang === 'te' ? 'నమూనా రూపురేఖ' : 'Sample Educational Outline'}</span>
                       </div>
-                      <h2 className="font-serif-display text-xl font-semibold text-[#0F1B26] dark:text-white">
+                      <h2 className="font-serif-display text-xl font-semibold text-[#0F1E36] dark:text-white">
                         {pickText(tpl.title, lang)}
                       </h2>
-                      <p className="text-sm text-[#334454] dark:text-slate-300 leading-relaxed">
+                      <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed">
                         {pickText(tpl.description, lang)}
                       </p>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2 border-t border-[#E2E7EC] dark:border-[#23394F]">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20">
                       <button
                         type="button"
                         onClick={() => handleDownloadTemplate(tpl.filename, tpl.content)}
-                        className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-xs font-semibold cursor-pointer"
+                        className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-[#F9F7F2] dark:text-[#0B1526] text-xs font-semibold cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{lang === 'te' ? 'డౌన్‌లోడ్ (.txt)' : 'Download (.txt)'}</span>
@@ -321,7 +337,7 @@ export const ClientToolsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setPreviewTemplateId(isPreviewing ? null : tpl.id)}
-                        className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#0F1B26] dark:text-white cursor-pointer"
+                        className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-md border border-[#0F1E36]/15 dark:border-[#B5945B]/25 text-xs font-semibold text-[#0F1E36] dark:text-white cursor-pointer"
                       >
                         {isPreviewing
                           ? lang === 'te'
@@ -334,7 +350,7 @@ export const ClientToolsPage: React.FC = () => {
                     </div>
 
                     {isPreviewing && (
-                      <pre className="mt-3 max-w-full p-3 sm:p-4 rounded bg-[#F3F5F6] dark:bg-[#0F1B26] border border-[#E2E7EC] dark:border-[#2A435B] text-xs font-mono-tabular text-[#0F1B26] dark:text-slate-200 whitespace-pre-wrap break-words overflow-x-auto">
+                      <pre className="mt-3 max-w-full p-3 sm:p-4 rounded bg-[#F1EFEA] dark:bg-[#0B1526] border border-[#0F1E36]/12 dark:border-[#B5945B]/20 text-xs font-mono-tabular text-[#0F1E36] dark:text-slate-200 whitespace-pre-wrap break-words overflow-x-auto">
                         {tpl.content}
                       </pre>
                     )}
@@ -342,7 +358,7 @@ export const ClientToolsPage: React.FC = () => {
                 );
               })}
             </div>
-            <p className="text-xs text-[#526475] dark:text-slate-400">
+            <p className="text-xs text-[#334155] dark:text-slate-400">
               {pickText(ADVOCATE_PROFILE.bciDisclaimer, lang)}
             </p>
           </section>

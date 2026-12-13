@@ -1,5 +1,5 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
-import { sanitizeServerText } from './validation.js';
+import { sanitizeServerText } from './validation.ts';
 
 const SYSTEM_INSTRUCTION = `You are "ASK ARUN", the AI-assisted legal information and chamber guidance assistant on the official informational website of Arun Alluri, Advocate (Bar Enrolment No. TS/2834/2026).
 
@@ -22,14 +22,14 @@ ADVOCATE & CHAMBER PROFILE (Factual Reference):
   6. Commercial, Corporate & Arbitration (Sec. 11/34/37 Arbitration, NCLT/NCLAT, cheque dishonour Sec. 138 NI Act)
   7. Election Law (Election Petitions, nomination scrutiny & electoral disputes)
 
-STRICT BAR COUNCIL OF INDIA (RULE 36) COMPLIANCE RULES:
-1. Provide ONLY general legal information, procedural explanations (for example, how Article 226 writ petitions, anticipatory bail, trial stages, or chamber consultations generally work in Telangana & Indian courts), and chamber appointment guidance.
-2. Maintain a calm, factual, dignified, and respectful tone at all times.
-3. NEVER claim or imply that this chat creates an advocate-client relationship. State clearly when relevant that a formal relationship begins only upon written confirmation and execution of a Vakalatnama or engagement letter.
-4. NEVER guarantee case outcomes, bail grant, stay orders, or fixed court timelines. Explain that outcomes depend strictly on case records, evidence, statutes, and judicial discretion.
-5. NEVER use advertising language, self-praise, or superlatives (such as "best", "top", "#1", or win-rate claims).
-6. For any question involving specific case strategy, FIR facts, limitation deadlines, fee quotes, or document drafting, clearly advise the visitor to schedule a consultation using the website's Booking Form (/contact) or contact chambers directly (+91 8790274174).
-7. Keep responses clear, well-structured (short paragraphs or concise bullet points), and easy for citizens to follow. If the user writes in Telugu or asks for Telugu, respond in clear, respectful Telugu; otherwise respond in English.`;
+STRICT BAR COUNCIL OF INDIA (RULE 36) COMPLIANCE RULES (MANDATORY):
+1. Provide ONLY general legal information, statutory awareness, high-level court procedure explanations (for example, how Article 226 writ petitions, anticipatory bail, trial stages, document checklists, or chamber consultations generally work in Telangana & Indian courts), and chamber appointment logistics.
+2. Maintain a calm, institutional, dignified, and strictly non-promotional tone at all times.
+3. NEVER advertise, solicit legal work, rank yourself against others, cite win-rates, or use promotional superlatives (such as "best", "top", "#1", "expert", "guaranteed", or "unmatched").
+4. NEVER offer case-specific legal advice, evaluate merits of a caller's dispute, quote fees, or guarantee case outcomes, bail grant, stay orders, or fixed court timelines. State clearly that judicial outcomes depend strictly on formal records, evidence, statutes, and court discretion.
+5. NEVER claim or imply that this automated interaction creates an advocate-client relationship. Explicitly remind the visitor when relevant that an advocate-client engagement commences solely upon written confirmation and execution of a formal Vakalatnama or engagement letter.
+6. For any question involving specific case facts, FIR strategy, limitation calculations, document drafting, or consultation fees, politely decline to give individualized advice here and direct the visitor to schedule a chamber consultation via the Consultation Booking Form (/contact) or Client Utilities (/help-tools), or contact chambers at +91 8790274174.
+7. Keep responses crisp, structured with short paragraphs or clean numbered points, and easy for citizens to follow. If the visitor writes in Telugu or asks in Telugu mode, respond in clear, respectful Telugu; otherwise respond in English.`;
 
 const modelCooldownUntil = new Map<string, number>();
 
@@ -38,16 +38,37 @@ export function isGeminiKeyConfigured(): boolean {
   return Boolean(rawKey && rawKey !== 'MY_GEMINI_API_KEY');
 }
 
+const DEPRECATED_OR_INVALID_MODELS = new Set([
+  'gemini-1.5-flash',
+  'gemini-1.5-pro',
+  'gemini-pro',
+  'gemini-2.0-flash',
+  'gemini-2.0-pro',
+  'gemini-2.0-flash-thinking',
+  'gemini-3.1-flash-lite',
+]);
+
+function normalizeGeminiModel(raw?: string): string | null {
+  if (!raw) return null;
+  let cleaned = raw.trim();
+  if (!cleaned) return null;
+  if (cleaned.startsWith('models/')) {
+    cleaned = cleaned.slice('models/'.length);
+  }
+  if (!/^gemini-[a-z0-9.-]+$/i.test(cleaned)) {
+    return null;
+  }
+  if (DEPRECATED_OR_INVALID_MODELS.has(cleaned.toLowerCase())) {
+    return null;
+  }
+  return cleaned;
+}
+
 function getCandidateModels(): string[] {
-  const primary = process.env.GEMINI_MODEL?.trim() || 'gemini-4-hydrogen';
-  const fallback = process.env.GEMINI_FALLBACK_MODEL?.trim() || 'gemini-3.5-flash-lite';
-  const ordered = [
-    primary,
-    fallback,
-    'gemini-3.5-flash-lite',
-    'gemini-3.1-flash-lite',
-    'gemini-4-hydrogen',
-  ];
+  const primary = normalizeGeminiModel(process.env.GEMINI_MODEL) ?? 'gemini-4-hydrogen';
+  const fallback =
+    normalizeGeminiModel(process.env.GEMINI_FALLBACK_MODEL) ?? 'gemini-3.5-flash-lite';
+  const ordered = [primary, fallback, 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
   const unique: string[] = [];
   for (const m of ordered) {
     if (m && !unique.includes(m)) unique.push(m);

@@ -1,5 +1,3 @@
-import { collection, limit, onSnapshot, query } from 'firebase/firestore';
-import { db } from '../lib/firebase';
 import { GalleryPhoto, GalleryPhotoCategory } from '../types/legal';
 
 const GALLERY_REFRESH_EVENT = 'chambers-gallery-updated';
@@ -120,125 +118,45 @@ export async function uploadGalleryImageAuthenticated(
   };
 }
 
-function normalizeCategory(raw: unknown): GalleryPhotoCategory {
-  if (raw === 'High Court' || raw === 'Consultations' || raw === 'Updates' || raw === 'Chamber') {
-    return raw;
-  }
-  return 'Chamber';
-}
-
-function isoFromFirestoreField(value: unknown): string {
-  if (typeof value === 'string' && value.trim()) return value.trim();
-  if (
-    value &&
-    typeof value === 'object' &&
-    'toDate' in value &&
-    typeof (value as { toDate: () => Date }).toDate === 'function'
-  ) {
-    return (value as { toDate: () => Date }).toDate().toISOString();
-  }
-  return '';
-}
-
 export function subscribePublicGallery(
   onData: (photos: GalleryPhoto[], hiddenDefaultIds: string[]) => void
 ): () => void {
   let active = true;
-  let apiPhotos: GalleryPhoto[] = [];
-  let apiHiddenIds: string[] = [];
-  let firestorePhotos: GalleryPhoto[] = [];
-  let firestoreHiddenIds: string[] = [];
 
-  const emitMerged = () => {
-    if (!active) return;
-    const byId = new Map<string, GalleryPhoto>();
-    for (const p of firestorePhotos) {
-      if (p.id && p.imageUrl) byId.set(p.id, p);
-    }
-    for (const p of apiPhotos) {
-      if (p.id && p.imageUrl) byId.set(p.id, p);
-    }
-    const mergedPhotos = Array.from(byId.values()).sort((a, b) =>
-      (b.createdAt || '').localeCompare(a.createdAt || '')
-    );
-    const mergedHidden = Array.from(new Set([...firestoreHiddenIds, ...apiHiddenIds]));
-    onData(mergedPhotos, mergedHidden);
-  };
-
-  const fetchLatest = async () => {
+  const fetchLatest = async (forceFresh = false) => {
     try {
-      const res = await fetch('/api/public/gallery');
+      const endpoint = forceFresh ? '/api/public/gallery?fresh=1' : '/api/public/gallery';
+      const res = await fetch(endpoint, forceFresh ? { cache: 'no-store' } : undefined);
       if (!res.ok || !active) return;
       const data = (await res.json()) as {
         photos?: GalleryPhoto[];
         hiddenDefaultIds?: string[];
       };
       if (!active) return;
-      apiPhotos = Array.isArray(data.photos) ? data.photos : [];
-      apiHiddenIds = Array.isArray(data.hiddenDefaultIds) ? data.hiddenDefaultIds : [];
-      emitMerged();
+      const photos = Array.isArray(data.photos)
+        ? data.photos
+            .filter((p) => p && p.id && p.imageUrl)
+            .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
+        : [];
+      const hiddenIds = Array.isArray(data.hiddenDefaultIds) ? data.hiddenDefaultIds : [];
+      onData(photos, hiddenIds);
     } catch {
-      // Non-blocking fallback to Firestore snapshot / built-in gallery items
+      // Non-blocking fallback to built-in gallery items
     }
   };
 
-  void fetchLatest();
+  void fetchLatest(false);
 
-  const onRefresh = () => void fetchLatest();
+  const onRefresh = () => void fetchLatest(true);
   if (typeof window !== 'undefined') {
     window.addEventListener(GALLERY_REFRESH_EVENT, onRefresh);
   }
-
-  // Real-time Firestore listener (works directly with public read rules even without server credentials)
-  const unsubPhotos = onSnapshot(
-    query(collection(db, 'gallery_photos'), limit(150)),
-    (snap) => {
-      const items: Array<{ photo: GalleryPhoto; sortKey: string }> = snap.docs.map((docSnap) => {
-        const d = docSnap.data();
-        const createdAt =
-          typeof d.createdDate === 'string' && d.createdDate.trim()
-            ? d.createdDate.trim()
-            : new Date().toISOString().slice(0, 10);
-        const sortKey = isoFromFirestoreField(d.serverUpdatedAt) || createdAt;
-        return {
-          sortKey,
-          photo: {
-            id: String(d.id || docSnap.id),
-            title: String(d.title || 'Chamber Update'),
-            caption: String(d.caption || ''),
-            category: normalizeCategory(d.category),
-            imageUrl: String(d.imageUrl || ''),
-            storagePath: typeof d.storagePath === 'string' ? d.storagePath : undefined,
-            alt: typeof d.alt === 'string' ? d.alt : undefined,
-            createdAt,
-          },
-        };
-      });
-      items.sort((a, b) => b.sortKey.localeCompare(a.sortKey));
-      firestorePhotos = items.map((item) => item.photo);
-      emitMerged();
-      void fetchLatest();
-    },
-    () => undefined
-  );
-
-  const unsubHidden = onSnapshot(
-    query(collection(db, 'gallery_hidden'), limit(100)),
-    (snap) => {
-      firestoreHiddenIds = snap.docs.map((d) => String(d.data().photoId || d.id));
-      emitMerged();
-      void fetchLatest();
-    },
-    () => undefined
-  );
 
   return () => {
     active = false;
     if (typeof window !== 'undefined') {
       window.removeEventListener(GALLERY_REFRESH_EVENT, onRefresh);
     }
-    unsubPhotos();
-    unsubHidden();
   };
 }
 

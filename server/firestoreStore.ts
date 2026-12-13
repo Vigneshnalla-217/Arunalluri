@@ -1,8 +1,8 @@
 import crypto from 'crypto';
 import { Timestamp } from 'firebase-admin/firestore';
-import { getAdminDb, hasServiceAccountCredentials } from './firebaseAdmin.js';
-import { deleteGalleryImageFromStorage } from './storageUpload.js';
-import type { EnquiryStatus } from './validation.js';
+import { getAdminDb, hasServiceAccountCredentials } from './firebaseAdmin.ts';
+import { deleteGalleryImageFromStorage } from './storageUpload.ts';
+import type { EnquiryStatus } from './validation.ts';
 
 export interface ConsultationEnquiry {
   id: string;

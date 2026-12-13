@@ -1,8 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { authenticateAdminRequest } from '../../server/auth.js';
-import { appendActivityLog, getAdminOverviewData } from '../../server/firestoreStore.js';
-import { readJsonBody, sendJson } from '../../server/http.js';
-import { sanitizeServerText } from '../../server/validation.js';
+import { authenticateAdminRequest } from '../../server/auth.ts';
+import { appendActivityLog, getAdminOverviewData } from '../../server/firestoreStore.ts';
+import { readJsonBody, sendJson } from '../../server/http.ts';
+import { sanitizeServerText } from '../../server/validation.ts';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const admin = await authenticateAdminRequest(req, res);

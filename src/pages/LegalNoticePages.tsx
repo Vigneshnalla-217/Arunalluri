@@ -9,23 +9,23 @@ export const LegalNoticePage: React.FC<{ type: 'privacy' | 'terms' }> = ({ type 
   const doc = type === 'privacy' ? LEGAL_DOCUMENTS.privacyPolicy : LEGAL_DOCUMENTS.terms;
 
   return (
-    <div className="bg-[#F3F5F6] dark:bg-[#0F1B26] py-12 sm:py-16">
+    <div className="bg-[#F9F7F2] dark:bg-[#0B1526] py-12 sm:py-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#334454] dark:text-slate-300 hover:text-[#0F1B26] dark:hover:text-white cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#334155] dark:text-slate-300 hover:text-[#0F1E36] dark:hover:text-white cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>{lang === 'te' ? 'హోమ్ పేజీకి వెళ్లండి' : 'Back to Home'}</span>
+          <span>{lang === 'te' ? 'హోమ్ పేజీకి వెళ్లండి' : 'Back to Chambers Home'}</span>
         </button>
 
-        <article className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-10 space-y-6">
-          <header className="border-b border-[#D9B25F]/40 pb-5 space-y-2">
-            <p className="text-xs font-mono-tabular text-[#8A6518] dark:text-[#D9B25F]">
+        <article className="bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-10 space-y-6">
+          <header className="border-b border-[#B5945B]/40 pb-5 space-y-2">
+            <p className="text-xs font-mono-tabular text-[#7A5E2E] dark:text-[#B5945B]">
               {pickText(doc.updated, lang)} · {ADVOCATE_PROFILE.barNumber}
             </p>
-            <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0F1B26] dark:text-white">
+            <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0F1E36] dark:text-white">
               {pickText(doc.title, lang)}
             </h1>
           </header>
@@ -33,18 +33,18 @@ export const LegalNoticePage: React.FC<{ type: 'privacy' | 'terms' }> = ({ type 
           <div className="space-y-6">
             {doc.sections.map((section, idx) => (
               <section key={idx} className="space-y-2">
-                <h2 className="font-serif-display text-xl font-semibold text-[#0F1B26] dark:text-white">
+                <h2 className="font-serif-display text-xl font-semibold text-[#0F1E36] dark:text-white">
                   {pickText(section.heading, lang)}
                 </h2>
-                <p className="text-sm sm:text-base text-[#334454] dark:text-slate-300 leading-relaxed">
+                <p className="text-sm sm:text-base text-[#334155] dark:text-slate-300 leading-relaxed">
                   {pickText(section.body, lang)}
                 </p>
               </section>
             ))}
           </div>
 
-          <div className="pt-5 border-t border-[#E2E7EC] dark:border-[#23394F]">
-            <p className="text-xs text-[#526475] dark:text-slate-400 leading-relaxed">
+          <div className="pt-5 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20">
+            <p className="text-xs text-[#334155] dark:text-slate-400 leading-relaxed">
               {pickText(ADVOCATE_PROFILE.bciDisclaimer, lang)}
             </p>
           </div>

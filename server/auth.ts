@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getAdminAuth, hasServiceAccountCredentials } from './firebaseAdmin.js';
+import { getAdminAuth, hasServiceAccountCredentials } from './firebaseAdmin.ts';
 
 export interface VerifiedAdminUser {
   uid: string;

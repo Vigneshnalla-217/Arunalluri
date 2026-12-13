@@ -25,16 +25,16 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
       <div
         role="img"
         aria-label={alt}
-        className={`${aspectClass} w-full bg-[#0F1B26] text-white flex flex-col items-center justify-center p-6 text-center border-b border-[#E2E7EC] dark:border-[#23394F] ${className}`}
+        className={`${aspectClass} w-full bg-[#0F1E36] text-white flex flex-col items-center justify-center p-6 text-center border-b border-[#E6E1D6] dark:border-[#243A57] ${className}`}
       >
-        <Scale className="w-7 h-7 text-[#D9B25F] mb-2" aria-hidden="true" />
+        <Scale className="w-7 h-7 text-[#B5945B] mb-2" aria-hidden="true" />
         <p className="font-serif-display text-sm font-semibold text-white">{fallbackTitle}</p>
       </div>
     );
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#16283A] ${aspectClass} ${className}`}>
+    <div className={`relative overflow-hidden bg-[#11213A] ${aspectClass} ${className}`}>
       <img
         src={src}
         alt={alt}

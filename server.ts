@@ -5,17 +5,17 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import healthHandler from './api/health.js';
-import askArunHandler from './api/ask-arun.js';
-import publicGalleryHandler from './api/public/gallery.js';
-import publicContentHandler from './api/public/content.js';
-import consultationsHandler from './api/consultations/index.js';
-import consultationStatusHandler from './api/consultations/status.js';
-import adminMeHandler from './api/admin/me.js';
-import adminOverviewHandler from './api/admin/overview.js';
-import adminGalleryHandler from './api/admin/gallery.js';
-import adminEnquiriesHandler from './api/admin/enquiries.js';
-import adminContentHandler from './api/admin/content.js';
+import healthHandler from './api/health.ts';
+import askArunHandler from './api/ask-arun.ts';
+import publicGalleryHandler from './api/public/gallery.ts';
+import publicContentHandler from './api/public/content.ts';
+import consultationsHandler from './api/consultations/index.ts';
+import consultationStatusHandler from './api/consultations/status.ts';
+import adminMeHandler from './api/admin/me.ts';
+import adminOverviewHandler from './api/admin/overview.ts';
+import adminGalleryHandler from './api/admin/gallery.ts';
+import adminEnquiriesHandler from './api/admin/enquiries.ts';
+import adminContentHandler from './api/admin/content.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,6 +31,11 @@ async function startDevServer() {
       res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     }
     next();
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    req.url = '/api/public/content?format=sitemap';
+    void publicContentHandler(req, res);
   });
 
   app.all('/api/health', (req, res) => void healthHandler(req, res));
@@ -65,8 +70,14 @@ async function startDevServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req: Request, res: Response) => {
+    app.use(express.static(distDir, { redirect: false }));
+    app.get('*', (req: Request, res: Response) => {
+      const cleanRel = req.path.replace(/^\/+|\/+$/g, '');
+      const prerenderedFile = cleanRel ? path.join(distDir, cleanRel, 'index.html') : '';
+      if (prerenderedFile && fs.existsSync(prerenderedFile)) {
+        res.sendFile(prerenderedFile);
+        return;
+      }
       const indexFile = path.join(distDir, 'index.html');
       if (fs.existsSync(indexFile)) {
         res.sendFile(indexFile);

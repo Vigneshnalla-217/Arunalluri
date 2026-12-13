@@ -71,7 +71,7 @@ export const ADVOCATE_PROFILE = {
   },
   photos: {
     aboutFull: '/assets/chambers/arun-chambers-full.webp',
-    heroPortrait: '/assets/chambers/arun-hero.webp',
+    heroPortrait: EDITORIAL_IMAGES.heroPortrait,
     studioPortrait: '/assets/chambers/arun-studio.webp',
   },
   bciDisclaimer: {
@@ -85,8 +85,8 @@ export const UI_COPY = {
     practiceAreas: { en: 'Practice Areas', te: 'న్యాయ సేవలు' },
     about: { en: 'About', te: 'పరిచయం' },
     gallery: { en: 'Gallery', te: 'గ్యాలరీ' },
-    helpTools: { en: 'Help Tools', te: 'సహాయ సాధనాలు' },
-    articles: { en: 'Articles', te: 'వ్యాసాలు' },
+    helpTools: { en: 'Client Utilities', te: 'సహాయ సాధనాలు' },
+    articles: { en: 'Legal Insights', te: 'వ్యాసాలు' },
     bookConsultation: { en: 'Book Consultation', te: 'సంప్రదింపు బుక్ చేయండి' },
     contact: { en: 'Contact', te: 'సంప్రదించండి' },
   },
@@ -1504,3 +1504,110 @@ export const INITIAL_GALLERY_PHOTOS: GalleryPhoto[] = [
     isDefault: true,
   },
 ];
+
+export interface LegalGlossaryTerm {
+  id: string;
+  term: BilingualText;
+  statuteRef: string;
+  definition: BilingualText;
+}
+
+export const LEGAL_GLOSSARY: LegalGlossaryTerm[] = [
+  {
+    id: 'writ-petition',
+    term: {
+      en: 'Writ Petition',
+      te: 'రిట్ పిటిషన్',
+    },
+    statuteRef: 'Article 226 · Constitution of India',
+    definition: {
+      en: 'A constitutional petition filed directly before a High Court seeking judicial review of administrative action, inaction, or violation of fundamental or legal rights by public authorities.',
+      te: 'ప్రభుత్వ లేదా చట్టబద్ధ అధికారుల చర్యలు, నిర్లక్ష్యం లేదా ప్రాథమిక హక్కుల ఉల్లంఘనపై హైకోర్టులో దాఖలు చేసే రాజ్యాంగ పిటిషన్.',
+    },
+  },
+  {
+    id: 'anticipatory-bail',
+    term: {
+      en: 'Anticipatory Bail',
+      te: 'ముందస్తు బెయిల్',
+    },
+    statuteRef: 'Section 482 BNSS (formerly Sec. 438 CrPC)',
+    definition: {
+      en: 'A direction sought from the Sessions Court or High Court prior to arrest, requesting bail in the event a person is arrested in connection with a non-bailable offence.',
+      te: 'నాన్-బెయిలబుల్ కేసులో అరెస్టు అయ్యే అవకాశం ఉన్నప్పుడు, అరెస్టుకు ముందే సెషన్స్ కోర్టు లేదా హైకోర్టు నుండి కోరే బెయిల్ ఉత్తర్వు.',
+    },
+  },
+  {
+    id: 'fir-quash',
+    term: {
+      en: 'FIR / Proceedings Quashing',
+      te: 'ఎఫ్‌ఐఆర్ రద్దు పిటిషన్ (Quash)',
+    },
+    statuteRef: 'Section 528 BNSS (formerly Sec. 482 CrPC)',
+    definition: {
+      en: 'A petition invoking the inherent jurisdiction of the High Court to set aside an FIR or criminal proceedings where statutory thresholds or abuse of process are demonstrated.',
+      te: 'చట్టపరమైన ఆధారాలు లేనప్పుడు లేదా ప్రక్రియ దుర్వినియోగం జరిగినప్పుడు ఎఫ్‌ఐఆర్ లేదా క్రిమినల్ కేసును రద్దు చేయాలని హైకోర్టులో దాఖలు చేసే పిటిషన్.',
+    },
+  },
+  {
+    id: 'caveat',
+    term: {
+      en: 'Caveat Petition',
+      te: 'కేవియట్ పిటిషన్',
+    },
+    statuteRef: 'Section 148A CPC',
+    definition: {
+      en: 'A formal notice filed in court requesting that no ex-parte interim order be passed in an expected suit or appeal without first giving notice and hearing to the caveat filer.',
+      te: 'ఎదుటిపక్షం దాఖలు చేయబోయే కేసులో తమ వాదన వినకుండా ఏకపక్ష మధ్యంతర ఉత్తర్వులు జారీ చేయవద్దని కోరుతూ కోర్టులో వేసే ముందస్తు నోటీసు.',
+    },
+  },
+  {
+    id: 'temporary-injunction',
+    term: {
+      en: 'Temporary Injunction',
+      te: 'తాత్కాలిక నిషేధాజ్ఞ (ఇంజంక్షన్)',
+    },
+    statuteRef: 'Order XXXIX Rules 1 & 2 CPC',
+    definition: {
+      en: 'An interim civil court order restraining a party from altering possession, alienating property, or taking disputed action until the civil suit is decided.',
+      te: 'సివిల్ దావా తుది తీర్పు వచ్చే వరకు ఆస్తి స్వాధీనం మార్చకుండా లేదా వివాదాస్పద చర్యలు చేయకుండా కోర్టు ఇచ్చే మధ్యంతర నిషేధాజ్ఞ.',
+    },
+  },
+  {
+    id: 'vakalatnama',
+    term: {
+      en: 'Vakalatnama',
+      te: 'వకాలత్‌నామా',
+    },
+    statuteRef: 'Order III CPC · Bar Rules',
+    definition: {
+      en: 'A written authorization signed by a litigant empowering a duly enrolled Advocate to appear, plead, and act on their behalf before a specific court or tribunal.',
+      te: 'నిర్దిష్ట కోర్టు లేదా ట్రిబ్యునల్ ముందు తమ తరఫున వాదించడానికి మరియు ప్రాతినిధ్యం వహించడానికి న్యాయవాదికి కక్షిదారు ఇచ్చే వ్రాతపూర్వక అధికారం.',
+    },
+  },
+  {
+    id: 'charge-sheet',
+    term: {
+      en: 'Charge Sheet (Police Report)',
+      te: 'చార్జిషీట్ (తుది నివేదిక)',
+    },
+    statuteRef: 'Section 193 BNSS (formerly Sec. 173 CrPC)',
+    definition: {
+      en: 'The final report submitted by the investigating police officer to the Magistrate after completing investigation of an FIR, detailing witnesses, evidence, and statutory offences.',
+      te: 'ఎఫ్‌ఐఆర్ దర్యాప్తు పూర్తయిన తర్వాత సాక్షులు, ఆధారాలు మరియు సెక్షన్లతో పోలీసులు మేజిస్ట్రేట్ కోర్టుకు సమర్పించే తుది నివేదిక.',
+    },
+  },
+  {
+    id: 'mact-macma',
+    term: {
+      en: 'MACT & MACMA Appeal',
+      te: 'MACT క్లెయిమ్ & MACMA అప్పీల్',
+    },
+    statuteRef: 'Motor Vehicles Act',
+    definition: {
+      en: 'Claims filed before the Motor Accidents Claims Tribunal seeking statutory compensation for injury or fatality, with appellate challenges (MACMA) heard before the High Court.',
+      te: 'రోడ్డు ప్రమాద గాయాలు లేదా మరణాల పరిహారం కోసం MACT ట్రిబ్యునల్‌లో దాఖలు చేసే క్లెయిమ్ మరియు హైకోర్టులో దాఖలు చేసే MACMA అప్పీల్.',
+    },
+  },
+];
+

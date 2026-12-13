@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { getAdminBucket, getFirebaseRuntimeConfig } from './firebaseAdmin.js';
+import { getAdminBucket, getFirebaseRuntimeConfig } from './firebaseAdmin.ts';
 
 export interface UploadedGalleryAsset {
   fileName: string;

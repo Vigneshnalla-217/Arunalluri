@@ -14,6 +14,11 @@ interface AppContextValue {
   cycleTextSize: () => void;
   searchOpen: boolean;
   setSearchOpen: (open: boolean) => void;
+  askArunOpen: boolean;
+  setAskArunOpen: (open: boolean) => void;
+  askArunSeedPrompt: string | null;
+  setAskArunSeedPrompt: (prompt: string | null) => void;
+  openAskArun: (prompt?: string) => void;
   currentPath: string;
   navigate: (path: string) => void;
   bookingPrefill: BookingPrefill | null;
@@ -49,6 +54,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [searchOpen, setSearchOpen] = useState(false);
+  const [askArunOpen, setAskArunOpen] = useState(false);
+  const [askArunSeedPrompt, setAskArunSeedPrompt] = useState<string | null>(null);
 
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (typeof window !== 'undefined') {
@@ -109,6 +116,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       window.history.pushState({}, '', fullUrl);
     }
     setCurrentPath(normalized);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('chambers-route-change'));
+    }
 
     if (hashPart) {
       window.setTimeout(() => {
@@ -152,6 +162,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [navigate]
   );
 
+  const openAskArun = useCallback((prompt?: string) => {
+    if (prompt && prompt.trim()) {
+      setAskArunSeedPrompt(prompt.trim());
+    }
+    setAskArunOpen(true);
+  }, []);
+
   return (
     <AppContext.Provider
       value={{
@@ -167,6 +184,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         cycleTextSize,
         searchOpen,
         setSearchOpen,
+        askArunOpen,
+        setAskArunOpen,
+        askArunSeedPrompt,
+        setAskArunSeedPrompt,
+        openAskArun,
         currentPath,
         navigate,
         bookingPrefill,

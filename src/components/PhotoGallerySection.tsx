@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Camera,
   ChevronLeft,
@@ -16,6 +16,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { useFirebaseAuth } from '../context/FirebaseAuthContext';
 import { INITIAL_GALLERY_PHOTOS } from '../data/advocateData';
+import { EDITORIAL_IMAGES } from '../data/editorialAssets';
 import {
   adminCreateGalleryPhoto,
   adminDeleteGalleryPhoto,
@@ -28,7 +29,7 @@ import {
 import { GalleryPhoto, GalleryPhotoCategory } from '../types/legal';
 import { sanitizeImageUrl, sanitizeInput } from '../utils/sanitize';
 
-const DEFAULT_UPDATE_IMAGE_URL = '/assets/images/legal_research.webp';
+const DEFAULT_UPDATE_IMAGE_URL = EDITORIAL_IMAGES.legalResearch;
 
 const CATEGORIES: Array<'All' | GalleryPhotoCategory> = [
   'All',
@@ -62,6 +63,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [showPostModal, setShowPostModal] = useState(false);
   const [editingPhoto, setEditingPhoto] = useState<GalleryPhoto | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   // Post / Upload Photo form state (authorized admins only)
   const [sourceMode, setSourceMode] = useState<'upload' | 'url'>('upload');
@@ -390,24 +392,24 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
     <section
       id="photo-gallery"
       aria-labelledby="photo-gallery-heading"
-      className="print-hide-when-chamber print-hide-when-checklist print-hide-when-brief py-14 sm:py-20 bg-white dark:bg-[#16283A] border-y border-[#E2E7EC] dark:border-[#23394F]"
+      className="print-hide-when-chamber print-hide-when-checklist print-hide-when-brief py-14 sm:py-20 bg-white dark:bg-[#11213A] border-y border-[#E6E1D6] dark:border-[#243A57]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D9B25F]/40 pb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#B5945B]/40 pb-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-mono-tabular font-semibold text-[#8A6518] dark:text-[#D9B25F] uppercase tracking-wider">
+            <p className="text-xs font-mono-tabular font-semibold text-[#7A5E2E] dark:text-[#B5945B] uppercase tracking-[0.14em]">
               {lang === 'te' ? 'ఛాంబర్ & హైకోర్టు ఆర్కైవ్' : 'Chambers & Court Archive'}
             </p>
             <h2
               id="photo-gallery-heading"
-              className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#0F1B26] dark:text-white"
+              className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#0F1E36] dark:text-white"
             >
               {lang === 'te'
                 ? 'ఛాంబర్ నవీకరణలు & ఫోటో గ్యాలరీ'
                 : 'Chamber Updates & Photo Gallery'}
             </h2>
-            <p className="text-sm sm:text-base text-[#334454] dark:text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#334155] dark:text-slate-300 leading-relaxed">
               {lang === 'te'
                 ? 'తెలంగాణ హైకోర్టు ప్రాంగణం, సరూర్‌నగర్ ఛాంబర్ మరియు అధికారిక ఛాంబర్ నవీకరణలకు సంబంధించిన చిత్రాలు.'
                 : 'Visual archive of High Court chambers, Saroor Nagar office, and official chamber updates.'}
@@ -417,7 +419,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
           {/* Admin-only Gallery Management Controls */}
           {isAdmin && (
             <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#F3F5F6] dark:bg-[#0F1B26] border border-[#D9B25F]/50 text-xs font-mono-tabular text-[#0F1B26] dark:text-[#D9B25F] max-w-full min-w-0">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#F9F7F2] dark:bg-[#0B1526] border border-[#B5945B]/50 text-xs font-mono-tabular text-[#0F1E36] dark:text-[#B5945B] max-w-full min-w-0">
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="truncate">{lang === 'te' ? 'అడ్మిన్ మోడ్' : 'Admin Mode'}</span>
               </span>
@@ -425,7 +427,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
               <button
                 type="button"
                 onClick={() => navigate('/admin')}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#0F1B26] dark:text-white hover:border-[#D9B25F] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#0F1E36] dark:text-white hover:border-[#B5945B] transition-colors cursor-pointer"
               >
                 <span>{lang === 'te' ? 'అడ్మిన్ డ్యాష్‌బోర్డ్' : 'Admin Dashboard'}</span>
               </button>
@@ -434,7 +436,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                 <button
                   type="button"
                   onClick={() => void handleRestoreDefaults()}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#334454] dark:text-slate-200 hover:border-[#D9B25F] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#334155] dark:text-slate-200 hover:border-[#B5945B] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{lang === 'te' ? 'డిఫాల్ట్ పునరుద్ధరించండి' : 'Restore Defaults'}</span>
@@ -444,7 +446,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
               <button
                 type="button"
                 onClick={() => setShowPostModal(true)}
-                className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold hover:bg-[#16283A] dark:hover:bg-[#e3be6d] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#1C3557] dark:hover:bg-[#C9A86A] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap shrink-0"
               >
                 <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
@@ -459,7 +461,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
         {isAdmin && actionBanner && (
           <div
             role="status"
-            className="p-3.5 rounded-md bg-[#FBF8F1] dark:bg-[#0F1B26] border border-[#D9B25F]/60 text-xs font-medium text-[#0F1B26] dark:text-[#D9B25F]"
+            className="p-3.5 rounded-md bg-[#F9F7F2] dark:bg-[#0B1526] border border-[#B5945B]/60 text-xs font-medium text-[#0F1E36] dark:text-[#B5945B]"
           >
             {actionBanner}
           </div>
@@ -482,8 +484,8 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                 onClick={() => setActiveCategory(cat)}
                 className={`min-h-[40px] sm:min-h-0 px-3.5 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
                   active
-                    ? 'bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] border-[#0F1B26] dark:border-[#D9B25F]'
-                    : 'bg-[#F3F5F6] dark:bg-[#0F1B26] text-[#334454] dark:text-slate-300 border-[#E2E7EC] dark:border-[#23394F] hover:border-[#D9B25F]'
+                    ? 'bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] border-[#0F1E36] dark:border-[#B5945B]'
+                    : 'bg-[#F9F7F2] dark:bg-[#0B1526] text-[#334155] dark:text-slate-300 border-[#E6E1D6] dark:border-[#243A57] hover:border-[#B5945B]'
                 }`}
               >
                 {lang === 'te' ? CATEGORY_LABELS[cat].te : CATEGORY_LABELS[cat].en}
@@ -494,9 +496,9 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
 
         {/* Photo Grid */}
         {displayedPhotos.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] p-10 text-center space-y-3">
-            <Camera className="w-8 h-8 mx-auto text-[#8A6518] dark:text-[#D9B25F]" aria-hidden="true" />
-            <p className="text-sm font-medium text-[#0F1B26] dark:text-white">
+          <div className="rounded-lg border border-dashed border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] p-10 text-center space-y-3">
+            <Camera className="w-8 h-8 mx-auto text-[#7A5E2E] dark:text-[#B5945B]" aria-hidden="true" />
+            <p className="text-sm font-medium text-[#0F1E36] dark:text-white">
               {lang === 'te'
                 ? 'ఈ విభాగంలో ప్రస్తుతం ఫోటోలు లేవు.'
                 : 'No photographs or updates found in this category.'}
@@ -505,7 +507,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
               <button
                 type="button"
                 onClick={() => setShowPostModal(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-semibold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{lang === 'te' ? 'మొదటి ఫోటో పోస్ట్ చేయండి' : 'Post Photo / Update'}</span>
@@ -520,7 +522,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
               return (
                 <article
                   key={photo.id}
-                  className="group relative bg-[#F3F5F6] dark:bg-[#0F1B26] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg overflow-hidden flex flex-col hover:border-[#D9B25F] transition-colors"
+                  className="group relative bg-[#F9F7F2] dark:bg-[#0B1526] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg overflow-hidden flex flex-col hover:border-[#B5945B] transition-colors"
                 >
                   <div
                     role="button"
@@ -533,11 +535,11 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                       }
                     }}
                     aria-label={`Open ${photo.title} in full view`}
-                    className="relative aspect-[4/3] overflow-hidden bg-[#16283A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B25F]"
+                    className="relative aspect-[4/3] overflow-hidden bg-[#11213A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5945B]"
                   >
                     {isBroken ? (
                       <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-300 space-y-2">
-                        <ImageOff className="w-7 h-7 text-[#D9B25F]" aria-hidden="true" />
+                        <ImageOff className="w-7 h-7 text-[#B5945B]" aria-hidden="true" />
                         <p className="font-serif-display text-sm text-white">{photo.title}</p>
                         <p className="text-xs text-slate-400">
                           {lang === 'te' ? 'చిత్రం లోడ్ కాలేదు' : 'Image preview unavailable'}
@@ -560,10 +562,10 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                     {/* Subtle Editorial Gradient Overlay */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0F1B26]/80 via-[#0F1B26]/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B1526]/85 via-[#0B1526]/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"
                     />
                     <div className="pointer-events-none absolute bottom-3 left-3 right-12">
-                      <p className="text-[11px] font-mono-tabular text-[#D9B25F]">
+                      <p className="text-[11px] font-mono-tabular text-[#B5945B]">
                         {photo.category} · {photo.createdAt}
                       </p>
                     </div>
@@ -580,7 +582,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                         }}
                         title={lang === 'te' ? 'శీర్షిక & వివరణ సవరించండి' : 'Edit title & description'}
                         aria-label={`Edit ${photo.title}`}
-                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-md bg-[#0F1B26]/85 hover:bg-[#16283A] text-[#D9B25F] border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-md bg-[#0F1E36]/85 hover:bg-[#1C3557] text-[#B5945B] border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <Pencil className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                       </button>
@@ -592,7 +594,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                         }}
                         title={lang === 'te' ? 'ఫోటో తొలగించండి' : 'Remove photo'}
                         aria-label={`Remove ${photo.title}`}
-                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-md bg-[#0F1B26]/85 hover:bg-[#9E1C20] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-md bg-[#0F1E36]/85 hover:bg-[#6B1D1D] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                       </button>
@@ -602,17 +604,17 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                   {/* Caption Block */}
                   <div className="p-4 sm:p-5 space-y-1.5 flex-1 flex flex-col justify-between">
                     <div className="space-y-1">
-                      <h3 className="font-serif-display text-lg font-semibold text-[#0F1B26] dark:text-white leading-snug">
+                      <h3 className="font-serif-display text-lg font-semibold text-[#0F1E36] dark:text-white leading-snug">
                         {photo.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#334454] dark:text-slate-300 leading-relaxed line-clamp-2">
+                      <p className="text-xs sm:text-sm text-[#334155] dark:text-slate-300 leading-relaxed line-clamp-2">
                         {photo.caption}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setLightboxIndex(index)}
-                      className="pt-2 min-h-[40px] sm:min-h-0 flex items-center text-left text-xs font-semibold text-[#8A6518] dark:text-[#D9B25F] hover:underline cursor-pointer"
+                      className="pt-2 min-h-[40px] sm:min-h-0 flex items-center text-left text-xs font-semibold text-[#7A5E2E] dark:text-[#B5945B] hover:underline cursor-pointer"
                     >
                       {lang === 'te' ? 'పూర్తిగా చూడండి →' : 'View full image →'}
                     </button>
@@ -626,7 +628,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                 <button
                   type="button"
                   onClick={() => navigate('/gallery')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[#0F1B26] dark:border-[#D9B25F] text-xs sm:text-sm font-semibold text-[#0F1B26] dark:text-[#D9B25F] hover:bg-[#0F1B26] hover:text-white dark:hover:bg-[#D9B25F] dark:hover:text-[#0F1B26] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[#0F1E36] dark:border-[#B5945B] text-xs sm:text-sm font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:bg-[#0F1E36] hover:text-white dark:hover:bg-[#B5945B] dark:hover:text-[#0F1E36] transition-colors cursor-pointer"
                 >
                   <span>
                     {lang === 'te'
@@ -640,37 +642,59 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
         )}
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal (Keyboard + Touch Swipe Navigation) */}
       {currentLightboxPhoto && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={currentLightboxPhoto.title}
           onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-50 bg-[#0F1B26]/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0B1526]/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl bg-white dark:bg-[#16283A] border border-[#D9B25F]/60 rounded-xl overflow-hidden shadow-2xl my-auto max-h-[88dvh] flex flex-col"
+            onTouchStart={(e) => {
+              touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = touchStartX.current;
+              touchStartX.current = null;
+              if (startX === null || displayedPhotos.length <= 1) return;
+              const endX = e.changedTouches[0]?.clientX ?? startX;
+              const delta = endX - startX;
+              if (Math.abs(delta) < 42) return;
+              if (delta < 0) {
+                setLightboxIndex((prev) =>
+                  prev === null ? 0 : (prev + 1) % displayedPhotos.length
+                );
+              } else {
+                setLightboxIndex((prev) =>
+                  prev === null
+                    ? 0
+                    : (prev - 1 + displayedPhotos.length) % displayedPhotos.length
+                );
+              }
+            }}
+            className="relative w-full max-w-4xl bg-white dark:bg-[#11213A] border border-[#B5945B]/60 rounded-xl overflow-hidden shadow-2xl my-auto max-h-[88dvh] flex flex-col"
           >
-            <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 bg-[#0F1B26] text-white border-b border-[#D9B25F]/40 shrink-0">
-              <p className="text-xs font-mono-tabular text-[#D9B25F] truncate">
+            <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 bg-[#0F1E36] text-white border-b border-[#B5945B]/40 shrink-0">
+              <p className="text-xs font-mono-tabular text-[#B5945B] truncate">
                 {currentLightboxPhoto.category} · {currentLightboxPhoto.createdAt}
               </p>
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close lightbox"
-                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#16283A] cursor-pointer shrink-0"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#1C3557] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative bg-[#09121A] flex items-center justify-center max-h-[50dvh] sm:max-h-[62vh] overflow-hidden">
+            <div className="relative bg-[#0B1526] flex items-center justify-center max-h-[50dvh] sm:max-h-[62vh] overflow-hidden">
               {brokenIds[currentLightboxPhoto.id] ? (
                 <div className="py-16 px-6 text-center text-slate-300 space-y-2">
-                  <ImageOff className="w-10 h-10 mx-auto text-[#D9B25F]" />
+                  <ImageOff className="w-10 h-10 mx-auto text-[#B5945B]" />
                   <p className="text-sm">{currentLightboxPhoto.title}</p>
                 </div>
               ) : (
@@ -697,7 +721,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                       )
                     }
                     aria-label="Previous photo"
-                    className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F1B26]/80 text-white border border-[#D9B25F]/60 flex items-center justify-center hover:bg-[#0F1B26] cursor-pointer"
+                    className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F1E36]/85 text-white border border-[#B5945B]/60 flex items-center justify-center hover:bg-[#0F1E36] cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -709,7 +733,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                       )
                     }
                     aria-label="Next photo"
-                    className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F1B26]/80 text-white border border-[#D9B25F]/60 flex items-center justify-center hover:bg-[#0F1B26] cursor-pointer"
+                    className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F1E36]/85 text-white border border-[#B5945B]/60 flex items-center justify-center hover:bg-[#0F1E36] cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -719,10 +743,10 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
 
             <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-y-auto">
               <div className="space-y-1 min-w-0">
-                <h3 className="font-serif-display text-lg sm:text-xl font-semibold text-[#0F1B26] dark:text-white">
+                <h3 className="font-serif-display text-lg sm:text-xl font-semibold text-[#0F1E36] dark:text-white">
                   {currentLightboxPhoto.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#334454] dark:text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#334155] dark:text-slate-300 leading-relaxed">
                   {currentLightboxPhoto.caption}
                 </p>
               </div>
@@ -731,7 +755,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                   <button
                     type="button"
                     onClick={() => openEditModal(currentLightboxPhoto)}
-                    className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#0F1B26] dark:text-[#D9B25F] hover:border-[#D9B25F] transition-colors cursor-pointer"
+                    className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:border-[#B5945B] transition-colors cursor-pointer"
                   >
                     <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{lang === 'te' ? 'సవరించండి' : 'Edit Details'}</span>
@@ -739,7 +763,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                   <button
                     type="button"
                     onClick={() => void handleDeletePhoto(currentLightboxPhoto)}
-                    className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#9E1C20]/40 text-xs font-semibold text-[#9E1C20] dark:text-red-300 hover:bg-[#FFF8F6] dark:hover:bg-[#2B1717] transition-colors cursor-pointer"
+                    className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#6B1D1D]/40 text-xs font-semibold text-[#6B1D1D] dark:text-rose-200 hover:bg-[#F9F7F2] dark:hover:bg-[#6B1D1D]/30 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{lang === 'te' ? 'తొలగించండి' : 'Delete Photo'}</span>
@@ -757,10 +781,10 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
           role="dialog"
           aria-modal="true"
           aria-labelledby="post-photo-title"
-          className="fixed inset-0 z-50 bg-[#0F1B26]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0B1526]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
         >
-          <div className="w-full max-w-lg bg-white dark:bg-[#16283A] border border-[#D9B25F]/70 rounded-xl shadow-2xl overflow-hidden my-auto max-h-[88dvh] flex flex-col">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0F1B26] text-white border-b border-[#D9B25F]/40 flex items-center justify-between gap-3 shrink-0">
+          <div className="w-full max-w-lg bg-white dark:bg-[#11213A] border border-[#B5945B]/70 rounded-xl shadow-2xl overflow-hidden my-auto max-h-[88dvh] flex flex-col">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0F1E36] text-white border-b border-[#B5945B]/40 flex items-center justify-between gap-3 shrink-0">
               <div className="min-w-0">
                 <h3
                   id="post-photo-title"
@@ -778,7 +802,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                 type="button"
                 onClick={resetPostModal}
                 aria-label="Close post photo dialog"
-                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#16283A] cursor-pointer shrink-0"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#1C3557] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -794,8 +818,8 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                   }}
                   className={`inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md text-xs font-semibold border cursor-pointer transition-colors ${
                     sourceMode === 'upload'
-                      ? 'bg-[#0F1B26] text-white border-[#0F1B26] dark:bg-[#D9B25F] dark:text-[#0F1B26] dark:border-[#D9B25F]'
-                      : 'bg-[#F3F5F6] dark:bg-[#0F1B26] text-[#334454] dark:text-slate-300 border-[#CBD4DC] dark:border-[#2A435B]'
+                      ? 'bg-[#0F1E36] text-white border-[#0F1E36] dark:bg-[#B5945B] dark:text-[#0F1E36] dark:border-[#B5945B]'
+                      : 'bg-[#F9F7F2] dark:bg-[#0B1526] text-[#334155] dark:text-slate-300 border-[#E6E1D6] dark:border-[#243A57]'
                   }`}
                 >
                   <Upload className="w-3.5 h-3.5" aria-hidden="true" />
@@ -809,8 +833,8 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                   }}
                   className={`inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md text-xs font-semibold border cursor-pointer transition-colors ${
                     sourceMode === 'url'
-                      ? 'bg-[#0F1B26] text-white border-[#0F1B26] dark:bg-[#D9B25F] dark:text-[#0F1B26] dark:border-[#D9B25F]'
-                      : 'bg-[#F3F5F6] dark:bg-[#0F1B26] text-[#334454] dark:text-slate-300 border-[#CBD4DC] dark:border-[#2A435B]'
+                      ? 'bg-[#0F1E36] text-white border-[#0F1E36] dark:bg-[#B5945B] dark:text-[#0F1E36] dark:border-[#B5945B]'
+                      : 'bg-[#F9F7F2] dark:bg-[#0B1526] text-[#334155] dark:text-slate-300 border-[#E6E1D6] dark:border-[#243A57]'
                   }`}
                 >
                   <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -820,7 +844,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
 
               {sourceMode === 'upload' ? (
                 <div>
-                  <label className="block text-xs font-semibold text-[#0F1B26] dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1E36] dark:text-slate-200 mb-1.5">
                     {categoryInput === 'Updates'
                       ? lang === 'te'
                         ? 'ఫోటో ఎంచుకోండి (నవీకరణలకు ఐచ్ఛికం)'
@@ -829,9 +853,9 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                         ? 'ఫోటో ఎంచుకోండి (JPG, PNG, WebP)'
                         : 'Select Image (JPG, PNG, WebP)'}
                   </label>
-                  <label className="flex flex-col items-center justify-center gap-2 p-5 rounded-lg border-2 border-dashed border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] hover:border-[#D9B25F] transition-colors cursor-pointer text-center">
-                    <Upload className="w-5 h-5 text-[#8A6518] dark:text-[#D9B25F]" aria-hidden="true" />
-                    <span className="text-xs font-medium text-[#0F1B26] dark:text-slate-200">
+                  <label className="flex flex-col items-center justify-center gap-2 p-5 rounded-lg border-2 border-dashed border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] hover:border-[#B5945B] transition-colors cursor-pointer text-center">
+                    <Upload className="w-5 h-5 text-[#7A5E2E] dark:text-[#B5945B]" aria-hidden="true" />
+                    <span className="text-xs font-medium text-[#0F1E36] dark:text-slate-200">
                       {uploadedFileName ||
                         (categoryInput === 'Updates'
                           ? lang === 'te'
@@ -853,7 +877,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                 <div>
                   <label
                     htmlFor="gallery-url-input"
-                    className="block text-xs font-semibold text-[#0F1B26] dark:text-slate-200 mb-1.5"
+                    className="block text-xs font-semibold text-[#0F1E36] dark:text-slate-200 mb-1.5"
                   >
                     {categoryInput === 'Updates'
                       ? lang === 'te'
@@ -869,13 +893,13 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                     value={urlInput}
                     onChange={(e) => setUrlInput(e.target.value)}
                     placeholder="https://example.com/photo.jpg"
-                    className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white focus:outline-none focus:border-[#D9B25F]"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:outline-none focus:border-[#B5945B]"
                   />
                 </div>
               )}
 
               {previewUrl && (
-                <div className="rounded-md overflow-hidden border border-[#E2E7EC] dark:border-[#23394F] aspect-[16/9] bg-[#0F1B26]">
+                <div className="rounded-md overflow-hidden border border-[#E6E1D6] dark:border-[#243A57] aspect-[16/9] bg-[#0F1E36]">
                   <img
                     src={previewUrl}
                     alt="Selected gallery upload preview"
@@ -889,7 +913,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                 <div>
                   <label
                     htmlFor="gallery-title-input"
-                    className="block text-xs font-semibold text-[#0F1B26] dark:text-slate-200 mb-1.5"
+                    className="block text-xs font-semibold text-[#0F1E36] dark:text-slate-200 mb-1.5"
                   >
                     {lang === 'te' ? 'శీర్షిక *' : 'Title *'}
                   </label>
@@ -903,14 +927,14 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                     placeholder={
                       lang === 'te' ? 'ఉదా: హైకోర్టు ఛాంబర్' : 'e.g., Chambers Library Desk'
                     }
-                    className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white focus:outline-none focus:border-[#D9B25F]"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:outline-none focus:border-[#B5945B]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="gallery-category-select"
-                    className="block text-xs font-semibold text-[#0F1B26] dark:text-slate-200 mb-1.5"
+                    className="block text-xs font-semibold text-[#0F1E36] dark:text-slate-200 mb-1.5"
                   >
                     {lang === 'te' ? 'విభాగం' : 'Category'}
                   </label>
@@ -918,7 +942,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                     id="gallery-category-select"
                     value={categoryInput}
                     onChange={(e) => setCategoryInput(e.target.value as GalleryPhotoCategory)}
-                    className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white focus:outline-none focus:border-[#D9B25F]"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:outline-none focus:border-[#B5945B]"
                   >
                     <option value="Chamber">{CATEGORY_LABELS.Chamber[lang]}</option>
                     <option value="High Court">{CATEGORY_LABELS['High Court'][lang]}</option>
@@ -931,7 +955,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
               <div>
                 <label
                   htmlFor="gallery-caption-input"
-                  className="block text-xs font-semibold text-[#0F1B26] dark:text-slate-200 mb-1.5"
+                  className="block text-xs font-semibold text-[#0F1E36] dark:text-slate-200 mb-1.5"
                 >
                   {lang === 'te' ? 'వివరణ' : 'Description / Caption'}
                 </label>
@@ -946,29 +970,29 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                       ? 'చిత్రం గురించి క్లుప్త వివరణ...'
                       : 'Brief factual description for this photograph...'
                   }
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white focus:outline-none focus:border-[#D9B25F]"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:outline-none focus:border-[#B5945B]"
                 />
               </div>
 
               {formError && (
-                <p role="alert" className="text-xs font-medium text-[#9E1C20] dark:text-red-300">
+                <p role="alert" className="text-xs font-medium text-[#6B1D1D] dark:text-rose-300">
                   {formError}
                 </p>
               )}
 
-              <div className="pt-2 flex items-center justify-end gap-3 border-t border-[#E2E7EC] dark:border-[#23394F]">
+              <div className="pt-2 flex items-center justify-end gap-3 border-t border-[#E6E1D6] dark:border-[#243A57]">
                 <button
                   type="button"
                   onClick={resetPostModal}
                   disabled={isSaving}
-                  className="px-4 py-2.5 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#334454] dark:text-slate-200 cursor-pointer"
+                  className="px-4 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#334155] dark:text-slate-200 cursor-pointer"
                 >
                   {lang === 'te' ? 'రద్దు చేయండి' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-xs font-bold hover:bg-[#16283A] dark:hover:bg-[#e3be6d] transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-bold hover:bg-[#1C3557] dark:hover:bg-[#C9A86A] transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {isSaving
                     ? lang === 'te'
@@ -990,10 +1014,10 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-photo-title"
-          className="fixed inset-0 z-50 bg-[#0F1B26]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0B1526]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
         >
-          <div className="w-full max-w-md bg-white dark:bg-[#16283A] border border-[#D9B25F]/70 rounded-xl shadow-2xl overflow-hidden my-auto max-h-[88dvh] flex flex-col">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0F1B26] text-white border-b border-[#D9B25F]/40 flex items-center justify-between shrink-0">
+          <div className="w-full max-w-md bg-white dark:bg-[#11213A] border border-[#B5945B]/70 rounded-xl shadow-2xl overflow-hidden my-auto max-h-[88dvh] flex flex-col">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0F1E36] text-white border-b border-[#B5945B]/40 flex items-center justify-between shrink-0">
               <h3 id="edit-photo-title" className="font-serif-display text-lg sm:text-xl font-semibold">
                 {lang === 'te' ? 'ఫోటో వివరాలు సవరించండి' : 'Edit Photo Title & Description'}
               </h3>
@@ -1011,7 +1035,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
               <div>
                 <label
                   htmlFor="edit-photo-title-input"
-                  className="block text-xs font-semibold text-[#0F1B26] dark:text-slate-200 mb-1.5"
+                  className="block text-xs font-semibold text-[#0F1E36] dark:text-slate-200 mb-1.5"
                 >
                   {lang === 'te' ? 'శీర్షిక *' : 'Photo Title *'}
                 </label>
@@ -1022,14 +1046,14 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                   maxLength={120}
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white focus:outline-none focus:border-[#D9B25F]"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:outline-none focus:border-[#B5945B]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="edit-photo-category"
-                  className="block text-xs font-semibold text-[#0F1B26] dark:text-slate-200 mb-1.5"
+                  className="block text-xs font-semibold text-[#0F1E36] dark:text-slate-200 mb-1.5"
                 >
                   {lang === 'te' ? 'విభాగం' : 'Category'}
                 </label>
@@ -1037,7 +1061,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                   id="edit-photo-category"
                   value={editCategory}
                   onChange={(e) => setEditCategory(e.target.value as GalleryPhotoCategory)}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white focus:outline-none focus:border-[#D9B25F]"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:outline-none focus:border-[#B5945B]"
                 >
                   <option value="Chamber">{CATEGORY_LABELS.Chamber[lang]}</option>
                   <option value="High Court">{CATEGORY_LABELS['High Court'][lang]}</option>
@@ -1049,7 +1073,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
               <div>
                 <label
                   htmlFor="edit-photo-caption"
-                  className="block text-xs font-semibold text-[#0F1B26] dark:text-slate-200 mb-1.5"
+                  className="block text-xs font-semibold text-[#0F1E36] dark:text-slate-200 mb-1.5"
                 >
                   {lang === 'te' ? 'వివరణ' : 'Description / Caption'}
                 </label>
@@ -1059,29 +1083,29 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                   maxLength={400}
                   value={editCaption}
                   onChange={(e) => setEditCaption(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white focus:outline-none focus:border-[#D9B25F]"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:outline-none focus:border-[#B5945B]"
                 />
               </div>
 
               {editError && (
-                <p role="alert" className="text-xs font-medium text-[#9E1C20] dark:text-red-300">
+                <p role="alert" className="text-xs font-medium text-[#6B1D1D] dark:text-rose-300">
                   {editError}
                 </p>
               )}
 
-              <div className="pt-2 flex items-center justify-end gap-3 border-t border-[#E2E7EC] dark:border-[#23394F]">
+              <div className="pt-2 flex items-center justify-end gap-3 border-t border-[#E6E1D6] dark:border-[#243A57]">
                 <button
                   type="button"
                   onClick={() => setEditingPhoto(null)}
                   disabled={isUpdating}
-                  className="px-4 py-2.5 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#334454] dark:text-slate-200 cursor-pointer"
+                  className="px-4 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#334155] dark:text-slate-200 cursor-pointer"
                 >
                   {lang === 'te' ? 'రద్దు చేయండి' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-xs font-bold hover:bg-[#16283A] transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-bold hover:bg-[#1C3557] dark:hover:bg-[#C9A86A] transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {isUpdating
                     ? lang === 'te'

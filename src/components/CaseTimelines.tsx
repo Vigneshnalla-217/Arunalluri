@@ -13,16 +13,16 @@ export const CaseTimelines: React.FC = () => {
     CASE_TIMELINES.tracks.find((t) => t.id === activeTrackId) ?? CASE_TIMELINES.tracks[0];
 
   return (
-    <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-8 space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E7EC] dark:border-[#23394F] pb-5">
+    <div className="bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-4 sm:p-8 space-y-6">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#0F1E36]/12 dark:border-[#B5945B]/20 pb-5">
         <div className="space-y-1.5 max-w-2xl">
-          <p className="text-xs font-medium text-[#8A6518] dark:text-[#D9B25F]">
+          <p className="font-mono-tabular text-xs font-medium uppercase tracking-wider text-[#7A5E2E] dark:text-[#B5945B]">
             {lang === 'te' ? 'విద్యాపరమైన ప్రక్రియ వివరణ' : 'General Procedural Awareness'}
           </p>
-          <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#0F1B26] dark:text-white">
+          <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#0F1E36] dark:text-white">
             {pickText(CASE_TIMELINES.heading, lang)}
           </h2>
-          <p className="text-sm text-[#334454] dark:text-slate-300">
+          <p className="text-sm text-[#334155] dark:text-slate-300">
             {pickText(activeTrack.summary, lang)}
           </p>
         </div>
@@ -30,7 +30,7 @@ export const CaseTimelines: React.FC = () => {
         <div
           role="tablist"
           aria-label="Procedural Timeline Track"
-          className="grid grid-cols-1 sm:inline-flex w-full sm:w-auto gap-1 p-1 rounded-md bg-[#F3F5F6] dark:bg-[#0F1B26] border border-[#E2E7EC] dark:border-[#2A435B] self-start lg:self-auto"
+          className="grid grid-cols-1 sm:inline-flex w-full sm:w-auto gap-1 p-1 rounded-md bg-[#F1EFEA] dark:bg-[#0B1526] border border-[#0F1E36]/12 dark:border-[#B5945B]/20 self-start lg:self-auto"
         >
           {CASE_TIMELINES.tracks.map((track) => {
             const active = track.id === activeTrackId;
@@ -43,8 +43,8 @@ export const CaseTimelines: React.FC = () => {
                 onClick={() => setActiveTrackId(track.id as 'writ' | 'trial')}
                 className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 rounded text-xs font-semibold transition-colors whitespace-normal sm:whitespace-nowrap text-left sm:text-center shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26]'
-                    : 'text-[#334454] dark:text-slate-300 hover:text-[#0F1B26] dark:hover:text-white'
+                    ? 'bg-[#0F1E36] dark:bg-[#B5945B] text-[#F9F7F2] dark:text-[#0B1526]'
+                    : 'text-[#334155] dark:text-slate-300 hover:text-[#0F1E36] dark:hover:text-white'
                 }`}
               >
                 {pickText(track.tabLabel, lang)}
@@ -64,25 +64,25 @@ export const CaseTimelines: React.FC = () => {
         {activeTrack.stages.map((item) => (
           <li
             key={item.stage}
-            className="p-5 rounded-md bg-[#F3F5F6] dark:bg-[#0F1B26] border border-[#E2E7EC] dark:border-[#2A435B] space-y-2.5"
+            className="p-5 rounded-md bg-[#F9F7F2] dark:bg-[#0B1526] border border-[#0F1E36]/12 dark:border-[#B5945B]/20 space-y-2.5"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono-tabular text-xs font-semibold text-[#8A6518] dark:text-[#D9B25F]">
-                {lang === 'te' ? `దశ ${item.stage}` : `Stage ${item.stage}`}
+              <span className="font-mono-tabular text-xs font-semibold text-[#7A5E2E] dark:text-[#B5945B]">
+                {lang === 'te' ? `దశ ${item.stage}` : `STAGE ${item.stage}`}
               </span>
-              <span className="h-px w-10 bg-[#D9B25F]/60" aria-hidden="true" />
+              <span className="h-px w-10 bg-[#B5945B]/60" aria-hidden="true" />
             </div>
-            <h3 className="font-serif-display text-lg font-semibold text-[#0F1B26] dark:text-white leading-snug">
+            <h3 className="font-serif-display text-lg font-semibold text-[#0F1E36] dark:text-white leading-snug">
               {pickText(item.title, lang)}
             </h3>
-            <p className="text-xs sm:text-sm text-[#334454] dark:text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#334155] dark:text-slate-300 leading-relaxed">
               {pickText(item.detail, lang)}
             </p>
           </li>
         ))}
       </motion.ol>
 
-      <p className="text-xs text-[#526475] dark:text-slate-400 pt-2 border-t border-[#E2E7EC] dark:border-[#23394F]">
+      <p className="text-xs text-[#334155] dark:text-slate-400 pt-2 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20">
         {pickText(CASE_TIMELINES.disclaimer, lang)}
       </p>
     </div>

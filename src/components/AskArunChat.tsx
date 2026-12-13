@@ -44,8 +44,14 @@ function formatTimeNow(): string {
 }
 
 export const AskArunChat: React.FC = () => {
-  const { lang, navigate } = useApp();
-  const [isOpen, setIsOpen] = useState(false);
+  const {
+    lang,
+    navigate,
+    askArunOpen,
+    setAskArunOpen,
+    askArunSeedPrompt,
+    setAskArunSeedPrompt,
+  } = useApp();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -57,24 +63,24 @@ export const AskArunChat: React.FC = () => {
   const inFlightRef = useRef(false);
 
   useEffect(() => {
-    if (isOpen) {
+    if (askArunOpen) {
       listEndRef.current?.scrollIntoView({ behavior: 'smooth' });
       const timer = window.setTimeout(() => {
         inputRef.current?.focus();
       }, 100);
       return () => window.clearTimeout(timer);
     }
-  }, [isOpen, messages, isLoading]);
+  }, [askArunOpen, messages, isLoading]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        setIsOpen(false);
+      if (e.key === 'Escape' && askArunOpen) {
+        setAskArunOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen]);
+  }, [askArunOpen, setAskArunOpen]);
 
   const sendMessage = async (rawText: string, options?: { isRetry?: boolean }) => {
     const cleanText = sanitizeInput(rawText, 800);
@@ -182,6 +188,21 @@ export const AskArunChat: React.FC = () => {
     }
   };
 
+  const sendMessageRef = useRef(sendMessage);
+  sendMessageRef.current = sendMessage;
+
+  useEffect(() => {
+    if (!askArunOpen || !askArunSeedPrompt) return;
+    if (inFlightRef.current || isLoading) {
+      setInput(askArunSeedPrompt);
+      setAskArunSeedPrompt(null);
+      return;
+    }
+    const promptToSend = askArunSeedPrompt;
+    setAskArunSeedPrompt(null);
+    void sendMessageRef.current(promptToSend);
+  }, [askArunOpen, askArunSeedPrompt, isLoading, setAskArunSeedPrompt]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     void sendMessage(input);
@@ -200,8 +221,8 @@ export const AskArunChat: React.FC = () => {
   };
 
   const handleBookClick = () => {
-    setIsOpen(false);
-    navigate('/contact');
+    setAskArunOpen(false);
+    navigate('/contact#booking-form');
   };
 
   const renderInlineMarkdown = (segment: string, keyPrefix: string): React.ReactNode[] => {
@@ -218,7 +239,7 @@ export const AskArunChat: React.FC = () => {
       const token = match[0];
       if (token.startsWith('**') && token.endsWith('**')) {
         parts.push(
-          <strong key={`${keyPrefix}-b-${partIdx++}`} className="font-semibold text-[#0F1B26] dark:text-white">
+          <strong key={`${keyPrefix}-b-${partIdx++}`} className="font-semibold text-[#0F1E36] dark:text-white">
             {token.slice(2, -2)}
           </strong>
         );
@@ -226,7 +247,7 @@ export const AskArunChat: React.FC = () => {
         parts.push(
           <code
             key={`${keyPrefix}-c-${partIdx++}`}
-            className="px-1 py-0.5 rounded bg-[#F3F5F6] dark:bg-[#09121A] font-mono-tabular text-[11px]"
+            className="px-1 py-0.5 rounded bg-[#F9F7F2] dark:bg-[#0F1E36] font-mono-tabular text-[11px]"
           >
             {token.slice(1, -1)}
           </code>
@@ -240,10 +261,10 @@ export const AskArunChat: React.FC = () => {
               key={`${keyPrefix}-l-${partIdx++}`}
               type="button"
               onClick={() => {
-                setIsOpen(false);
+                setAskArunOpen(false);
                 navigate(linkPath);
               }}
-              className="inline font-semibold underline text-[#8A6518] dark:text-[#D9B25F] hover:opacity-80 cursor-pointer"
+              className="inline font-semibold underline text-[#7A5E2E] dark:text-[#B5945B] hover:opacity-80 cursor-pointer"
             >
               {linkLabel}
             </button>
@@ -269,14 +290,14 @@ export const AskArunChat: React.FC = () => {
         return <div key={i} className="h-1.5" />;
       }
       if (/^---+$/.test(trimmed)) {
-        return <hr key={i} className="border-t border-[#E2E7EC] dark:border-[#23394F] my-1.5" />;
+        return <hr key={i} className="border-t border-[#E6E1D6] dark:border-[#243A57] my-1.5" />;
       }
       const headingMatch = /^#{1,4}\s+(.*)$/.exec(trimmed);
       if (headingMatch) {
         return (
           <p
             key={i}
-            className="pt-1 font-serif-display text-sm font-semibold text-[#0F1B26] dark:text-[#D9B25F] leading-snug"
+            className="pt-1 font-serif-display text-sm font-semibold text-[#0F1E36] dark:text-[#B5945B] leading-snug"
           >
             {renderInlineMarkdown(headingMatch[1], `h-${i}`)}
           </p>
@@ -286,7 +307,7 @@ export const AskArunChat: React.FC = () => {
       if (numberedMatch) {
         return (
           <p key={i} className="pl-2 relative leading-relaxed">
-            <span className="font-mono-tabular font-semibold text-[#8A6518] dark:text-[#D9B25F] mr-1.5">
+            <span className="font-mono-tabular font-semibold text-[#7A5E2E] dark:text-[#B5945B] mr-1.5">
               {numberedMatch[1]}
             </span>
             <span>{renderInlineMarkdown(numberedMatch[2], `n-${i}`)}</span>
@@ -296,7 +317,7 @@ export const AskArunChat: React.FC = () => {
       if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
         return (
           <p key={i} className="pl-3 relative leading-relaxed">
-            <span className="font-semibold text-[#8A6518] dark:text-[#D9B25F] mr-1.5">•</span>
+            <span className="font-semibold text-[#7A5E2E] dark:text-[#B5945B] mr-1.5">•</span>
             <span>{renderInlineMarkdown(trimmed.replace(/^[-*]\s+/, ''), `u-${i}`)}</span>
           </p>
         );
@@ -311,22 +332,23 @@ export const AskArunChat: React.FC = () => {
 
   return (
     <div className="no-print">
-      {/* Floating Launcher Button — clears StickyMobileBar on mobile */}
-      {!isOpen && (
+      {/* Floating Launcher Button — compact circle on mobile, labeled pill on sm+ */}
+      {!askArunOpen && (
         <button
           type="button"
-          onClick={() => setIsOpen(true)}
+          onClick={() => setAskArunOpen(true)}
+          title={lang === 'te' ? 'ASK ARUN · చట్టపరమైన సమాచారం' : 'ASK ARUN · Legal Info Guide'}
           aria-label="Open ASK ARUN AI legal information assistant"
-          className="fixed bottom-[4.5rem] right-3 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-[#0F1B26] text-white border border-[#D9B25F] shadow-xl hover:bg-[#16283A] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B25F]"
+          className="fixed bottom-[4.35rem] right-3 md:bottom-6 md:right-6 z-40 inline-flex items-center justify-center w-11 h-11 sm:w-auto sm:h-auto sm:gap-2.5 sm:px-4 sm:py-2.5 rounded-full bg-[#0F1E36] text-white border border-[#B5945B] shadow-xl hover:bg-[#11213A] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5945B]"
         >
-          <span className="w-7 h-7 rounded-full bg-[#D9B25F] text-[#0F1B26] flex items-center justify-center shrink-0">
+          <span className="w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-[#B5945B] text-[#0F1E36] flex items-center justify-center shrink-0">
             <Scale className="w-4 h-4" aria-hidden="true" />
           </span>
-          <span className="text-left leading-tight">
+          <span className="hidden sm:block text-left leading-tight">
             <span className="block font-serif-display text-sm font-semibold tracking-wide text-white">
               ASK ARUN
             </span>
-            <span className="block text-[10px] font-mono-tabular text-[#D9B25F]">
+            <span className="block text-[10px] font-mono-tabular text-[#B5945B]">
               {lang === 'te' ? 'చట్టపరమైన సమాచారం' : 'Legal Info Guide'}
             </span>
           </span>
@@ -334,24 +356,24 @@ export const AskArunChat: React.FC = () => {
       )}
 
       {/* Open Chat Widget / Drawer */}
-      {isOpen && (
+      {askArunOpen && (
         <section
           role="dialog"
           aria-label="ASK ARUN Legal Information Assistant"
-          className="fixed bottom-[4.5rem] right-2.5 left-2.5 sm:left-auto sm:w-[410px] md:bottom-6 md:right-6 z-50 h-[70dvh] sm:h-[72vh] max-h-[calc(100dvh-6rem)] sm:max-h-[580px] flex flex-col rounded-xl overflow-hidden bg-white dark:bg-[#0F1B26] border border-[#D9B25F]/70 shadow-2xl"
+          className="fixed bottom-[4.5rem] right-2.5 left-2.5 sm:left-auto sm:w-[420px] md:bottom-6 md:right-6 z-50 h-[70dvh] sm:h-[74vh] max-h-[calc(100dvh-6rem)] sm:max-h-[600px] flex flex-col rounded-xl overflow-hidden bg-white dark:bg-[#0F1E36] border border-[#B5945B]/75 shadow-2xl"
         >
           {/* Header */}
-          <div className="bg-[#0F1B26] text-white px-4 py-3.5 border-b border-[#D9B25F]/40 flex items-start justify-between gap-3 shrink-0">
+          <div className="bg-[#0F1E36] text-white px-4 py-3.5 border-b border-[#B5945B]/40 flex items-start justify-between gap-3 shrink-0">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-md bg-[#16283A] border border-[#D9B25F]/70 flex items-center justify-center shrink-0 mt-0.5">
-                <Scale className="w-4 h-4 text-[#D9B25F]" aria-hidden="true" />
+              <div className="w-9 h-9 rounded-md bg-[#11213A] border border-[#B5945B]/70 flex items-center justify-center shrink-0 mt-0.5">
+                <Scale className="w-4 h-4 text-[#B5945B]" aria-hidden="true" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="font-serif-display text-lg font-semibold tracking-wide text-white">
                     ASK ARUN
                   </h2>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono-tabular text-[#D9B25F]">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-mono-tabular text-[#B5945B]">
                     <Sparkles className="w-3 h-3" aria-hidden="true" />
                     <span>AI Guide</span>
                   </span>
@@ -371,17 +393,17 @@ export const AskArunChat: React.FC = () => {
                   onClick={handleClear}
                   title={lang === 'te' ? 'చాట్ క్లియర్ చేయండి' : 'Clear chat'}
                   aria-label={lang === 'te' ? 'చాట్ క్లియర్ చేయండి' : 'Clear chat'}
-                  className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#16283A] transition-colors cursor-pointer"
+                  className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#11213A] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
               )}
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={() => setAskArunOpen(false)}
                 title={lang === 'te' ? 'మూసివేయండి' : 'Close chat'}
                 aria-label={lang === 'te' ? 'మూసివేయండి' : 'Close chat'}
-                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#16283A] transition-colors cursor-pointer"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#11213A] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -389,25 +411,25 @@ export const AskArunChat: React.FC = () => {
           </div>
 
           {/* BCI Rule 36 Strip */}
-          <div className="px-4 py-2 bg-[#FBF8F1] dark:bg-[#16283A] border-b border-[#E2E7EC] dark:border-[#23394F] text-[11px] text-[#526475] dark:text-slate-300 shrink-0">
+          <div className="px-4 py-2 bg-[#F9F7F2] dark:bg-[#11213A] border-b border-[#E6E1D6] dark:border-[#243A57] text-[11px] text-[#4A5568] dark:text-slate-300 shrink-0">
             {lang === 'te'
               ? 'సాధారణ సమాచారం మాత్రమే — ఇది న్యాయవాది-క్లయింట్ సంబంధాన్ని ఏర్పరచదు.'
               : 'General procedural information only — does not create an advocate-client relationship.'}
           </div>
 
           {/* Message History */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[#F3F5F6] dark:bg-[#09121A]">
+          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[#F9F7F2] dark:bg-[#0F1E36]">
             {/* Welcome Card */}
-            <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-3.5 space-y-2.5 text-xs sm:text-sm text-[#334454] dark:text-slate-200">
-              <div className="flex items-center gap-2 text-[#0F1B26] dark:text-white font-semibold">
-                <MessageSquare className="w-4 h-4 text-[#8A6518] dark:text-[#D9B25F]" aria-hidden="true" />
+            <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-3.5 space-y-2.5 text-xs sm:text-sm text-[#2D3748] dark:text-slate-200">
+              <div className="flex items-center gap-2 text-[#0F1E36] dark:text-white font-semibold">
+                <MessageSquare className="w-4 h-4 text-[#7A5E2E] dark:text-[#B5945B]" aria-hidden="true" />
                 <span>
                   {lang === 'te'
                     ? 'నమస్కారం! మీరు ఏ ప్రక్రియ గురించి తెలుసుకోవాలనుకుంటున్నారు?'
                     : 'Welcome to ASK ARUN Chamber Desk'}
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-[#526475] dark:text-slate-300">
+              <p className="text-xs leading-relaxed text-[#4A5568] dark:text-slate-300">
                 {lang === 'te'
                   ? 'తెలంగాణ హైకోర్టు విధానాలు, అవసరమైన పత్రాలు మరియు ఛాంబర్ అపాయింట్‌మెంట్ వివరాల గురించి సాధారణ ప్రశ్నలు అడగండి.'
                   : 'Ask general questions about High Court & trial court procedures in Telangana, consultation checklists, or booking an appointment with Advocate Arun Alluri.'}
@@ -415,7 +437,7 @@ export const AskArunChat: React.FC = () => {
 
               {/* Suggested Starter Prompts */}
               <div className="pt-1 space-y-1.5">
-                <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#8A6518] dark:text-[#D9B25F]">
+                <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#7A5E2E] dark:text-[#B5945B]">
                   {lang === 'te' ? 'ప్రారంభ ప్రశ్నలు' : 'Suggested Prompts'}
                 </p>
                 <div className="flex flex-col gap-1.5">
@@ -427,7 +449,7 @@ export const AskArunChat: React.FC = () => {
                         type="button"
                         disabled={isLoading}
                         onClick={() => void sendMessage(label)}
-                        className="text-left px-3 py-2 rounded-md border border-[#E2E7EC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-xs font-medium text-[#0F1B26] dark:text-slate-200 hover:border-[#D9B25F] hover:bg-white dark:hover:bg-[#16283A] transition-colors cursor-pointer disabled:opacity-50"
+                        className="text-left px-3 py-2 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0F1E36] text-xs font-medium text-[#0F1E36] dark:text-slate-200 hover:border-[#B5945B] hover:bg-white dark:hover:bg-[#11213A] transition-colors cursor-pointer disabled:opacity-50"
                       >
                         {label}
                       </button>
@@ -448,13 +470,13 @@ export const AskArunChat: React.FC = () => {
                   <div
                     className={`max-w-[88%] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm space-y-1 ${
                       isUser
-                        ? 'bg-[#0F1B26] text-white border border-[#D9B25F]/40'
-                        : 'bg-white dark:bg-[#16283A] text-[#0F1B26] dark:text-slate-100 border border-[#E2E7EC] dark:border-[#23394F]'
+                        ? 'bg-[#0F1E36] text-white border border-[#B5945B]/45 dark:bg-[#11213A]'
+                        : 'bg-white dark:bg-[#11213A] text-[#0F1E36] dark:text-slate-100 border border-[#E6E1D6] dark:border-[#243A57]'
                     }`}
                   >
                     {renderMessageText(msg.text)}
                   </div>
-                  <span className="mt-1 px-1 text-[10px] font-mono-tabular text-[#526475] dark:text-slate-400">
+                  <span className="mt-1 px-1 text-[10px] font-mono-tabular text-[#4A5568] dark:text-slate-400">
                     {isUser ? (lang === 'te' ? 'మీరు' : 'You') : 'ASK ARUN'} · {msg.timestamp}
                   </span>
                 </div>
@@ -464,11 +486,11 @@ export const AskArunChat: React.FC = () => {
             {/* Typing Indicator */}
             {isLoading && (
               <div className="flex items-start">
-                <div className="rounded-lg px-3.5 py-2.5 bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] flex items-center gap-2 text-xs text-[#526475] dark:text-slate-300">
+                <div className="rounded-lg px-3.5 py-2.5 bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] flex items-center gap-2 text-xs text-[#4A5568] dark:text-slate-300">
                   <span className="inline-flex items-center gap-1" aria-hidden="true">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D9B25F] animate-bounce [animation-delay:-0.2s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D9B25F] animate-bounce [animation-delay:-0.1s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D9B25F] animate-bounce" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B5945B] animate-bounce [animation-delay:-0.2s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B5945B] animate-bounce [animation-delay:-0.1s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B5945B] animate-bounce" />
                   </span>
                   <span>
                     {lang === 'te' ? 'సమాధానం సిద్ధమవుతోంది…' : 'Preparing procedural note…'}
@@ -481,10 +503,10 @@ export const AskArunChat: React.FC = () => {
             {errorBanner && (
               <div
                 role="alert"
-                className="rounded-lg p-3 bg-[#FFF8F6] dark:bg-[#2B1717] border border-[#9E1C20]/40 text-xs text-[#7F1D1D] dark:text-red-200 space-y-2"
+                className="rounded-lg p-3 bg-[#FDF6F7] dark:bg-[#2A1219] border border-[#6B1D1D]/40 dark:border-[#B5945B]/30 text-xs text-[#6B1D1D] dark:text-rose-200 space-y-2"
               >
                 <div className="flex items-start gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#9E1C20] dark:text-red-300" />
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#6B1D1D] dark:text-[#B5945B]" />
                   <p className="leading-relaxed">{errorBanner}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -493,7 +515,7 @@ export const AskArunChat: React.FC = () => {
                       type="button"
                       onClick={handleRetry}
                       disabled={isLoading}
-                      className="px-2.5 py-1 rounded bg-[#9E1C20] text-white text-[11px] font-semibold cursor-pointer disabled:opacity-50"
+                      className="px-2.5 py-1 rounded bg-[#6B1D1D] hover:bg-[#6E2439] text-white text-[11px] font-semibold cursor-pointer disabled:opacity-50"
                     >
                       {lang === 'te' ? 'మళ్లీ ప్రయత్నించండి' : 'Retry'}
                     </button>
@@ -501,13 +523,13 @@ export const AskArunChat: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleBookClick}
-                    className="px-2.5 py-1 rounded bg-[#0F1B26] text-white text-[11px] font-semibold cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-[#0F1E36] text-white text-[11px] font-semibold cursor-pointer"
                   >
                     {lang === 'te' ? 'బుకింగ్ ఫారమ్' : 'Open Booking Form'}
                   </button>
                   <a
                     href={ADVOCATE_PROFILE.phoneHref}
-                    className="px-2.5 py-1 rounded border border-[#9E1C20]/40 text-[11px] font-mono-tabular font-semibold"
+                    className="px-2.5 py-1 rounded border border-[#6B1D1D]/35 dark:border-[#B5945B]/40 text-[11px] font-mono-tabular font-semibold"
                   >
                     {lang === 'te' ? 'కాల్' : 'Call'}: +91 {ADVOCATE_PROFILE.phoneDisplay}
                   </a>
@@ -515,7 +537,7 @@ export const AskArunChat: React.FC = () => {
                     href={ADVOCATE_PROFILE.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-2.5 py-1 rounded border border-[#9E1C20]/40 text-[11px] font-semibold"
+                    className="px-2.5 py-1 rounded border border-[#6B1D1D]/35 dark:border-[#B5945B]/40 text-[11px] font-semibold"
                   >
                     WhatsApp
                   </a>
@@ -527,14 +549,14 @@ export const AskArunChat: React.FC = () => {
           </div>
 
           {/* Consultation Redirect Bar */}
-          <div className="px-4 py-2 bg-white dark:bg-[#16283A] border-t border-[#E2E7EC] dark:border-[#23394F] flex items-center justify-between gap-2 shrink-0">
-            <span className="text-[11px] text-[#526475] dark:text-slate-300">
+          <div className="px-4 py-2 bg-white dark:bg-[#11213A] border-t border-[#E6E1D6] dark:border-[#243A57] flex items-center justify-between gap-2 shrink-0">
+            <span className="text-[11px] text-[#4A5568] dark:text-slate-300">
               {lang === 'te' ? 'ప్రత్యేక కేసు సలహా కావాలా?' : 'Need case-specific advice?'}
             </span>
             <button
               type="button"
               onClick={handleBookClick}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F1B26] dark:text-[#D9B25F] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:underline cursor-pointer whitespace-nowrap shrink-0"
             >
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{lang === 'te' ? 'సంప్రదింపు బుక్ చేయండి' : 'Book Consultation'}</span>
@@ -544,7 +566,7 @@ export const AskArunChat: React.FC = () => {
           {/* Input Form */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 bg-white dark:bg-[#0F1B26] border-t border-[#E2E7EC] dark:border-[#23394F] flex items-center gap-2 shrink-0"
+            className="p-3 bg-white dark:bg-[#0F1E36] border-t border-[#E6E1D6] dark:border-[#243A57] flex items-center gap-2 shrink-0"
           >
             <input
               ref={inputRef}
@@ -559,13 +581,13 @@ export const AskArunChat: React.FC = () => {
                   : 'Ask about court procedures or documents...'
               }
               aria-label="Ask Arun question input"
-              className="flex-1 min-w-0 px-3 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#16283A] text-xs sm:text-sm text-[#0F1B26] dark:text-white placeholder-[#526475] focus:outline-none focus:border-[#D9B25F]"
+              className="flex-1 min-w-0 px-3 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#11213A] text-xs sm:text-sm text-[#0F1E36] dark:text-white placeholder-[#4A5568] dark:placeholder-slate-400 focus:outline-none focus:border-[#B5945B]"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               aria-label="Send question"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center px-3.5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] hover:bg-[#16283A] dark:hover:bg-[#e3be6d] disabled:opacity-40 transition-colors cursor-pointer shrink-0"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center px-3.5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] hover:bg-[#11213A] dark:hover:bg-[#e3be6d] disabled:opacity-40 transition-colors cursor-pointer shrink-0"
             >
               <Send className="w-4 h-4" />
             </button>

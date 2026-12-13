@@ -1,3 +1,4 @@
+import { SITE_URL } from '../config/site';
 import { ADVOCATE_PROFILE } from '../data/advocateData';
 import { BilingualText, Language } from '../types/legal';
 
@@ -83,8 +84,9 @@ export function updateDocumentSeo({ title, description, path }: SeoConfig): void
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
-  const origin = window.location.origin;
-  const fullUrl = `${origin}${path}`;
+  const origin = SITE_URL;
+  const cleanPath = path === '/' ? '/' : path.startsWith('/') ? path : `/${path}`;
+  const fullUrl = `${origin}${cleanPath}`;
   setMeta('meta[property="og:url"]', 'property', 'og:url', fullUrl);
 
   let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;

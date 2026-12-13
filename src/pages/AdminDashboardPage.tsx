@@ -24,6 +24,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { useFirebaseAuth } from '../context/FirebaseAuthContext';
 import { INITIAL_GALLERY_PHOTOS, INSIGHT_ARTICLES } from '../data/advocateData';
+import { EDITORIAL_IMAGES } from '../data/editorialAssets';
 import {
   adminCreateGalleryPhoto,
   adminDeleteGalleryPhoto,
@@ -83,7 +84,7 @@ interface AdminActivityEntry {
   createdAt: string;
 }
 
-const DEFAULT_UPDATE_IMAGE_URL = '/assets/images/legal_research.webp';
+const DEFAULT_UPDATE_IMAGE_URL = EDITORIAL_IMAGES.legalResearch;
 
 const GALLERY_CATEGORIES: GalleryPhotoCategory[] = [
   'Chamber',
@@ -629,8 +630,8 @@ export const AdminDashboardPage: React.FC = () => {
 
   if (!authReady) {
     return (
-      <div className="py-24 bg-[#F3F5F6] dark:bg-[#0F1B26] text-center">
-        <p className="text-sm font-mono-tabular text-[#526475] dark:text-slate-300">
+      <div className="py-24 bg-[#F9F7F2] dark:bg-[#0B1526] text-center">
+        <p className="text-sm font-mono-tabular text-[#334155] dark:text-slate-300">
           Verifying administrator session...
         </p>
       </div>
@@ -639,34 +640,34 @@ export const AdminDashboardPage: React.FC = () => {
 
   if (!isAdmin) {
     return (
-      <div className="bg-[#F3F5F6] dark:bg-[#0F1B26] py-16 sm:py-24">
+      <div className="bg-[#F9F7F2] dark:bg-[#0B1526] py-16 sm:py-24">
         <div className="max-w-lg mx-auto px-4">
-          <div className="bg-white dark:bg-[#16283A] border border-[#D9B25F]/60 rounded-xl p-5 sm:p-9 space-y-6 shadow-sm">
+          <div className="bg-white dark:bg-[#11213A] border border-[#B5945B]/65 rounded-xl p-5 sm:p-9 space-y-6 shadow-sm">
             <div className="flex items-start gap-3">
-              <div className="w-11 h-11 rounded-md bg-[#0F1B26] border border-[#D9B25F]/60 flex items-center justify-center shrink-0">
-                <Lock className="w-5 h-5 text-[#D9B25F]" aria-hidden="true" />
+              <div className="w-11 h-11 rounded-md bg-[#0F1E36] border border-[#B5945B]/65 flex items-center justify-center shrink-0">
+                <Lock className="w-5 h-5 text-[#B5945B]" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-mono-tabular uppercase tracking-wider text-[#8A6518] dark:text-[#D9B25F]">
+                <p className="text-xs font-mono-tabular uppercase tracking-wider text-[#7A5E2E] dark:text-[#B5945B]">
                   Restricted Chamber Access
                 </p>
-                <h1 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#0F1B26] dark:text-white mt-0.5">
+                <h1 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#0F1E36] dark:text-white mt-0.5">
                   Chambers Admin Portal
                 </h1>
               </div>
             </div>
 
-            <p className="text-sm text-[#334454] dark:text-slate-300 leading-relaxed">
+            <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed">
               Sign in with an authorized Google account to manage gallery photographs, consultation enquiries, articles, and chamber FAQs.
             </p>
 
             {authError && (
               <div
                 role="alert"
-                className="p-3.5 rounded-md bg-[#FFF8F6] dark:bg-[#2B1717] border border-[#9E1C20]/50 text-xs text-[#7F1D1D] dark:text-red-200 space-y-2"
+                className="p-3.5 rounded-md bg-[#FDF6F7] dark:bg-[#2A1219] border border-[#6B1D1D]/50 dark:border-[#B5945B]/35 text-xs text-[#6B1D1D] dark:text-rose-200 space-y-2"
               >
                 <div className="flex items-start gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#9E1C20] dark:text-red-300" />
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#6B1D1D] dark:text-[#B5945B]" />
                   <span>{authError}</span>
                 </div>
                 {(authError.toLowerCase().includes('popup') ||
@@ -676,7 +677,7 @@ export const AdminDashboardPage: React.FC = () => {
                     href="/admin"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block font-semibold underline text-[#9E1C20] dark:text-red-200"
+                    className="inline-block font-semibold underline text-[#6B1D1D] dark:text-rose-200"
                   >
                     Open Chambers Admin Portal in New Tab →
                   </a>
@@ -689,7 +690,7 @@ export const AdminDashboardPage: React.FC = () => {
                 type="button"
                 onClick={() => void signInAdmin()}
                 disabled={isSigningIn}
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold hover:bg-[#16283A] dark:hover:bg-[#e3be6d] transition-colors cursor-pointer disabled:opacity-50"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#1C3557] dark:hover:bg-[#C9A86A] transition-colors cursor-pointer disabled:opacity-50"
               >
                 <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{isSigningIn ? 'Signing in...' : 'Sign in with Google'}</span>
@@ -698,7 +699,7 @@ export const AdminDashboardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="min-h-[44px] px-4 py-3 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-sm font-medium text-[#334454] dark:text-slate-200 hover:bg-[#F3F5F6] dark:hover:bg-[#0F1B26] cursor-pointer text-center"
+                className="min-h-[44px] px-4 py-3 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-sm font-medium text-[#334155] dark:text-slate-200 hover:bg-[#F9F7F2] dark:hover:bg-[#0B1526] cursor-pointer text-center"
               >
                 Return to Website
               </button>
@@ -709,17 +710,19 @@ export const AdminDashboardPage: React.FC = () => {
     );
   }
 
+  const newEnquiryCount = enquiries.filter((e) => e.status === 'new').length;
+  const scheduledEnquiryCount = enquiries.filter((e) => e.status === 'scheduled').length;
   const pendingEnquiryCount = enquiries.filter(
     (e) => e.status === 'new' || e.status === 'reviewed'
   ).length;
 
   return (
-    <div className="bg-[#F3F5F6] dark:bg-[#0F1B26] py-10 sm:py-14">
+    <div className="bg-[#F9F7F2] dark:bg-[#0B1526] py-10 sm:py-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Admin Header */}
-        <div className="bg-[#0F1B26] text-white border border-[#D9B25F]/50 rounded-xl p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-[#0F1E36] text-white border border-[#B5945B]/55 rounded-xl p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
           <div className="space-y-1 min-w-0">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#16283A] border border-[#D9B25F]/60 text-[11px] font-mono-tabular text-[#D9B25F]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#11213A] border border-[#B5945B]/60 text-[11px] font-mono-tabular text-[#B5945B]">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Authorized Chamber Session</span>
             </span>
@@ -732,7 +735,7 @@ export const AdminDashboardPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-slate-600 text-xs font-semibold text-slate-200 hover:bg-[#16283A] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#243A57] text-xs font-semibold text-slate-200 hover:bg-[#1C3557] cursor-pointer"
             >
               <span>Return to Website</span>
             </button>
@@ -740,7 +743,7 @@ export const AdminDashboardPage: React.FC = () => {
               type="button"
               onClick={() => void loadOverview()}
               disabled={loadingOverview}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-slate-600 text-xs font-semibold text-white hover:bg-[#16283A] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#243A57] text-xs font-semibold text-white hover:bg-[#1C3557] cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingOverview ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -748,7 +751,7 @@ export const AdminDashboardPage: React.FC = () => {
             <button
               type="button"
               onClick={() => void signOutAdmin()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#9E1C20] hover:bg-[#b52227] text-xs font-semibold text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#6B1D1D] hover:bg-[#822525] text-xs font-semibold text-white cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -760,7 +763,7 @@ export const AdminDashboardPage: React.FC = () => {
         <div
           role="tablist"
           aria-label="Admin Dashboard Sections"
-          className="flex flex-wrap gap-2 border-b border-[#E2E7EC] dark:border-[#23394F] pb-3"
+          className="flex flex-wrap gap-2 border-b border-[#E6E1D6] dark:border-[#243A57] pb-3"
         >
           {(
             [
@@ -782,8 +785,8 @@ export const AdminDashboardPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] border-[#0F1B26] dark:border-[#D9B25F]'
-                    : 'bg-white dark:bg-[#16283A] text-[#334454] dark:text-slate-200 border-[#E2E7EC] dark:border-[#23394F] hover:border-[#D9B25F]'
+                    ? 'bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] border-[#0F1E36] dark:border-[#B5945B]'
+                    : 'bg-white dark:bg-[#11213A] text-[#334155] dark:text-slate-200 border-[#E6E1D6] dark:border-[#243A57] hover:border-[#B5945B]'
                 }`}
               >
                 <Icon className="w-4 h-4" aria-hidden="true" />
@@ -796,7 +799,7 @@ export const AdminDashboardPage: React.FC = () => {
         {dashboardError && (
           <div
             role="alert"
-            className="p-3.5 rounded-md bg-[#FFF8F6] dark:bg-[#2B1717] border border-[#9E1C20]/40 text-xs text-[#7F1D1D] dark:text-red-200 flex items-start gap-2"
+            className="p-3.5 rounded-md bg-[#FDF6F7] dark:bg-[#2A1219] border border-[#6B1D1D]/40 dark:border-[#B5945B]/35 text-xs text-[#6B1D1D] dark:text-rose-200 flex items-start gap-2"
           >
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{dashboardError}</span>
@@ -806,7 +809,7 @@ export const AdminDashboardPage: React.FC = () => {
         {statusNotice && (
           <div
             role="status"
-            className="p-3.5 rounded-md bg-white dark:bg-[#16283A] border border-[#D9B25F] text-xs font-medium text-[#0F1B26] dark:text-[#D9B25F]"
+            className="p-3.5 rounded-md bg-white dark:bg-[#11213A] border border-[#B5945B] text-xs font-medium text-[#0F1E36] dark:text-[#B5945B]"
           >
             {statusNotice}
           </div>
@@ -816,39 +819,46 @@ export const AdminDashboardPage: React.FC = () => {
         {activeTab === 'overview' && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-5">
-                <p className="text-xs text-[#526475] dark:text-slate-400">Gallery Photos Live</p>
-                <p className="font-serif-display text-3xl font-semibold text-[#0F1B26] dark:text-white mt-1">
+              <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-5">
+                <p className="text-xs text-[#334155] dark:text-slate-400">Gallery Photos Live</p>
+                <p className="font-serif-display text-3xl font-semibold text-[#0F1E36] dark:text-white mt-1">
                   {allPhotos.length}
                 </p>
               </div>
-              <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-5">
-                <p className="text-xs text-[#526475] dark:text-slate-400">Consultation Enquiries</p>
-                <p className="font-serif-display text-3xl font-semibold text-[#0F1B26] dark:text-white mt-1">
+              <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-5">
+                <p className="text-xs text-[#334155] dark:text-slate-400">
+                  Total Enquiries (New: {newEnquiryCount})
+                </p>
+                <p className="font-serif-display text-3xl font-semibold text-[#0F1E36] dark:text-white mt-1">
                   {enquiries.length}
                 </p>
               </div>
-              <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-5">
-                <p className="text-xs text-[#526475] dark:text-slate-400">Pending Review</p>
-                <p className="font-serif-display text-3xl font-semibold text-[#8A6518] dark:text-[#D9B25F] mt-1">
-                  {pendingEnquiryCount}
+              <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-5">
+                <p className="text-xs text-[#334155] dark:text-slate-400">
+                  Pending Review / Scheduled
+                </p>
+                <p className="font-serif-display text-3xl font-semibold text-[#7A5E2E] dark:text-[#B5945B] mt-1">
+                  {pendingEnquiryCount}{' '}
+                  <span className="text-lg font-mono-tabular text-[#334155] dark:text-slate-400">
+                    / {scheduledEnquiryCount}
+                  </span>
                 </p>
               </div>
-              <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-5">
-                <p className="text-xs text-[#526475] dark:text-slate-400">
+              <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-5">
+                <p className="text-xs text-[#334155] dark:text-slate-400">
                   Articles & FAQs (Built-in + Custom)
                 </p>
-                <p className="font-serif-display text-3xl font-semibold text-[#0F1B26] dark:text-white mt-1">
+                <p className="font-serif-display text-3xl font-semibold text-[#0F1E36] dark:text-white mt-1">
                   {INSIGHT_ARTICLES.length + articles.length} / {faqs.length}
                 </p>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-5 space-y-2">
-              <h2 className="font-serif-display text-xl font-semibold text-[#0F1B26] dark:text-white">
+            <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-5 space-y-2">
+              <h2 className="font-serif-display text-xl font-semibold text-[#0F1E36] dark:text-white">
                 Chamber Management Scope
               </h2>
-              <p className="text-sm text-[#334454] dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed">
                 From this dashboard you can upload or edit gallery photographs, review and annotate consultation enquiries, export enquiry records as CSV, and publish procedural articles or FAQs.
               </p>
             </div>
@@ -860,17 +870,17 @@ export const AdminDashboardPage: React.FC = () => {
           <div className="space-y-6">
             <form
               onSubmit={(e) => void handlePublishPhoto(e)}
-              className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-6 space-y-4"
+              className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-6 space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-serif-display text-xl font-semibold text-[#0F1B26] dark:text-white">
+                <h2 className="font-serif-display text-xl font-semibold text-[#0F1E36] dark:text-white">
                   Upload / Add Gallery Photograph
                 </h2>
                 {hiddenDefaultIds.length > 0 && (
                   <button
                     type="button"
                     onClick={() => void handleRestoreDefaults()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#334454] dark:text-slate-200 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#334155] dark:text-slate-200 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Restore Default Photos</span>
@@ -884,8 +894,8 @@ export const AdminDashboardPage: React.FC = () => {
                   onClick={() => setSourceMode('upload')}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold border cursor-pointer ${
                     sourceMode === 'upload'
-                      ? 'bg-[#0F1B26] text-white border-[#0F1B26] dark:bg-[#D9B25F] dark:text-[#0F1B26]'
-                      : 'bg-[#F3F5F6] dark:bg-[#0F1B26] text-[#334454] dark:text-slate-300 border-[#CBD4DC] dark:border-[#2A435B]'
+                      ? 'bg-[#0F1E36] text-white border-[#0F1E36] dark:bg-[#B5945B] dark:text-[#0F1E36]'
+                      : 'bg-[#F9F7F2] dark:bg-[#0B1526] text-[#334155] dark:text-slate-300 border-[#E6E1D6] dark:border-[#243A57]'
                   }`}
                 >
                   <Upload className="w-3.5 h-3.5" />
@@ -896,8 +906,8 @@ export const AdminDashboardPage: React.FC = () => {
                   onClick={() => setSourceMode('url')}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold border cursor-pointer ${
                     sourceMode === 'url'
-                      ? 'bg-[#0F1B26] text-white border-[#0F1B26] dark:bg-[#D9B25F] dark:text-[#0F1B26]'
-                      : 'bg-[#F3F5F6] dark:bg-[#0F1B26] text-[#334454] dark:text-slate-300 border-[#CBD4DC] dark:border-[#2A435B]'
+                      ? 'bg-[#0F1E36] text-white border-[#0F1E36] dark:bg-[#B5945B] dark:text-[#0F1E36]'
+                      : 'bg-[#F9F7F2] dark:bg-[#0B1526] text-[#334155] dark:text-slate-300 border-[#E6E1D6] dark:border-[#243A57]'
                   }`}
                 >
                   <Link2 className="w-3.5 h-3.5" />
@@ -906,7 +916,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
 
               {newCategory === 'Updates' && !selectedFile && !urlInput.trim() && (
-                <p className="text-xs text-[#8A6518] dark:text-[#D9B25F]">
+                <p className="text-xs text-[#7A5E2E] dark:text-[#B5945B]">
                   Update posts without a custom image will display the default Chambers visual.
                 </p>
               )}
@@ -917,13 +927,13 @@ export const AdminDashboardPage: React.FC = () => {
                     type="file"
                     accept="image/*"
                     onChange={(e) => void handleGalleryFileSelect(e)}
-                    className="block w-full text-xs text-[#334454] dark:text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#0F1B26] file:text-white dark:file:bg-[#D9B25F] dark:file:text-[#0F1B26] cursor-pointer"
+                    className="block w-full text-xs text-[#334155] dark:text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#0F1E36] file:text-white dark:file:bg-[#B5945B] dark:file:text-[#0F1E36] cursor-pointer"
                   />
                   {previewDataUrl && (
                     <img
                       src={previewDataUrl}
                       alt="Upload preview"
-                      className="mt-3 h-36 rounded-md border border-[#E2E7EC] object-cover"
+                      className="mt-3 h-36 rounded-md border border-[#E6E1D6] object-cover"
                     />
                   )}
                 </div>
@@ -933,7 +943,7 @@ export const AdminDashboardPage: React.FC = () => {
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
                   placeholder="https://example.com/chamber-photo.webp"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 />
               )}
 
@@ -945,12 +955,12 @@ export const AdminDashboardPage: React.FC = () => {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="Photo Title *"
-                  className="px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 />
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value as GalleryPhotoCategory)}
-                  className="px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 >
                   {GALLERY_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -966,13 +976,13 @@ export const AdminDashboardPage: React.FC = () => {
                 value={newCaption}
                 onChange={(e) => setNewCaption(e.target.value)}
                 placeholder="Photo Description / Caption"
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
               />
 
               <button
                 type="submit"
                 disabled={isPublishingPhoto}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#1C3557] dark:hover:bg-[#C9A86A] cursor-pointer disabled:opacity-50"
               >
                 <Plus className="w-4 h-4" />
                 <span>{isPublishingPhoto ? 'Publishing...' : 'Publish Photo'}</span>
@@ -983,9 +993,9 @@ export const AdminDashboardPage: React.FC = () => {
               {allPhotos.map((photo) => (
                 <div
                   key={photo.id}
-                  className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg overflow-hidden flex flex-col"
+                  className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg overflow-hidden flex flex-col"
                 >
-                  <div className="aspect-[4/3] bg-[#0F1B26] overflow-hidden">
+                  <div className="aspect-[4/3] bg-[#0F1E36] overflow-hidden">
                     <img
                       src={photo.imageUrl}
                       alt={photo.alt || photo.title}
@@ -996,17 +1006,17 @@ export const AdminDashboardPage: React.FC = () => {
                   </div>
                   <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                     <div>
-                      <p className="text-[11px] font-mono-tabular text-[#8A6518] dark:text-[#D9B25F]">
+                      <p className="text-[11px] font-mono-tabular text-[#7A5E2E] dark:text-[#B5945B]">
                         {photo.category} · {photo.createdAt}
                       </p>
-                      <h3 className="font-serif-display text-base font-semibold text-[#0F1B26] dark:text-white mt-0.5">
+                      <h3 className="font-serif-display text-base font-semibold text-[#0F1E36] dark:text-white mt-0.5">
                         {photo.title}
                       </h3>
-                      <p className="text-xs text-[#334454] dark:text-slate-300 mt-1 line-clamp-2">
+                      <p className="text-xs text-[#334155] dark:text-slate-300 mt-1 line-clamp-2">
                         {photo.caption}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2 pt-2 border-t border-[#E2E7EC] dark:border-[#23394F]">
+                    <div className="flex items-center gap-2 pt-2 border-t border-[#E6E1D6] dark:border-[#243A57]">
                       <button
                         type="button"
                         onClick={() => {
@@ -1015,7 +1025,7 @@ export const AdminDashboardPage: React.FC = () => {
                           setEditCaption(photo.caption);
                           setEditCategory(photo.category);
                         }}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#0F1B26] dark:text-[#D9B25F] cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#0F1E36] dark:text-[#B5945B] cursor-pointer"
                       >
                         <Pencil className="w-3 h-3" />
                         <span>Edit</span>
@@ -1023,7 +1033,7 @@ export const AdminDashboardPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => void handleDeleteGalleryItem(photo)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#9E1C20]/40 text-xs font-semibold text-[#9E1C20] dark:text-red-300 cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#6B1D1D]/40 dark:border-rose-400/40 text-xs font-semibold text-[#6B1D1D] dark:text-rose-300 cursor-pointer"
                       >
                         <Trash2 className="w-3 h-3" />
                         <span>Delete</span>
@@ -1039,11 +1049,11 @@ export const AdminDashboardPage: React.FC = () => {
         {/* TAB 3: ENQUIRIES (with Search, Status Filter, Notes, CSV Export) */}
         {activeTab === 'enquiries' && (
           <div className="space-y-4">
-            <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="flex-1 flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1">
                   <Search
-                    className="w-4 h-4 text-[#526475] dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                    className="w-4 h-4 text-[#334155] dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
                     aria-hidden="true"
                   />
                   <input
@@ -1052,7 +1062,7 @@ export const AdminDashboardPage: React.FC = () => {
                     onChange={(e) => setEnquirySearch(e.target.value)}
                     placeholder="Search by reference ID, name, phone, or matter..."
                     aria-label="Search enquiries"
-                    className="w-full pl-9 pr-3 py-2 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-xs sm:text-sm text-[#0F1B26] dark:text-white"
+                    className="w-full pl-9 pr-3 py-2 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-xs sm:text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                   />
                 </div>
 
@@ -1060,7 +1070,7 @@ export const AdminDashboardPage: React.FC = () => {
                   value={enquiryStatusFilter}
                   onChange={(e) => setEnquiryStatusFilter(e.target.value as 'all' | EnquiryStatus)}
                   aria-label="Filter enquiries by status"
-                  className="px-3 py-2 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-xs sm:text-sm font-medium text-[#0F1B26] dark:text-white"
+                  className="px-3 py-2 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-xs sm:text-sm font-medium text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 >
                   <option value="all">All Statuses</option>
                   <option value="new">New</option>
@@ -1074,7 +1084,7 @@ export const AdminDashboardPage: React.FC = () => {
                 type="button"
                 onClick={handleExportEnquiriesCsv}
                 disabled={filteredEnquiries.length === 0}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-xs font-semibold cursor-pointer disabled:opacity-40 shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-semibold cursor-pointer disabled:opacity-40 shrink-0"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Export CSV ({filteredEnquiries.length})</span>
@@ -1082,21 +1092,21 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
 
             {filteredEnquiries.length === 0 ? (
-              <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-10 text-center text-sm text-[#526475] dark:text-slate-300">
+              <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-10 text-center text-sm text-[#334155] dark:text-slate-300">
                 No matching consultation enquiries found.
               </div>
             ) : (
               filteredEnquiries.map((enq) => (
                 <div
                   key={enq.id}
-                  className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-5 space-y-3"
+                  className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-5 space-y-3"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E7EC] dark:border-[#23394F] pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E1D6] dark:border-[#243A57] pb-3">
                     <div>
-                      <p className="font-mono-tabular text-xs font-semibold text-[#8A6518] dark:text-[#D9B25F]">
+                      <p className="font-mono-tabular text-xs font-semibold text-[#7A5E2E] dark:text-[#B5945B]">
                         {enq.referenceCode} · {new Date(enq.createdAt).toLocaleString()}
                       </p>
-                      <h3 className="font-serif-display text-lg font-semibold text-[#0F1B26] dark:text-white">
+                      <h3 className="font-serif-display text-lg font-semibold text-[#0F1E36] dark:text-white">
                         {enq.name} · <span className="font-mono-tabular text-sm">{enq.phone}</span>
                       </h3>
                     </div>
@@ -1107,7 +1117,7 @@ export const AdminDashboardPage: React.FC = () => {
                           void handleEnquiryStatusChange(enq.id, e.target.value as EnquiryStatus)
                         }
                         aria-label={`Status for ${enq.referenceCode}`}
-                        className="px-3 py-1.5 rounded border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-xs font-semibold text-[#0F1B26] dark:text-white"
+                        className="px-3 py-1.5 rounded border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-xs font-semibold text-[#0F1E36] dark:text-white"
                       >
                         <option value="new">New</option>
                         <option value="reviewed">Reviewed</option>
@@ -1117,27 +1127,27 @@ export const AdminDashboardPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => void handleDeleteEnquiry(enq.id)}
-                        className="p-2 rounded border border-[#9E1C20]/40 text-[#9E1C20] dark:text-red-300 cursor-pointer"
+                        className="p-2 rounded border border-[#6B1D1D]/40 dark:border-rose-400/40 text-[#6B1D1D] dark:text-rose-300 cursor-pointer"
                         aria-label={`Delete enquiry ${enq.referenceCode}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
-                  <p className="text-xs text-[#526475] dark:text-slate-300">
+                  <p className="text-xs text-[#334155] dark:text-slate-300">
                     {enq.matterLabel} · {enq.modeLabel} · {enq.preferredTimeLabel}
                     {enq.email ? ` · ${enq.email}` : ''}
                   </p>
-                  <p className="text-sm text-[#0F1B26] dark:text-slate-100 leading-relaxed">
+                  <p className="text-sm text-[#0F1E36] dark:text-slate-100 leading-relaxed">
                     {enq.description}
                   </p>
 
                   {/* Chamber Internal Notes */}
-                  <div className="pt-3 border-t border-[#E2E7EC] dark:border-[#23394F] flex flex-col sm:flex-row gap-2 items-stretch sm:items-end">
+                  <div className="pt-3 border-t border-[#E6E1D6] dark:border-[#243A57] flex flex-col sm:flex-row gap-2 items-stretch sm:items-end">
                     <div className="flex-1">
                       <label
                         htmlFor={`notes-${enq.id}`}
-                        className="block text-[11px] font-semibold text-[#526475] dark:text-slate-400 mb-1"
+                        className="block text-[11px] font-semibold text-[#334155] dark:text-slate-400 mb-1"
                       >
                         Chamber Notes
                       </label>
@@ -1150,14 +1160,14 @@ export const AdminDashboardPage: React.FC = () => {
                           setNotesDrafts((prev) => ({ ...prev, [enq.id]: e.target.value }))
                         }
                         placeholder="Add internal review or follow-up notes..."
-                        className="w-full px-3 py-2 rounded border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-xs text-[#0F1B26] dark:text-white"
+                        className="w-full px-3 py-2 rounded border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-xs text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => void handleSaveEnquiryNotes(enq.id)}
                       disabled={savingNoteId === enq.id}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded border border-[#CBD4DC] dark:border-[#D9B25F]/60 bg-white dark:bg-[#0F1B26] text-xs font-semibold text-[#0F1B26] dark:text-[#D9B25F] hover:border-[#D9B25F] cursor-pointer disabled:opacity-50 shrink-0"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded border border-[#E6E1D6] dark:border-[#B5945B]/60 bg-white dark:bg-[#0B1526] text-xs font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:border-[#B5945B] cursor-pointer disabled:opacity-50 shrink-0"
                     >
                       <Save className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{savingNoteId === enq.id ? 'Saving...' : 'Save Notes'}</span>
@@ -1175,9 +1185,9 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="space-y-4">
               <form
                 onSubmit={(e) => void handlePublishArticle(e)}
-                className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-6 space-y-4"
+                className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-6 space-y-4"
               >
-                <h2 className="font-serif-display text-xl font-semibold text-[#0F1B26] dark:text-white">
+                <h2 className="font-serif-display text-xl font-semibold text-[#0F1E36] dark:text-white">
                   Publish Legal Insight Article
                 </h2>
                 <input
@@ -1187,7 +1197,7 @@ export const AdminDashboardPage: React.FC = () => {
                   value={articleTitle}
                   onChange={(e) => setArticleTitle(e.target.value)}
                   placeholder="Article Title *"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 />
                 <input
                   type="text"
@@ -1195,7 +1205,7 @@ export const AdminDashboardPage: React.FC = () => {
                   value={articleCategory}
                   onChange={(e) => setArticleCategory(e.target.value)}
                   placeholder="Category"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 />
                 <textarea
                   rows={2}
@@ -1204,7 +1214,7 @@ export const AdminDashboardPage: React.FC = () => {
                   value={articleSummary}
                   onChange={(e) => setArticleSummary(e.target.value)}
                   placeholder="Plain-language summary *"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 />
                 <textarea
                   rows={4}
@@ -1213,12 +1223,12 @@ export const AdminDashboardPage: React.FC = () => {
                   value={articleBody}
                   onChange={(e) => setArticleBody(e.target.value)}
                   placeholder="Full informational note *"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={isSavingArticle}
-                  className="px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-xs font-semibold cursor-pointer"
+                  className="px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-semibold cursor-pointer"
                 >
                   {isSavingArticle ? 'Publishing...' : 'Publish Article'}
                 </button>
@@ -1227,20 +1237,20 @@ export const AdminDashboardPage: React.FC = () => {
               {articles.map((art) => (
                 <div
                   key={art.slug}
-                  className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 flex items-start justify-between gap-3"
+                  className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 flex items-start justify-between gap-3"
                 >
                   <div>
-                    <p className="text-[11px] font-mono-tabular text-[#8A6518] dark:text-[#D9B25F]">
+                    <p className="text-[11px] font-mono-tabular text-[#7A5E2E] dark:text-[#B5945B]">
                       {art.categoryEn} · {art.publishedLabel}
                     </p>
-                    <p className="font-semibold text-sm text-[#0F1B26] dark:text-white">
+                    <p className="font-semibold text-sm text-[#0F1E36] dark:text-white">
                       {art.titleEn}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => void handleDeleteArticle(art.slug)}
-                    className="p-1.5 rounded border border-[#9E1C20]/40 text-[#9E1C20] cursor-pointer"
+                    className="p-1.5 rounded border border-[#6B1D1D]/40 dark:border-rose-400/40 text-[#6B1D1D] dark:text-rose-300 cursor-pointer"
                     aria-label={`Delete article ${art.titleEn}`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -1252,9 +1262,9 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="space-y-4">
               <form
                 onSubmit={(e) => void handlePublishFaq(e)}
-                className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 sm:p-6 space-y-4"
+                className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-6 space-y-4"
               >
-                <h2 className="font-serif-display text-xl font-semibold text-[#0F1B26] dark:text-white">
+                <h2 className="font-serif-display text-xl font-semibold text-[#0F1E36] dark:text-white">
                   Add Chamber FAQ
                 </h2>
                 <input
@@ -1263,7 +1273,7 @@ export const AdminDashboardPage: React.FC = () => {
                   value={faqArea}
                   onChange={(e) => setFaqArea(e.target.value)}
                   placeholder="Practice Area"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 />
                 <input
                   type="text"
@@ -1272,7 +1282,7 @@ export const AdminDashboardPage: React.FC = () => {
                   value={faqQuestion}
                   onChange={(e) => setFaqQuestion(e.target.value)}
                   placeholder="Question *"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 />
                 <textarea
                   rows={4}
@@ -1281,12 +1291,12 @@ export const AdminDashboardPage: React.FC = () => {
                   value={faqAnswer}
                   onChange={(e) => setFaqAnswer(e.target.value)}
                   placeholder="Plain-language procedural answer *"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={isSavingFaq}
-                  className="px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-xs font-semibold cursor-pointer"
+                  className="px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-semibold cursor-pointer"
                 >
                   {isSavingFaq ? 'Saving...' : 'Save FAQ'}
                 </button>
@@ -1295,20 +1305,20 @@ export const AdminDashboardPage: React.FC = () => {
               {faqs.map((faq) => (
                 <div
                   key={faq.id}
-                  className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg p-4 flex items-start justify-between gap-3"
+                  className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 flex items-start justify-between gap-3"
                 >
                   <div>
-                    <p className="text-[11px] font-mono-tabular text-[#8A6518] dark:text-[#D9B25F]">
+                    <p className="text-[11px] font-mono-tabular text-[#7A5E2E] dark:text-[#B5945B]">
                       {faq.areaTitleEn}
                     </p>
-                    <p className="font-semibold text-sm text-[#0F1B26] dark:text-white">
+                    <p className="font-semibold text-sm text-[#0F1E36] dark:text-white">
                       {faq.questionEn}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => void handleDeleteFaq(faq.id)}
-                    className="p-1.5 rounded border border-[#9E1C20]/40 text-[#9E1C20] cursor-pointer"
+                    className="p-1.5 rounded border border-[#6B1D1D]/40 dark:border-rose-400/40 text-[#6B1D1D] dark:text-rose-300 cursor-pointer"
                     aria-label={`Delete FAQ ${faq.questionEn}`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -1321,9 +1331,9 @@ export const AdminDashboardPage: React.FC = () => {
 
         {/* TAB 5: ACTIVITY LOG */}
         {activeTab === 'activity' && (
-          <div className="bg-white dark:bg-[#16283A] border border-[#E2E7EC] dark:border-[#23394F] rounded-lg divide-y divide-[#E2E7EC] dark:divide-[#23394F]">
+          <div className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg divide-y divide-[#E6E1D6] dark:divide-[#243A57]">
             {activityLogs.length === 0 ? (
-              <p className="p-8 text-center text-sm text-[#526475] dark:text-slate-300">
+              <p className="p-8 text-center text-sm text-[#334155] dark:text-slate-300">
                 No administrative actions logged yet.
               </p>
             ) : (
@@ -1333,17 +1343,17 @@ export const AdminDashboardPage: React.FC = () => {
                   className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                 >
                   <div>
-                    <span className="font-mono-tabular font-semibold text-[#8A6518] dark:text-[#D9B25F]">
+                    <span className="font-mono-tabular font-semibold text-[#7A5E2E] dark:text-[#B5945B]">
                       {log.action}
                     </span>{' '}
-                    <span className="font-medium text-[#0F1B26] dark:text-white">
+                    <span className="font-medium text-[#0F1E36] dark:text-white">
                       — {log.target}
                     </span>
                     {log.detail && (
-                      <p className="text-[#526475] dark:text-slate-400 mt-0.5">{log.detail}</p>
+                      <p className="text-[#334155] dark:text-slate-400 mt-0.5">{log.detail}</p>
                     )}
                   </div>
-                  <div className="font-mono-tabular text-[#526475] dark:text-slate-400 shrink-0 text-right">
+                  <div className="font-mono-tabular text-[#334155] dark:text-slate-400 shrink-0 text-right">
                     <p>{new Date(log.createdAt).toLocaleString()}</p>
                   </div>
                 </div>
@@ -1358,10 +1368,10 @@ export const AdminDashboardPage: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-[#0F1B26]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0B1526]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
         >
-          <div className="w-full max-w-md max-h-[88dvh] overflow-y-auto bg-white dark:bg-[#16283A] border border-[#D9B25F]/70 rounded-xl shadow-2xl">
-            <div className="px-4 sm:px-6 py-4 bg-[#0F1B26] text-white border-b border-[#D9B25F]/40 flex items-center justify-between gap-2">
+          <div className="w-full max-w-md max-h-[88dvh] overflow-y-auto bg-white dark:bg-[#11213A] border border-[#B5945B]/75 rounded-xl shadow-2xl">
+            <div className="px-4 sm:px-6 py-4 bg-[#0F1E36] text-white border-b border-[#B5945B]/40 flex items-center justify-between gap-2">
               <h3 className="font-serif-display text-lg font-semibold">
                 Edit Photo Title & Description
               </h3>
@@ -1381,12 +1391,12 @@ export const AdminDashboardPage: React.FC = () => {
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
                 placeholder="Photo Title"
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
               />
               <select
                 value={editCategory}
                 onChange={(e) => setEditCategory(e.target.value as GalleryPhotoCategory)}
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
               >
                 {GALLERY_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -1400,20 +1410,20 @@ export const AdminDashboardPage: React.FC = () => {
                 value={editCaption}
                 onChange={(e) => setEditCaption(e.target.value)}
                 placeholder="Photo Description"
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#CBD4DC] dark:border-[#2A435B] bg-[#F3F5F6] dark:bg-[#0F1B26] text-sm text-[#0F1B26] dark:text-white"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-[#F9F7F2] dark:bg-[#0B1526] text-sm text-[#0F1E36] dark:text-white focus:border-[#B5945B] focus:outline-none"
               />
               <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditingPhoto(null)}
-                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md border border-[#CBD4DC] text-xs font-semibold cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#334155] dark:text-slate-200 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUpdatingPhoto}
-                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-xs font-semibold cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-semibold cursor-pointer"
                 >
                   {isUpdatingPhoto ? 'Saving...' : 'Save Changes'}
                 </button>

@@ -1,12 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import {
-  getRedirectResult,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-  type User,
-} from 'firebase/auth';
-import { auth, googleProvider } from '../lib/firebase';
+import type { Auth, GoogleAuthProvider, User } from 'firebase/auth';
 
 export interface VerifiedAdminSession {
   uid: string;
@@ -25,7 +18,64 @@ interface FirebaseAuthContextValue {
   getAdminIdToken: () => Promise<string | null>;
 }
 
+const ADMIN_HINT_KEY = 'aa_admin_hint';
+
 const FirebaseAuthContext = createContext<FirebaseAuthContextValue | null>(null);
+
+interface LoadedFirebaseClient {
+  auth: Auth;
+  googleProvider: GoogleAuthProvider;
+  getRedirectResult: typeof import('firebase/auth').getRedirectResult;
+  onAuthStateChanged: typeof import('firebase/auth').onAuthStateChanged;
+  signInWithPopup: typeof import('firebase/auth').signInWithPopup;
+  signOut: typeof import('firebase/auth').signOut;
+}
+
+let cachedFirebaseLoader: Promise<LoadedFirebaseClient> | null = null;
+
+function loadFirebaseAuthClient(): Promise<LoadedFirebaseClient> {
+  if (!cachedFirebaseLoader) {
+    cachedFirebaseLoader = Promise.all([
+      import('firebase/auth'),
+      import('../lib/firebase'),
+    ]).then(([authMod, libMod]) => ({
+      auth: libMod.auth,
+      googleProvider: libMod.googleProvider,
+      getRedirectResult: authMod.getRedirectResult,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      signInWithPopup: authMod.signInWithPopup,
+      signOut: authMod.signOut,
+    }));
+  }
+  return cachedFirebaseLoader;
+}
+
+function hasAdminHint(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(ADMIN_HINT_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setAdminHint(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (enabled) {
+      window.localStorage.setItem(ADMIN_HINT_KEY, '1');
+    } else {
+      window.localStorage.removeItem(ADMIN_HINT_KEY);
+    }
+  } catch {
+    // Ignore storage errors in restricted browsers
+  }
+}
+
+function isAdminPath(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname.startsWith('/admin');
+}
 
 function formatFirebaseAuthError(err: unknown): string {
   const code = (err as { code?: string })?.code || '';
@@ -51,13 +101,16 @@ function formatFirebaseAuthError(err: unknown): string {
 }
 
 export const FirebaseAuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [authReady, setAuthReady] = useState(false);
+  const [authReady, setAuthReady] = useState(() => !isAdminPath() && !hasAdminHint());
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [adminUser, setAdminUser] = useState<VerifiedAdminSession | null>(null);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
   const popupFlowActiveRef = useRef(false);
+  const authSubscribedRef = useRef(false);
+  const clientRef = useRef<LoadedFirebaseClient | null>(null);
+  const unsubscribeRef = useRef<(() => void) | null>(null);
 
   const verifyWithBackend = useCallback(
     async (user: User, forceRefresh = false): Promise<VerifiedAdminSession> => {
@@ -95,40 +148,77 @@ export const FirebaseAuthProvider: React.FC<{ children: React.ReactNode }> = ({ 
     []
   );
 
-  useEffect(() => {
-    void getRedirectResult(auth).catch((err) => {
-      setAuthError(formatFirebaseAuthError(err));
-    });
+  const initFirebaseAuth = useCallback(async () => {
+    if (authSubscribedRef.current) return;
+    authSubscribedRef.current = true;
+    setAuthReady(false);
 
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (popupFlowActiveRef.current && user) {
-        return;
-      }
+    try {
+      const client = await loadFirebaseAuthClient();
+      clientRef.current = client;
 
-      if (!user) {
-        setFirebaseUser(null);
-        setAdminUser(null);
-        setAuthReady(true);
-        return;
-      }
+      void client.getRedirectResult(client.auth).catch((err) => {
+        setAuthError(formatFirebaseAuthError(err));
+      });
 
-      try {
-        const verified = await verifyWithBackend(user, false);
-        setFirebaseUser(user);
-        setAdminUser(verified);
-        setAuthError(null);
-      } catch (err) {
-        await signOut(auth).catch(() => undefined);
-        setFirebaseUser(null);
-        setAdminUser(null);
-        setAuthError(err instanceof Error && err.message === 'Access denied' ? 'Access denied' : null);
-      } finally {
-        setAuthReady(true);
-      }
-    });
+      unsubscribeRef.current = client.onAuthStateChanged(client.auth, async (user) => {
+        if (popupFlowActiveRef.current && user) {
+          return;
+        }
 
-    return () => unsubscribe();
+        if (!user) {
+          setAdminHint(false);
+          setFirebaseUser(null);
+          setAdminUser(null);
+          setAuthReady(true);
+          return;
+        }
+
+        try {
+          const verified = await verifyWithBackend(user, false);
+          setAdminHint(true);
+          setFirebaseUser(user);
+          setAdminUser(verified);
+          setAuthError(null);
+        } catch (err) {
+          await client.signOut(client.auth).catch(() => undefined);
+          setAdminHint(false);
+          setFirebaseUser(null);
+          setAdminUser(null);
+          setAuthError(
+            err instanceof Error && err.message === 'Access denied' ? 'Access denied' : null
+          );
+        } finally {
+          setAuthReady(true);
+        }
+      });
+    } catch {
+      authSubscribedRef.current = false;
+      setAuthReady(true);
+    }
   }, [verifyWithBackend]);
+
+  useEffect(() => {
+    if (isAdminPath() || hasAdminHint()) {
+      void initFirebaseAuth();
+    }
+
+    const onRouteCheck = () => {
+      if ((isAdminPath() || hasAdminHint()) && !authSubscribedRef.current) {
+        void initFirebaseAuth();
+      }
+    };
+
+    window.addEventListener('popstate', onRouteCheck);
+    window.addEventListener('chambers-route-change', onRouteCheck);
+
+    return () => {
+      window.removeEventListener('popstate', onRouteCheck);
+      window.removeEventListener('chambers-route-change', onRouteCheck);
+      unsubscribeRef.current?.();
+      unsubscribeRef.current = null;
+    };
+  }, [initFirebaseAuth]);
 
   const signInAdmin = useCallback(async (): Promise<boolean> => {
     if (popupFlowActiveRef.current) return false;
@@ -137,16 +227,24 @@ export const FirebaseAuthProvider: React.FC<{ children: React.ReactNode }> = ({ 
     setAuthError(null);
 
     try {
-      const credential = await signInWithPopup(auth, googleProvider);
+      const client = clientRef.current ?? (await loadFirebaseAuthClient());
+      clientRef.current = client;
+
+      const credential = await client.signInWithPopup(client.auth, client.googleProvider);
       const user = credential.user;
 
       const verified = await verifyWithBackend(user, true);
+      setAdminHint(true);
       setFirebaseUser(user);
       setAdminUser(verified);
       setAuthError(null);
       return true;
     } catch (err: unknown) {
-      await signOut(auth).catch(() => undefined);
+      const client = clientRef.current;
+      if (client) {
+        await client.signOut(client.auth).catch(() => undefined);
+      }
+      setAdminHint(false);
       setFirebaseUser(null);
       setAdminUser(null);
       setAuthError(formatFirebaseAuthError(err));
@@ -160,14 +258,19 @@ export const FirebaseAuthProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   const signOutAdmin = useCallback(async () => {
     setAuthError(null);
-    await signOut(auth);
+    setAdminHint(false);
+    const client = clientRef.current;
+    if (client) {
+      await client.signOut(client.auth);
+    }
     setFirebaseUser(null);
     setAdminUser(null);
   }, []);
 
   const getAdminIdToken = useCallback(async (): Promise<string | null> => {
-    if (!auth.currentUser) return null;
-    return await auth.currentUser.getIdToken();
+    const client = clientRef.current ?? (hasAdminHint() || isAdminPath() ? await loadFirebaseAuthClient() : null);
+    if (!client?.auth.currentUser) return null;
+    return await client.auth.currentUser.getIdToken();
   }, []);
 
   const clearAuthError = useCallback(() => setAuthError(null), []);

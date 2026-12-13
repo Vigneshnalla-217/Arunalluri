@@ -1,3 +1,4 @@
+import arunHeroScalesImg from '../assets/images/arun_hero_scales_1797144952370.jpg';
 import civilPropertyImg from '../assets/images/civil_property_deeds_1796229678788.webp';
 import clientConsultationImg from '../assets/images/client_consultation_room_1796229680825.webp';
 import constitutionalWritImg from '../assets/images/constitutional_writ_practice_1796229679858.webp';
@@ -6,6 +7,7 @@ import criminalAppellateImg from '../assets/images/criminal_appellate_files_1796
 import legalResearchImg from '../assets/images/legal_research_drafting_1796229680082.webp';
 
 export const EDITORIAL_IMAGES = {
+  heroPortrait: arunHeroScalesImg,
   constitutionalWrit: constitutionalWritImg,
   civilProperty: civilPropertyImg,
   criminalAppellate: criminalAppellateImg,

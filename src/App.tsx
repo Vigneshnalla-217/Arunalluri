@@ -52,7 +52,7 @@ const GalleryPage = lazy(() =>
 );
 
 const RouteLoadingFallback: React.FC = () => (
-  <div className="py-24 text-center text-sm font-mono-tabular text-[#526475] dark:text-slate-300">
+  <div className="py-24 text-center text-sm font-mono-tabular text-[#4A5568] dark:text-slate-300">
     Loading page...
   </div>
 );
@@ -141,6 +141,11 @@ const AppRouter: React.FC = () => {
         description:
           'Bar Council of India compliance disclaimer and terms of use for the informational website of Arun Alluri, Advocate.',
       },
+      '/legal-notice': {
+        title: 'Legal Notice & BCI Rule 36 Disclaimer | Arun Alluri, Advocate',
+        description:
+          'Permanent Bar Council of India Rule 36 compliance notice and terms of access for Arun Alluri, Advocate.',
+      },
       '/gallery': {
         title: 'Chamber Updates & Photo Gallery | Arun Alluri, Advocate',
         description:
@@ -180,17 +185,22 @@ const AppRouter: React.FC = () => {
     if (matchedInsight) return <InsightDetailPage article={matchedInsight} />;
     if (cleanPath === '/contact') return <ContactPage />;
     if (cleanPath === '/privacy-policy') return <LegalNoticePage type="privacy" />;
-    if (cleanPath === '/terms') return <LegalNoticePage type="terms" />;
+    if (cleanPath === '/terms' || cleanPath === '/legal-notice') {
+      return <LegalNoticePage type="terms" />;
+    }
     if (cleanPath === '/gallery' || cleanPath === '/updates') return <GalleryPage />;
     if (cleanPath === '/admin') return <AdminDashboardPage />;
 
     return (
-      <div className="py-20 bg-[#F3F5F6] dark:bg-[#0F1B26]">
-        <div className="max-w-xl mx-auto px-4 text-center space-y-4">
-          <h1 className="font-serif-display text-3xl font-semibold text-[#0F1B26] dark:text-white">
+      <div className="py-24 bg-[#F9F7F2] dark:bg-[#0B1526]">
+        <div className="max-w-xl mx-auto px-4 text-center space-y-5">
+          <p className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#7A5E2E] dark:text-[#B5945B]">
+            404
+          </p>
+          <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0F1E36] dark:text-white">
             {lang === 'te' ? 'పేజీ కనుగొనబడలేదు' : 'Page Not Found'}
           </h1>
-          <p className="text-sm text-[#334454] dark:text-slate-300">
+          <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed">
             {lang === 'te'
               ? 'మీరు వెతుకుతున్న పేజీ అందుబాటులో లేదు.'
               : 'The requested page could not be found.'}
@@ -198,7 +208,7 @@ const AppRouter: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="px-5 py-2.5 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-white dark:text-[#0F1B26] text-sm font-semibold cursor-pointer"
+            className="px-6 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-[#F9F7F2] dark:text-[#0B1526] text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer"
           >
             {lang === 'te' ? 'హోమ్ పేజీకి వెళ్లండి' : 'Return to Home'}
           </button>
@@ -208,10 +218,10 @@ const AppRouter: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3F5F6] dark:bg-[#0F1B26] text-[#0F1B26] dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#F9F7F2] dark:bg-[#0B1526] text-[#0F1E36] dark:text-[#F4F1EA]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#0F1B26] focus:text-white focus:border focus:border-[#D9B25F] focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#0F1E36] focus:text-white focus:border focus:border-[#B5945B] focus:text-sm focus:font-semibold"
       >
         {lang === 'te' ? 'ప్రధాన విషయానికి వెళ్లండి' : 'Skip to main content'}
       </a>

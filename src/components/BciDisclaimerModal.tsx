@@ -7,7 +7,7 @@ import { pickText } from '../utils/sanitize';
 const SESSION_KEY = 'arun_advocate_bci_ack_v1';
 
 export const BciDisclaimerModal: React.FC = () => {
-  const { lang, toggleLang } = useApp();
+  const { lang, toggleLang, navigate } = useApp();
   const [visible, setVisible] = useState(false);
 
   const handleAcknowledge = () => {
@@ -17,6 +17,11 @@ export const BciDisclaimerModal: React.FC = () => {
       // Ignore storage failures in restricted contexts
     }
     setVisible(false);
+  };
+
+  const handleViewLegalNotice = () => {
+    handleAcknowledge();
+    navigate('/legal-notice');
   };
 
   useEffect(() => {
@@ -48,21 +53,21 @@ export const BciDisclaimerModal: React.FC = () => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="bci-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0F1B26]/75 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0F1E36]/80 backdrop-blur-md overflow-y-auto"
     >
-      <div className="w-full max-w-xl bg-white/95 dark:bg-[#16283A]/95 backdrop-blur-xl border border-[#D9B25F]/70 rounded-lg shadow-2xl p-4 sm:p-8 space-y-5 my-auto max-h-[90dvh] overflow-y-auto">
-        <div className="flex items-start justify-between gap-4 border-b border-[#E2E7EC] dark:border-[#23394F] pb-4">
+      <div className="w-full max-w-xl bg-[#F9F7F2] dark:bg-[#11213A] border border-[#B5945B]/65 rounded-lg shadow-2xl p-5 sm:p-8 space-y-5 my-auto max-h-[90dvh] overflow-y-auto">
+        <div className="flex items-start justify-between gap-4 border-b border-[#0F1E36]/12 dark:border-[#B5945B]/25 pb-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-md bg-[#0F1B26] border border-[#D9B25F]/60 flex items-center justify-center shrink-0">
-              <Scale className="w-5 h-5 text-[#D9B25F]" aria-hidden="true" />
+            <div className="w-10 h-10 rounded-md bg-[#0F1E36] border border-[#B5945B]/60 flex items-center justify-center shrink-0">
+              <Scale className="w-5 h-5 text-[#B5945B]" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-mono-tabular text-[#8A6518] dark:text-[#D9B25F] font-semibold">
+              <p className="text-xs font-mono-tabular text-[#7A5E2E] dark:text-[#B5945B] font-semibold">
                 {pickText(ADVOCATE_PROFILE.fullTitle, lang)} · {ADVOCATE_PROFILE.barNumber}
               </p>
               <h2
                 id="bci-modal-title"
-                className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0F1B26] dark:text-white mt-0.5"
+                className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0F1E36] dark:text-white mt-0.5"
               >
                 {pickText(BCI_MODAL_COPY.title, lang)}
               </h2>
@@ -72,29 +77,38 @@ export const BciDisclaimerModal: React.FC = () => {
           <button
             type="button"
             onClick={toggleLang}
-            className="px-2.5 py-1 rounded border border-[#CBD4DC] dark:border-slate-600 text-xs font-semibold text-[#0F1B26] dark:text-[#F4E4BC] hover:bg-[#F3F5F6] dark:hover:bg-[#0F1B26] whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-2.5 py-1 rounded border border-[#0F1E36]/15 dark:border-[#B5945B]/25 bg-white dark:bg-[#0B1526] text-xs font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:bg-[#F1EFEA] dark:hover:bg-[#162B4A] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {lang === 'en' ? 'తెలుగు' : 'EN'}
           </button>
         </div>
 
-        <div className="space-y-3 text-sm text-[#334454] dark:text-slate-200 leading-relaxed">
+        <div className="space-y-3 text-sm text-[#334155] dark:text-slate-200 leading-relaxed">
           {BCI_MODAL_COPY.points.map((point, idx) => (
             <p key={idx}>{pickText(point, lang)}</p>
           ))}
         </div>
 
-        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E2E7EC] dark:border-[#23394F]">
-          <p className="text-xs text-[#526475] dark:text-slate-400">
-            {pickText(ADVOCATE_PROFILE.primaryCourtShort, lang)}
-          </p>
+        <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/25">
+          <div className="space-y-1">
+            <p className="text-xs text-[#334155] dark:text-slate-300">
+              {pickText(ADVOCATE_PROFILE.primaryCourtShort, lang)}
+            </p>
+            <button
+              type="button"
+              onClick={handleViewLegalNotice}
+              className="text-xs font-semibold text-[#7A5E2E] dark:text-[#B5945B] hover:underline cursor-pointer"
+            >
+              {lang === 'te' ? 'పూర్తి చట్టపరమైన నోటీసు (/legal-notice)' : 'View permanent Legal Notice'}
+            </button>
+          </div>
           <button
             type="button"
             autoFocus
             onClick={handleAcknowledge}
-            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-6 py-3 rounded-md bg-[#0F1B26] dark:bg-[#D9B25F] text-[#D9B25F] dark:text-[#0F1B26] border border-[#D9B25F] text-sm font-semibold hover:bg-[#16283A] dark:hover:bg-[#e3be6d] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center shrink-0"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-6 py-3 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-[#F9F7F2] dark:text-[#0B1526] border border-[#B5945B]/60 text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center shrink-0"
           >
-            {pickText(BCI_MODAL_COPY.acknowledgeButton, lang)}
+            {lang === 'te' ? 'అంగీకరించి ఛాంబర్‌లోకి ప్రవేశించండి' : 'Acknowledge & Enter Chambers'}
           </button>
         </div>
       </div>

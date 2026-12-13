@@ -21,8 +21,8 @@ export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className
 
   const altText = isHero
     ? lang === 'te'
-      ? 'తెలంగాణ రాష్ట్ర హైకోర్టు ఎదుట నల్ల గౌను మరియు తెల్ల బ్యాండ్‌లతో న్యాయవాది అరుణ్ అల్లూరి పోర్ట్రెయిట్ చిత్రం'
-      : 'Portrait of Advocate Arun Alluri in black advocate gown and white bands before the High Court for the State of Telangana, Hyderabad'
+      ? 'నేపథ్యంలో న్యాయ త్రాసు (Scales of Justice)తో తెలంగాణ హైకోర్టు న్యాయవాది అరుణ్ అల్లూరి అధికారిక చిత్రం'
+      : 'Editorial chambers portrait of Advocate Arun Alluri in dark navy blazer against a burnished brass Scales of Justice backdrop'
     : isStudio
       ? lang === 'te'
         ? 'న్యాయవాది దుస్తులలో అరుణ్ అల్లూరి స్టూడియో పోర్ట్రెయిట్ చిత్రం'
@@ -34,17 +34,17 @@ export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#16283A] text-[#F3F5F6] p-8 text-center border border-[#D9B25F]/30 ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#0F1E36] text-[#F9F7F2] p-8 text-center border border-[#B5945B]/35 ${className}`}
         role="img"
         aria-label={altText}
       >
-        <div className="w-16 h-16 rounded-full border border-[#D9B25F]/60 flex items-center justify-center mb-4 font-serif-display text-2xl text-[#D9B25F]">
+        <div className="w-16 h-16 rounded-full border border-[#B5945B]/60 flex items-center justify-center mb-4 font-serif-display text-2xl text-[#B5945B]">
           AA
         </div>
         <p className="font-serif-display text-xl text-white">
           {lang === 'te' ? ADVOCATE_PROFILE.fullTitle.te : ADVOCATE_PROFILE.fullTitle.en}
         </p>
-        <p className="mt-1 text-xs font-mono-tabular tracking-wider text-[#D9B25F]">
+        <p className="mt-1 text-xs font-mono-tabular tracking-wider text-[#B5945B]">
           {ADVOCATE_PROFILE.barNumber}
         </p>
         <p className="mt-2 text-xs text-slate-300 max-w-xs">
@@ -59,7 +59,7 @@ export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className
   if (isHero) {
     return (
       <div
-        className={`relative overflow-hidden bg-[#16283A] aspect-[3/4] ${className}`}
+        className={`relative overflow-hidden bg-[#0F1E36] aspect-[3/4] ${className}`}
       >
         <img
           src={src}
@@ -68,19 +68,18 @@ export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
-          className="w-full h-full object-cover object-[50%_36%]"
+          className="w-full h-full object-cover object-top"
         />
-        {/* Gradient scrim placed strictly at the bottom edge for caption legibility, keeping face and shoulders unobstructed */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F1B26]/90 via-[#0F1B26]/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F1E36]/95 via-[#0F1E36]/55 to-transparent"
         />
-        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3">
+        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3 border-t border-[#B5945B]/20">
           <div>
-            <p className="text-xs font-medium text-[#D9B25F] tracking-wide">
+            <p className="text-[11px] font-mono-tabular font-medium text-[#B5945B] tracking-[0.08em] uppercase">
               {ADVOCATE_PROFILE.barNumber}
             </p>
-            <p className="text-sm font-medium text-white">
+            <p className="text-sm font-medium text-[#F9F7F2] mt-0.5">
               {lang === 'te'
                 ? 'తెలంగాణ రాష్ట్ర హైకోర్టు, హైదరాబాద్'
                 : 'High Court for the State of Telangana, Hyderabad'}
@@ -93,7 +92,7 @@ export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className
 
   if (isStudio) {
     return (
-      <div className={`relative overflow-hidden bg-[#0A0E13] aspect-[3/4] ${className}`}>
+      <div className={`relative overflow-hidden bg-[#0F1E36] aspect-[3/4] ${className}`}>
         <img
           src={src}
           alt={altText}
@@ -107,13 +106,11 @@ export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className
     );
   }
 
-  // About Photo 1: Tightly cropped on Advocate Arun Alluri with soft background blur
-  // so no bystander in the original frame is identifiable.
+  // About Photo: Tightly cropped on Advocate Arun Alluri with soft architectural blur
   return (
     <div
-      className={`relative overflow-hidden bg-[#16283A] aspect-[2/3] ${className}`}
+      className={`relative overflow-hidden bg-[#0F1E36] aspect-[2/3] ${className}`}
     >
-      {/* Layer 1: Softly blurred architectural background */}
       <img
         src={src}
         alt=""
@@ -133,7 +130,6 @@ export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className
           filter: 'blur(14px) brightness(0.86)',
         }}
       />
-      {/* Layer 2: Crisp masked subject centered solely on Advocate Arun Alluri */}
       <img
         src={src}
         alt={altText}
@@ -157,10 +153,10 @@ export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F1B26]/85 via-[#0F1B26]/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F1E36]/90 via-[#0F1E36]/40 to-transparent"
       />
       <div className="absolute inset-x-0 bottom-0 p-4">
-        <p className="text-xs text-[#D9B25F] font-mono-tabular">{ADVOCATE_PROFILE.barNumber}</p>
+        <p className="text-xs text-[#B5945B] font-mono-tabular">{ADVOCATE_PROFILE.barNumber}</p>
         <p className="text-sm text-white font-medium">
           {lang === 'te' ? ADVOCATE_PROFILE.fullTitle.te : ADVOCATE_PROFILE.fullTitle.en}
         </p>

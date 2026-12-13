@@ -3,9 +3,39 @@
 
 @layer base {
   :root {
-    --font-serif: "Playfair Display", "Noto Sans Telugu", Georgia, serif;
-    --font-sans: "Manrope", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Cormorant Garamond", "Playfair Display", "Noto Sans Telugu", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --bg-primary: #F9F7F2;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1EFEA;
+    --ink-primary: #0F1E36;
+    --ink-secondary: #334155;
+    --accent-gold: #B5945B;
+    --accent-gold-ink: #7A5E2E;
+    --accent-crimson: #6B1D1D;
+    --border-hairline: rgba(15, 30, 54, 0.12);
+
+    /* Legacy compatibility aliases */
+    --color-midnight-navy: #0F1E36;
+    --color-deep-navy: #142744;
+    --color-antique-gold: #B5945B;
+    --color-gold-ink: #7A5E2E;
+    --color-ivory: #F9F7F2;
+    --color-surface: #FFFFFF;
+    --color-burgundy: #6B1D1D;
+    --color-border-light: rgba(15, 30, 54, 0.12);
+    --color-border-dark: rgba(181, 148, 91, 0.22);
+  }
+
+  html.dark {
+    --bg-primary: #0B1526;
+    --bg-surface: #11213A;
+    --bg-subtle: #162B4A;
+    --ink-primary: #F4F1EA;
+    --ink-secondary: #CBD5E1;
+    --border-hairline: rgba(181, 148, 91, 0.22);
   }
 
   html {
@@ -16,10 +46,15 @@
 
   body {
     overflow-x: clip;
+    background-color: var(--bg-primary);
+    color: var(--ink-primary);
+    font-size: 16px;
+    line-height: 1.65;
   }
 
   h1, h2, h3, .font-serif-display {
     font-family: var(--font-serif);
+    letter-spacing: -0.015em;
   }
 
   .font-mono-tabular {
@@ -29,10 +64,11 @@
 
   a:focus-visible,
   button:focus-visible,
+  [role="button"]:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #D9B25F;
+    outline: 2px solid var(--accent-gold);
     outline-offset: 2px;
   }
 
@@ -48,6 +84,18 @@
   }
 }
 
+/* Constitutional architectural transitions & hairline utilities */
+.chamber-transition {
+  transition-property: color, background-color, border-color, transform, opacity, box-shadow;
+  transition-duration: 320ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(181, 148, 91, 0.6), rgba(181, 148, 91, 0.16), transparent);
+}
+
 /* Clean 1-Page Chamber Profile & Checklist @media print styles */
 @media print {
   @page {
@@ -57,7 +105,7 @@
 
   body {
     background: #ffffff !important;
-    color: #0F1B26 !important;
+    color: #0F1E36 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -84,16 +132,16 @@
 
   body.print-brief-only .consultation-brief-sheet {
     display: block !important;
-    border: 1px solid #cbd4dc !important;
+    border: 1px solid #d5cfc3 !important;
     background: #ffffff !important;
-    color: #0F1B26 !important;
+    color: #0F1E36 !important;
   }
 
   .print-surface {
-    border: 1px solid #cbd4dc !important;
+    border: 1px solid #d5cfc3 !important;
     box-shadow: none !important;
     background: #ffffff !important;
-    color: #0F1B26 !important;
+    color: #0F1E36 !important;
     break-inside: avoid;
   }
 }
