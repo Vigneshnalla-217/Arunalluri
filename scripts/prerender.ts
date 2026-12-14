@@ -67,7 +67,7 @@ function buildStaticBodyHtml(route: RouteSeoEntry): string {
         </div>
       </header>
       <main class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
-        <p class="text-xs font-mono uppercase tracking-[0.18em] text-[#8E6F3A] mb-3">Arun Alluri (Alluri Arun) · Advocate · Hyderabad</p>
+        <p class="text-xs font-mono uppercase tracking-[0.18em] text-[#8E6F3A] mb-3">Arun Alluri · Advocate · Hyderabad</p>
         <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#0F1E36] leading-tight mb-4">${safeH1}</h1>
         <p class="text-lg text-[#334155] mb-6">${safeSubtitle}</p>
         <div class="space-y-4">
@@ -93,7 +93,11 @@ function buildStaticBodyHtml(route: RouteSeoEntry): string {
     </div>`;
 }
 
-function renderRouteHtml(template: string, route: RouteSeoEntry): string {
+function renderRouteHtml(
+  template: string,
+  route: RouteSeoEntry,
+  options: { noindex?: boolean } = {}
+): string {
   const cleanPath = route.path === '/' ? '/' : `/${route.path.replace(/^\/+|\/+$/g, '')}`;
   const canonicalUrl = `${SITE_URL}${cleanPath}`;
   const safeTitleText = escapeHtmlText(route.title);
@@ -108,11 +112,20 @@ function renderRouteHtml(template: string, route: RouteSeoEntry): string {
     /<meta\s+name="description"[^>]*>/i,
     `<meta name="description" content="${safeDescAttr}" />`
   );
-  out = replaceOrInsertTag(
-    out,
-    /<link\s+rel="canonical"[^>]*>/i,
-    `<link rel="canonical" href="${safeUrlAttr}" />`
-  );
+  if (options.noindex) {
+    out = out.replace(/<link\s+rel="canonical"[^>]*>\s*/i, '');
+    out = replaceOrInsertTag(
+      out,
+      /<meta\s+name="robots"[^>]*>/i,
+      `<meta name="robots" content="noindex, nofollow" />`
+    );
+  } else {
+    out = replaceOrInsertTag(
+      out,
+      /<link\s+rel="canonical"[^>]*>/i,
+      `<link rel="canonical" href="${safeUrlAttr}" />`
+    );
+  }
   out = replaceOrInsertTag(
     out,
     /<meta\s+property="og:title"[^>]*>/i,
@@ -169,6 +182,43 @@ function prerender() {
     }
     count += 1;
   }
+
+  const adminDir = path.join(distDir, 'admin');
+  fs.mkdirSync(adminDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(adminDir, 'index.html'),
+    renderRouteHtml(
+      template,
+      {
+        path: '/admin',
+        title: 'Chambers Admin Portal | Arun Alluri, Advocate',
+        description: 'Restricted administration portal for authorized chamber access.',
+        h1: 'Chambers Administration Portal',
+        subtitle: 'Restricted access for authorized chamber administration.',
+        paragraphs: ['Sign in with an authorized administrator account to manage chamber records.'],
+      },
+      { noindex: true }
+    ),
+    'utf8'
+  );
+
+  fs.writeFileSync(
+    path.join(distDir, '404.html'),
+    renderRouteHtml(
+      template,
+      {
+        path: '/404',
+        title: '404 — Page Not Found | Arun Alluri, Advocate',
+        description: 'The requested page could not be found.',
+        h1: '404 — Page Not Found',
+        subtitle: 'The requested page could not be found.',
+        paragraphs: ['Please return to the Chambers home page or browse practice areas from the navigation bar.'],
+      },
+      { noindex: true }
+    ),
+    'utf8'
+  );
+  count += 2;
 
   const robotsTxt = [
     'User-agent: *',

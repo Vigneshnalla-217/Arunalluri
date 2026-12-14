@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, BookOpen, Calendar, ShieldCheck } from 'lucide-react';
+import { AppLink } from '../components/AppLink';
 import { PhotoGallerySection } from '../components/PhotoGallerySection';
 import { useApp } from '../context/AppContext';
 import { useFirebaseAuth } from '../context/FirebaseAuthContext';
@@ -8,7 +9,7 @@ import { useAutoReveal } from '../hooks/useAutoReveal';
 import { pickText } from '../utils/sanitize';
 
 export const GalleryPage: React.FC = () => {
-  const { lang, navigate } = useApp();
+  const { lang } = useApp();
   const { isAdmin } = useFirebaseAuth();
   const { articles } = usePublicContent();
 
@@ -40,23 +41,21 @@ export const GalleryPage: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             {isAdmin && (
-              <button
-                type="button"
-                onClick={() => navigate('/admin')}
+              <AppLink
+                to="/admin"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-[#B5945B] text-[#0F1E36] text-xs font-bold hover:bg-[#E5C16E] transition-colors cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{lang === 'te' ? 'అడ్మిన్ డ్యాష్‌బోర్డ్' : 'Manage in Admin'}</span>
-              </button>
+              </AppLink>
             )}
-            <button
-              type="button"
-              onClick={() => navigate('/contact#booking-form')}
+            <AppLink
+              to="/contact#booking-form"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-[#2D4560] text-white text-xs font-semibold hover:border-[#B5945B] hover:bg-[#11213A] transition-colors cursor-pointer"
             >
               <Calendar className="w-4 h-4 text-[#B5945B] shrink-0" aria-hidden="true" />
               <span>{lang === 'te' ? 'సంప్రదింపు బుక్ చేయండి' : 'Book Consultation'}</span>
-            </button>
+            </AppLink>
           </div>
         </div>
       </section>
@@ -77,14 +76,13 @@ export const GalleryPage: React.FC = () => {
                   {lang === 'te' ? 'తాజా వ్యాసాలు & వివరణలు' : 'Latest Procedural Articles'}
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={() => navigate('/insights')}
+              <AppLink
+                to="/insights"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:underline cursor-pointer self-start sm:self-auto"
               >
                 <span>{lang === 'te' ? 'అన్ని వ్యాసాలు చూడండి' : 'View all articles'}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </AppLink>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -104,14 +102,13 @@ export const GalleryPage: React.FC = () => {
                       {pickText(article.summary, lang)}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/insights/${article.slug}`)}
+                  <AppLink
+                    to={`/insights/${article.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:underline cursor-pointer pt-2 border-t border-[#E6E1D6] dark:border-[#243A57]"
                   >
                     <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{lang === 'te' ? 'పూర్తిగా చదవండి' : 'Read note'}</span>
-                  </button>
+                  </AppLink>
                 </article>
               ))}
             </div>

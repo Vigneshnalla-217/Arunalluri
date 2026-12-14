@@ -13,6 +13,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { AppLink } from './AppLink';
 import { useApp } from '../context/AppContext';
 import { useFirebaseAuth } from '../context/FirebaseAuthContext';
 import { INITIAL_GALLERY_PHOTOS } from '../data/advocateData';
@@ -51,7 +52,7 @@ interface PhotoGallerySectionProps {
 }
 
 export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxItems }) => {
-  const { lang, navigate } = useApp();
+  const { lang } = useApp();
   const { isAdmin, getAdminIdToken } = useFirebaseAuth();
 
   const [managedPhotos, setManagedPhotos] = useState<GalleryPhoto[]>([]);
@@ -423,13 +424,12 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                 <span className="truncate">{lang === 'te' ? 'అడ్మిన్ మోడ్' : 'Admin Mode'}</span>
               </span>
 
-              <button
-                type="button"
-                onClick={() => navigate('/admin')}
+              <AppLink
+                to="/admin"
                 className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3.5 py-2.5 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-xs font-semibold text-[#0F1E36] dark:text-white hover:border-[#B5945B] transition-colors cursor-pointer"
               >
                 <span>{lang === 'te' ? 'అడ్మిన్ డ్యాష్‌బోర్డ్' : 'Admin Dashboard'}</span>
-              </button>
+              </AppLink>
 
               {hasHiddenDefaults && (
                 <button
@@ -624,9 +624,8 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
             </div>
             {maxItems && (
               <div className="flex justify-center pt-2">
-                <button
-                  type="button"
-                  onClick={() => navigate('/gallery')}
+                <AppLink
+                  to="/gallery"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[#0F1E36] dark:border-[#B5945B] text-xs sm:text-sm font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:bg-[#0F1E36] hover:text-white dark:hover:bg-[#B5945B] dark:hover:text-[#0F1E36] transition-colors cursor-pointer"
                 >
                   <span>
@@ -634,7 +633,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                       ? 'పూర్తి గ్యాలరీ & నవీకరణలు చూడండి →'
                       : 'View Full Gallery & Chamber Updates →'}
                   </span>
-                </button>
+                </AppLink>
               </div>
             )}
           </div>

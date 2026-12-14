@@ -1,10 +1,11 @@
 import React from 'react';
+import { AppLink } from './AppLink';
 import { ADVOCATE_PROFILE, PRACTICE_AREAS, UI_COPY } from '../data/advocateData';
 import { useApp } from '../context/AppContext';
 import { pickText } from '../utils/sanitize';
 
 export const Footer: React.FC = () => {
-  const { lang, navigate } = useApp();
+  const { lang } = useApp();
 
   return (
     <footer className="bg-[#0F1E36] text-slate-200 border-t border-[#B5945B]/35 pb-32 md:pb-24">
@@ -62,76 +63,44 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <AppLink to="/" className="hover:text-white transition-colors">
                   {lang === 'te' ? 'హోమ్ / ఛాంబర్' : 'Chambers Home'}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/practice-areas')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <AppLink to="/practice-areas" className="hover:text-white transition-colors">
                   {pickText(UI_COPY.nav.practiceAreas, lang)}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/about')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <AppLink to="/about" className="hover:text-white transition-colors">
                   {pickText(UI_COPY.nav.about, lang)}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/gallery')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <AppLink to="/gallery" className="hover:text-white transition-colors">
                   {lang === 'te' ? 'ఛాంబర్ గ్యాలరీ & నవీకరణలు' : 'Chamber Gallery & Updates'}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/help-tools')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <AppLink to="/help-tools" className="hover:text-white transition-colors">
                   {pickText(UI_COPY.nav.helpTools, lang)}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/insights')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <AppLink to="/insights" className="hover:text-white transition-colors">
                   {pickText(UI_COPY.nav.articles, lang)}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/contact#check-status')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <AppLink to="/contact#check-status" className="hover:text-white transition-colors">
                   {lang === 'te' ? 'బుకింగ్ స్థితి తనిఖీ' : 'Check Booking Status'}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/contact')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <AppLink to="/contact" className="hover:text-white transition-colors">
                   {pickText(UI_COPY.nav.contact, lang)}
-                </button>
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -144,13 +113,12 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm text-slate-300">
               {PRACTICE_AREAS.map((area) => (
                 <li key={area.id}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/${area.slug}`)}
-                    className="text-left hover:text-white transition-colors cursor-pointer"
+                  <AppLink
+                    to={`/${area.slug}`}
+                    className="inline-block text-left hover:text-white transition-colors"
                   >
                     {pickText(area.title, lang)}
-                  </button>
+                  </AppLink>
                 </li>
               ))}
             </ul>
@@ -171,34 +139,18 @@ export const Footer: React.FC = () => {
               <span className="font-mono-tabular">{ADVOCATE_PROFILE.barNumber}</span>
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <button
-                type="button"
-                onClick={() => navigate('/legal-notice')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
+              <AppLink to="/legal-notice" className="hover:text-white transition-colors">
                 {lang === 'te' ? 'చట్టపరమైన నోటీసు (BCI)' : 'Legal Notice (BCI)'}
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/privacy-policy')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
+              </AppLink>
+              <AppLink to="/privacy-policy" className="hover:text-white transition-colors">
                 {lang === 'te' ? 'గోప్యతా విధానం' : 'Privacy Policy'}
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/terms')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
+              </AppLink>
+              <AppLink to="/terms" className="hover:text-white transition-colors">
                 {lang === 'te' ? 'వినియోగ నిబంధనలు' : 'Terms of Use'}
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/admin')}
-                className="text-slate-300 hover:text-[#B5945B] transition-colors cursor-pointer"
-              >
+              </AppLink>
+              <AppLink to="/admin" className="text-slate-300 hover:text-[#B5945B] transition-colors">
                 {lang === 'te' ? 'అడ్మిన్' : 'Admin'}
-              </button>
+              </AppLink>
             </div>
           </div>
         </div>

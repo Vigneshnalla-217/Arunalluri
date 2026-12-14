@@ -1,11 +1,12 @@
 import React from 'react';
 import { Calendar, Phone, Search } from 'lucide-react';
+import { AppLink } from './AppLink';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, UI_COPY } from '../data/advocateData';
 import { pickText } from '../utils/sanitize';
 
 export const StickyMobileBar: React.FC = () => {
-  const { lang, navigate } = useApp();
+  const { lang } = useApp();
 
   return (
     <div
@@ -22,23 +23,21 @@ export const StickyMobileBar: React.FC = () => {
           <span>{pickText(UI_COPY.stickyBar.call, lang)}</span>
         </a>
 
-        <button
-          type="button"
-          onClick={() => navigate('/contact#check-status')}
-          className="flex items-center justify-center gap-1.5 min-h-[40px] rounded-md bg-[#F8F8F6] dark:bg-[#11213A] text-[#0F1E36] dark:text-[#F4F1EA] text-xs font-semibold hover:bg-[#F1EFEA] dark:hover:bg-[#162B4A] transition-colors border border-[#0F1E36]/15 dark:border-[#B5945B]/25 cursor-pointer"
+        <AppLink
+          to="/contact#check-status"
+          className="flex items-center justify-center gap-1.5 min-h-[40px] rounded-md bg-[#F8F8F6] dark:bg-[#11213A] text-[#0F1E36] dark:text-[#F4F1EA] text-xs font-semibold hover:bg-[#F1EFEA] dark:hover:bg-[#162B4A] transition-colors border border-[#0F1E36]/15 dark:border-[#B5945B]/25"
         >
           <Search className="w-3.5 h-3.5 text-[#7A5E2E] dark:text-[#B5945B]" aria-hidden="true" />
           <span>{lang === 'te' ? 'స్థితి తనిఖీ' : 'Check Status'}</span>
-        </button>
+        </AppLink>
 
-        <button
-          type="button"
-          onClick={() => navigate('/contact#booking-form')}
-          className="flex items-center justify-center gap-1.5 min-h-[40px] rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0B1526] text-xs font-bold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer"
+        <AppLink
+          to="/contact#booking-form"
+          className="flex items-center justify-center gap-1.5 min-h-[40px] rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0B1526] text-xs font-bold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors"
         >
           <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">{lang === 'te' ? 'షెడ్యూల్' : 'Schedule'}</span>
-        </button>
+        </AppLink>
       </div>
     </div>
   );

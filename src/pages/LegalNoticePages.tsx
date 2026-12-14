@@ -1,26 +1,26 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { AppLink } from '../components/AppLink';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, LEGAL_DOCUMENTS } from '../data/advocateData';
 import { useAutoReveal } from '../hooks/useAutoReveal';
 import { pickText } from '../utils/sanitize';
 
 export const LegalNoticePage: React.FC<{ type: 'privacy' | 'terms' }> = ({ type }) => {
-  const { lang, navigate } = useApp();
+  const { lang } = useApp();
   const doc = type === 'privacy' ? LEGAL_DOCUMENTS.privacyPolicy : LEGAL_DOCUMENTS.terms;
   const revealRef = useAutoReveal(`${type}-${lang}`);
 
   return (
     <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-16 overflow-x-clip">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
+        <AppLink
+          to="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#334155] dark:text-slate-300 hover:text-[#0F1E36] dark:hover:text-white cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>{lang === 'te' ? 'హోమ్ పేజీకి వెళ్లండి' : 'Back to Chambers Home'}</span>
-        </button>
+        </AppLink>
 
         <article className="bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-10 space-y-6">
           <header className="border-b border-[#B5945B]/40 pb-5 space-y-2">

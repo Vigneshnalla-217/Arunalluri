@@ -225,7 +225,7 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
     h1: 'Arun Alluri, Advocate — High Court for the State of Telangana',
     subtitle: 'Bar Enrolment No. TS/2834/2026 · Chambers at 10-12, Saradhanagar, Saroor Nagar, Hyderabad · English & Telugu.',
     paragraphs: [
-      'Arun Alluri, Advocate (also searched as Alluri Arun) practises before the High Court for the State of Telangana in Hyderabad and appears in matters across Telangana and Andhra Pradesh.',
+      'Arun Alluri, Advocate practises before the High Court for the State of Telangana in Hyderabad and appears in matters across Telangana and Andhra Pradesh.',
       'With 3 years of legal experience gained during internship and practice under the guidance of a senior advocate, chambers assist individuals, families, and businesses across seven practice areas: Criminal Law, Constitutional & Writ Jurisdiction, Civil Law, Family Law, Motor Accident & Insurance Claims, Commercial & Arbitration Matters, and Election Law.',
       'This website provides general information only in accordance with Bar Council of India Rule 36. It does not advertise, solicit work, or constitute legal advice. Consultation requests may be submitted online or via +91 8790274174.',
     ],

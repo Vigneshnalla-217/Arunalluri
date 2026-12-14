@@ -61,9 +61,10 @@ interface SeoConfig {
   title: string;
   description: string;
   path: string;
+  noindex?: boolean;
 }
 
-export function updateDocumentSeo({ title, description, path }: SeoConfig): void {
+export function updateDocumentSeo({ title, description, path, noindex = false }: SeoConfig): void {
   if (typeof document === 'undefined') return;
 
   document.title = title;
@@ -84,39 +85,67 @@ export function updateDocumentSeo({ title, description, path }: SeoConfig): void
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
+  const robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+  if (noindex) {
+    setMeta('meta[name="robots"]', 'name', 'robots', 'noindex, nofollow');
+  } else if (robotsMeta) {
+    robotsMeta.remove();
+  }
+
   const origin = SITE_URL;
   const cleanPath = path === '/' ? '/' : path.startsWith('/') ? path : `/${path}`;
   const fullUrl = `${origin}${cleanPath}`;
   setMeta('meta[property="og:url"]', 'property', 'og:url', fullUrl);
 
   let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonical);
+  if (noindex) {
+    if (canonical) canonical.remove();
+  } else {
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', fullUrl);
   }
-  canonical.setAttribute('href', fullUrl);
 
-  const schemaId = 'advocate-structured-data';
-  let script = document.getElementById(schemaId) as HTMLScriptElement | null;
+  const existingScripts = Array.from(
+    document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]')
+  );
+  let script =
+    existingScripts.find((el) => el.id === 'static-legal-schema') ??
+    existingScripts[0] ??
+    null;
+  existingScripts.forEach((el) => {
+    if (el !== script) el.remove();
+  });
+
   if (!script) {
     script = document.createElement('script');
-    script.id = schemaId;
     script.type = 'application/ld+json';
     document.head.appendChild(script);
   }
+  script.id = 'static-legal-schema';
 
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'LegalService',
-        '@id': `${origin}/#legalservice`,
-        name: 'Arun Alluri, Advocate',
+        '@type': 'Person',
+        '@id': `${origin}/#arun-alluri-person`,
+        name: 'Arun Alluri',
         alternateName: SITE_ALTERNATE_NAME,
         url: origin,
-        telephone: `+91-${ADVOCATE_PROFILE.phoneDisplay}`,
+        jobTitle: 'Advocate',
+        identifier: ADVOCATE_PROFILE.barNumber,
         email: ADVOCATE_PROFILE.email,
+        telephone: `+91-${ADVOCATE_PROFILE.phoneDisplay}`,
+        knowsLanguage: ['English', 'Telugu'],
+        sameAs: [ADVOCATE_PROFILE.instagramUrl],
+        memberOf: {
+          '@type': 'Organization',
+          name: 'Bar Council of Telangana',
+        },
         address: {
           '@type': 'PostalAddress',
           streetAddress: '10-12, Saradhanagar, Saroor Nagar',
@@ -124,27 +153,29 @@ export function updateDocumentSeo({ title, description, path }: SeoConfig): void
           addressRegion: 'Telangana',
           addressCountry: 'IN',
         },
+      },
+      {
+        '@type': 'LegalService',
+        '@id': `${origin}/#arun-alluri-legalservice`,
+        name: 'Arun Alluri, Advocate',
+        alternateName: SITE_ALTERNATE_NAME,
+        url: origin,
+        telephone: `+91-${ADVOCATE_PROFILE.phoneDisplay}`,
+        email: ADVOCATE_PROFILE.email,
+        availableLanguage: ['English', 'Telugu'],
+        description,
         areaServed: [
           { '@type': 'State', name: 'Telangana' },
           { '@type': 'State', name: 'Andhra Pradesh' },
         ],
-        availableLanguage: ['English', 'Telugu'],
-        description,
-      },
-      {
-        '@type': 'Attorney',
-        '@id': `${origin}/#attorney`,
-        name: 'Arun Alluri',
-        alternateName: SITE_ALTERNATE_NAME,
-        jobTitle: 'Advocate',
-        url: origin,
-        identifier: ADVOCATE_PROFILE.barNumber,
-        worksFor: { '@id': `${origin}/#legalservice` },
-        knowsLanguage: ['English', 'Telugu'],
-        memberOf: {
-          '@type': 'Organization',
-          name: 'Bar Council of Telangana',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '10-12, Saradhanagar, Saroor Nagar',
+          addressLocality: 'Hyderabad',
+          addressRegion: 'Telangana',
+          addressCountry: 'IN',
         },
+        provider: { '@id': `${origin}/#arun-alluri-person` },
       },
     ],
   };

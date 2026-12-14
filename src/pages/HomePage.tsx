@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { AdvocateImage } from '../components/AdvocateImage';
+import { AppLink } from '../components/AppLink';
 import { BookingForm } from '../components/BookingForm';
 import { CountUp, Reveal } from '../components/Reveal';
 import { useApp } from '../context/AppContext';
@@ -8,7 +9,7 @@ import { ADVOCATE_PROFILE, PRACTICE_AREAS, UI_COPY } from '../data/advocateData'
 import { pickText } from '../utils/sanitize';
 
 export const HomePage: React.FC = () => {
-  const { lang, navigate } = useApp();
+  const { lang } = useApp();
 
   return (
     <div className="bg-white dark:bg-[#0B1526] overflow-x-clip">
@@ -32,8 +33,8 @@ export const HomePage: React.FC = () => {
                 </h1>
                 <p className="text-sm font-medium text-[#475569] dark:text-slate-300">
                   {lang === 'te'
-                    ? 'అల్లూరి అరుణ్ (Alluri Arun) · ఇంగ్లీష్ & తెలుగు'
-                    : 'Also searched as Alluri Arun · Languages: English & Telugu'}
+                    ? 'భాషలు: ఇంగ్లీష్ & తెలుగు'
+                    : 'Languages: English & Telugu'}
                 </p>
               </Reveal>
 
@@ -59,14 +60,13 @@ export const HomePage: React.FC = () => {
 
               <Reveal immediate delay={0.2}>
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/contact#booking-form')}
+                  <AppLink
+                    to="/contact#booking-form"
                     className="col-span-2 sm:col-span-1 sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0B1526] text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer text-center shrink-0"
                   >
                     <span>{pickText(UI_COPY.hero.primaryCta, lang)}</span>
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </button>
+                  </AppLink>
 
                   <a
                     href={ADVOCATE_PROFILE.phoneHref}
@@ -138,14 +138,13 @@ export const HomePage: React.FC = () => {
               </p>
             </Reveal>
             <Reveal delay={0.28} className="pt-2">
-              <button
-                type="button"
-                onClick={() => navigate('/about')}
+              <AppLink
+                to="/about"
                 className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:underline cursor-pointer"
               >
                 <span>{lang === 'te' ? 'పూర్తిగా చదవండి' : 'Read more'}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </AppLink>
             </Reveal>
           </div>
         </div>
@@ -180,9 +179,8 @@ export const HomePage: React.FC = () => {
             </Reveal>
 
             <Reveal delay={0.12}>
-              <button
-                type="button"
-                onClick={() => navigate('/practice-areas')}
+              <AppLink
+                to="/practice-areas"
                 className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 text-sm font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:underline cursor-pointer self-start md:self-auto shrink-0"
               >
                 <span>
@@ -197,16 +195,15 @@ export const HomePage: React.FC = () => {
                   )}
                 </span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </AppLink>
             </Reveal>
           </div>
 
           <ul className="divide-y divide-[#0F1E36]/12 dark:divide-[#B5945B]/20 border-y border-[#0F1E36]/12 dark:border-[#B5945B]/20">
             {PRACTICE_AREAS.map((area, idx) => (
               <Reveal key={area.id} as="li" delay={Math.min(idx * 0.08, 0.48)}>
-                <button
-                  type="button"
-                  onClick={() => navigate(`/${area.slug}`)}
+                <AppLink
+                  to={`/${area.slug}`}
                   className="w-full py-5 sm:py-6 px-1 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6 group hover:bg-[#F8F8F6] dark:hover:bg-[#11213A]/70 transition-colors cursor-pointer"
                 >
                   <div className="flex items-start gap-4 sm:gap-6 min-w-0">
@@ -230,7 +227,7 @@ export const HomePage: React.FC = () => {
                       aria-hidden="true"
                     />
                   </span>
-                </button>
+                </AppLink>
               </Reveal>
             ))}
           </ul>
@@ -305,9 +302,8 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="pt-2 space-y-2 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20">
-                <button
-                  type="button"
-                  onClick={() => navigate('/contact#check-status')}
+                <AppLink
+                  to="/contact#check-status"
                   className="inline-flex items-center gap-2 min-h-[40px] text-xs sm:text-sm font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:underline cursor-pointer"
                 >
                   <span>
@@ -315,7 +311,7 @@ export const HomePage: React.FC = () => {
                       ? 'ఇప్పటికే బుక్ చేసిన అభ్యర్థన స్థితిని తనిఖీ చేయండి →'
                       : 'Already submitted a request? Check booking status →'}
                   </span>
-                </button>
+                </AppLink>
               </div>
             </Reveal>
 

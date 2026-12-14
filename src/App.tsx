@@ -4,6 +4,7 @@
  */
 
 import React, { Suspense, lazy, useEffect } from 'react';
+import { AppLink } from './components/AppLink';
 import { AskArunChat } from './components/AskArunChat';
 import { BciDisclaimerModal } from './components/BciDisclaimerModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -59,7 +60,7 @@ const RouteLoadingFallback: React.FC = () => (
 );
 
 const AppRouter: React.FC = () => {
-  const { currentPath, lang, navigate } = useApp();
+  const { currentPath, lang } = useApp();
   const { articles } = usePublicContent();
   const cleanPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
 
@@ -164,11 +165,28 @@ const AppRouter: React.FC = () => {
       },
     };
 
-    const meta = staticMeta[cleanPath] ?? staticMeta['/'];
+    const meta = staticMeta[cleanPath];
+    if (meta) {
+      updateDocumentSeo({
+        title: meta.title,
+        description: meta.description,
+        path: cleanPath,
+        noindex: cleanPath === '/admin',
+      });
+      return;
+    }
+
     updateDocumentSeo({
-      title: meta.title,
-      description: meta.description,
+      title:
+        lang === 'te'
+          ? '404 — పేజీ కనుగొనబడలేదు | అరుణ్ అల్లూరి, న్యాయవాది'
+          : '404 — Page Not Found | Arun Alluri, Advocate',
+      description:
+        lang === 'te'
+          ? 'మీరు వెతుకుతున్న పేజీ అందుబాటులో లేదు.'
+          : 'The requested page could not be found.',
       path: cleanPath,
+      noindex: true,
     });
   }, [cleanPath, lang, matchedArea, matchedInsight]);
 
@@ -206,13 +224,12 @@ const AppRouter: React.FC = () => {
               ? 'మీరు వెతుకుతున్న పేజీ అందుబాటులో లేదు.'
               : 'The requested page could not be found.'}
           </p>
-          <button
-            type="button"
-            onClick={() => navigate('/')}
-            className="px-6 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-[#F9F7F2] dark:text-[#0B1526] text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer"
+          <AppLink
+            to="/"
+            className="inline-flex items-center justify-center px-6 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-[#F9F7F2] dark:text-[#0B1526] text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer"
           >
             {lang === 'te' ? 'హోమ్ పేజీకి వెళ్లండి' : 'Return to Home'}
-          </button>
+          </AppLink>
         </div>
       </div>
     );

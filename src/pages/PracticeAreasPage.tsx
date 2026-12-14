@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckSquare, ChevronDown, Lock } from 'lucide-react';
+import { AppLink } from '../components/AppLink';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, PRACTICE_AREAS, UI_COPY } from '../data/advocateData';
 import { useAutoReveal } from '../hooks/useAutoReveal';
@@ -7,7 +8,7 @@ import { PracticeArea } from '../types/legal';
 import { pickText } from '../utils/sanitize';
 
 export const PracticeAreasIndexPage: React.FC = () => {
-  const { lang, navigate, openBookingWithMatter } = useApp();
+  const { lang, openBookingWithMatter } = useApp();
   const revealRef = useAutoReveal(lang);
 
   return (
@@ -63,21 +64,25 @@ export const PracticeAreasIndexPage: React.FC = () => {
                     ))}
                   </ul>
                   <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/${area.slug}`)}
+                    <AppLink
+                      to={`/${area.slug}`}
                       className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-md border border-[#0F1E36] dark:border-[#B5945B] text-xs font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:bg-[#0F1E36] hover:text-white dark:hover:bg-[#B5945B] dark:hover:text-[#0F1E36] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center"
                     >
                       <span>{pickText(UI_COPY.labels.viewDetails, lang)}</span>
                       <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openBookingWithMatter({ matterType: area.id })}
+                    </AppLink>
+                    <AppLink
+                      to="/contact#booking-form"
+                      onClick={(e) => {
+                        if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          openBookingWithMatter({ matterType: area.id });
+                        }
+                      }}
                       className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 sm:py-2 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center"
                     >
                       {pickText(UI_COPY.labels.bookThisMatter, lang)}
-                    </button>
+                    </AppLink>
                   </div>
                 </div>
               </div>
@@ -90,7 +95,7 @@ export const PracticeAreasIndexPage: React.FC = () => {
 };
 
 export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area }) => {
-  const { lang, navigate, openBookingWithMatter } = useApp();
+  const { lang, openBookingWithMatter } = useApp();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const revealRef = useAutoReveal(`${area.id}-${lang}`);
 
@@ -99,14 +104,13 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
   return (
     <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-20 overflow-x-clip">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
-        <button
-          type="button"
-          onClick={() => navigate('/practice-areas')}
+        <AppLink
+          to="/practice-areas"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#334155] dark:text-slate-300 hover:text-[#0F1E36] dark:hover:text-white cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>{pickText(UI_COPY.sections.practiceAreasTitle, lang)}</span>
-        </button>
+        </AppLink>
 
         {/* Typographic Navy Header Card */}
         <header className="bg-[#0F1E36] text-white rounded-lg p-6 sm:p-10 border border-[#B5945B]/45 space-y-5">
@@ -126,14 +130,19 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4">
-            <button
-              type="button"
-              onClick={() => openBookingWithMatter({ matterType: area.id })}
+            <AppLink
+              to="/contact#booking-form"
+              onClick={(e) => {
+                if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  openBookingWithMatter({ matterType: area.id });
+                }
+              }}
               className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#B5945B] text-[#0F1E36] text-sm font-bold hover:bg-[#C6A770] transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center"
             >
               <span>{pickText(UI_COPY.labels.bookThisMatter, lang)}</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </button>
+            </AppLink>
             <span className="text-xs text-slate-300">
               {pickText(UI_COPY.labels.generalInfoNote, lang)}
             </span>
@@ -246,11 +255,10 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {relatedAreas.map((rel) => (
-              <button
+              <AppLink
                 key={rel.id}
-                type="button"
-                onClick={() => navigate(`/${rel.slug}`)}
-                className="text-left p-5 rounded-lg bg-[#F8F8F6] dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 hover:border-[#B5945B] transition-colors space-y-2 cursor-pointer"
+                to={`/${rel.slug}`}
+                className="block text-left p-5 rounded-lg bg-[#F8F8F6] dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 hover:border-[#B5945B] transition-colors space-y-2 cursor-pointer"
               >
                 <p className="font-mono-tabular text-xs text-[#7A5E2E] dark:text-[#B5945B] font-semibold">
                   {rel.indexLabel} · {pickText(rel.courtForum, lang)}
@@ -261,7 +269,7 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
                 <p className="text-xs text-[#334155] dark:text-slate-300 line-clamp-2">
                   {pickText(rel.shortSummary, lang)}
                 </p>
-              </button>
+              </AppLink>
             ))}
           </div>
         </section>
@@ -271,13 +279,18 @@ export const PracticeAreaDetailPage: React.FC<{ area: PracticeArea }> = ({ area 
           <p className="text-xs sm:text-sm text-[#334155] dark:text-slate-300">
             {pickText(ADVOCATE_PROFILE.bciDisclaimer, lang)}
           </p>
-          <button
-            type="button"
-            onClick={() => openBookingWithMatter({ matterType: area.id })}
+          <AppLink
+            to="/contact#booking-form"
+            onClick={(e) => {
+              if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                openBookingWithMatter({ matterType: area.id });
+              }
+            }}
             className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors whitespace-normal sm:whitespace-nowrap shrink-0 cursor-pointer text-center"
           >
             {pickText(UI_COPY.labels.bookThisMatter, lang)}
-          </button>
+          </AppLink>
         </div>
       </div>
     </div>

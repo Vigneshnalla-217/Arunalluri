@@ -55,9 +55,28 @@
       "source": "/api/admin/activity",
       "destination": "/api/admin/overview"
     },
-    {
-      "source": "/((?!api/.*).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/practice-areas", "destination": "/practice-areas/index.html" },
+    { "source": "/criminal-lawyer-hyderabad", "destination": "/criminal-lawyer-hyderabad/index.html" },
+    { "source": "/writ-petitions-telangana-high-court", "destination": "/writ-petitions-telangana-high-court/index.html" },
+    { "source": "/civil-lawyer-hyderabad", "destination": "/civil-lawyer-hyderabad/index.html" },
+    { "source": "/family-divorce-lawyer-hyderabad", "destination": "/family-divorce-lawyer-hyderabad/index.html" },
+    { "source": "/motor-accident-claims-hyderabad", "destination": "/motor-accident-claims-hyderabad/index.html" },
+    { "source": "/commercial-arbitration-lawyer-hyderabad", "destination": "/commercial-arbitration-lawyer-hyderabad/index.html" },
+    { "source": "/election-petitions-telangana", "destination": "/election-petitions-telangana/index.html" },
+    { "source": "/help-tools", "destination": "/help-tools/index.html" },
+    { "source": "/client-tools", "destination": "/client-tools/index.html" },
+    { "source": "/insights", "destination": "/insights/index.html" },
+    { "source": "/articles", "destination": "/articles/index.html" },
+    { "source": "/insights/what-is-anticipatory-bail", "destination": "/insights/what-is-anticipatory-bail/index.html" },
+    { "source": "/insights/how-long-does-divorce-take", "destination": "/insights/how-long-does-divorce-take/index.html" },
+    { "source": "/insights/what-is-a-writ-petition", "destination": "/insights/what-is-a-writ-petition/index.html" },
+    { "source": "/gallery", "destination": "/gallery/index.html" },
+    { "source": "/updates", "destination": "/updates/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/legal-notice", "destination": "/legal-notice/index.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/admin", "destination": "/admin/index.html" }
   ]
 }

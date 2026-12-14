@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Search, Sparkles } from 'lucide-react';
+import { AppLink } from '../components/AppLink';
 import { PublicResourcesSection } from '../components/PublicResourcesSection';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, LEGAL_GLOSSARY, UI_COPY } from '../data/advocateData';
@@ -9,7 +10,7 @@ import { InsightArticle } from '../types/legal';
 import { pickText } from '../utils/sanitize';
 
 export const InsightsIndexPage: React.FC = () => {
-  const { lang, navigate, openAskArun } = useApp();
+  const { lang, openAskArun } = useApp();
   const { articles, customFaqs } = usePublicContent();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
@@ -168,14 +169,13 @@ export const InsightsIndexPage: React.FC = () => {
                   <span className="text-xs text-[#4A5568] dark:text-slate-400">
                     {pickText(UI_COPY.labels.generalInfoNote, lang)}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/insights/${article.slug}`)}
+                  <AppLink
+                    to={`/insights/${article.slug}`}
                     className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F1E36] dark:text-[#B5945B] hover:underline cursor-pointer"
                   >
                     <span>{lang === 'te' ? 'వ్యాసం చదవండి' : 'Read full explainer'}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  </AppLink>
                 </div>
               </article>
             ))
@@ -253,20 +253,19 @@ export const InsightsIndexPage: React.FC = () => {
 };
 
 export const InsightDetailPage: React.FC<{ article: InsightArticle }> = ({ article }) => {
-  const { lang, navigate, openAskArun } = useApp();
+  const { lang, openAskArun } = useApp();
   const revealRef = useAutoReveal(`${article.slug}-${lang}`);
 
   return (
     <div ref={revealRef} className="bg-white dark:bg-[#0F1E36] py-12 sm:py-16 overflow-x-clip">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
-        <button
-          type="button"
-          onClick={() => navigate('/insights')}
+        <AppLink
+          to="/insights"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#334155] dark:text-slate-300 hover:text-[#0F1E36] dark:hover:text-white cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>{pickText(UI_COPY.sections.insightsTitle, lang)}</span>
-        </button>
+        </AppLink>
 
         <article className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-4 sm:p-10 space-y-6">
           <div className="space-y-3 border-b border-[#B5945B]/40 pb-6">
@@ -318,13 +317,12 @@ export const InsightDetailPage: React.FC<{ article: InsightArticle }> = ({ artic
                 <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{lang === 'te' ? 'సందేహం అడగండి' : 'Ask Question'}</span>
               </button>
-              <button
-                type="button"
-                onClick={() => navigate('/contact#booking-form')}
+              <AppLink
+                to="/contact#booking-form"
                 className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-sm font-semibold hover:bg-[#11213A] dark:hover:bg-[#E5C16E] transition-colors whitespace-normal sm:whitespace-nowrap cursor-pointer text-center"
               >
                 {pickText(UI_COPY.nav.bookConsultation, lang)}
-              </button>
+              </AppLink>
             </div>
           </div>
         </article>

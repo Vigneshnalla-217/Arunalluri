@@ -21,7 +21,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { AppLink } from '../components/AppLink';
 import { useFirebaseAuth } from '../context/FirebaseAuthContext';
 import { INITIAL_GALLERY_PHOTOS, INSIGHT_ARTICLES } from '../data/advocateData';
 import {
@@ -99,7 +99,6 @@ function escapeCsvCell(value: unknown): string {
 }
 
 export const AdminDashboardPage: React.FC = () => {
-  const { navigate } = useApp();
   const {
     authReady,
     isAdmin,
@@ -695,13 +694,12 @@ export const AdminDashboardPage: React.FC = () => {
                 <span>{isSigningIn ? 'Signing in...' : 'Sign in with Google'}</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="min-h-[44px] px-4 py-3 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-sm font-medium text-[#334155] dark:text-slate-200 hover:bg-[#F9F7F2] dark:hover:bg-[#0B1526] cursor-pointer text-center"
+              <AppLink
+                to="/"
+                className="min-h-[44px] inline-flex items-center justify-center px-4 py-3 rounded-md border border-[#E6E1D6] dark:border-[#243A57] text-sm font-medium text-[#334155] dark:text-slate-200 hover:bg-[#F9F7F2] dark:hover:bg-[#0B1526] cursor-pointer text-center"
               >
                 Return to Website
-              </button>
+              </AppLink>
             </div>
           </div>
         </div>
@@ -731,13 +729,12 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => navigate('/')}
+            <AppLink
+              to="/"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#243A57] text-xs font-semibold text-slate-200 hover:bg-[#1C3557] cursor-pointer"
             >
               <span>Return to Website</span>
-            </button>
+            </AppLink>
             <button
               type="button"
               onClick={() => void loadOverview()}

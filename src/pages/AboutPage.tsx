@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AdvocateImage } from '../components/AdvocateImage';
+import { AppLink } from '../components/AppLink';
 import { ChamberProfileCard } from '../components/ChamberProfileCard';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, PRACTICE_AREAS, UI_COPY } from '../data/advocateData';
@@ -8,7 +9,7 @@ import { useAutoReveal } from '../hooks/useAutoReveal';
 import { pickText } from '../utils/sanitize';
 
 export const AboutPage: React.FC = () => {
-  const { lang, navigate } = useApp();
+  const { lang } = useApp();
   const revealRef = useAutoReveal(lang);
 
   return (
@@ -31,11 +32,6 @@ export const AboutPage: React.FC = () => {
               <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0F1E36] dark:text-white">
                 {pickText(ADVOCATE_PROFILE.fullTitle, lang)}
               </h1>
-              <p className="text-xs sm:text-sm text-[#475569] dark:text-slate-300 mt-1">
-                {lang === 'te'
-                  ? 'అల్లూరి అరుణ్ (Alluri Arun)'
-                  : 'Also searched as "Alluri Arun"'}
-              </p>
             </div>
 
             <p className="text-base font-medium text-[#334155] dark:text-slate-200">
@@ -86,14 +82,13 @@ export const AboutPage: React.FC = () => {
             </dl>
 
             <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('/contact#booking-form')}
+              <AppLink
+                to="/contact#booking-form"
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0B1526] text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer text-center"
               >
                 <span>{pickText(UI_COPY.nav.bookConsultation, lang)}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </AppLink>
             </div>
           </div>
         </section>
@@ -117,9 +112,8 @@ export const AboutPage: React.FC = () => {
           <ul className="divide-y divide-[#0F1E36]/12 dark:divide-[#B5945B]/20 border-t border-[#0F1E36]/12 dark:border-[#B5945B]/20">
             {PRACTICE_AREAS.map((area) => (
               <li key={area.id}>
-                <button
-                  type="button"
-                  onClick={() => navigate(`/${area.slug}`)}
+                <AppLink
+                  to={`/${area.slug}`}
                   className="w-full py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F8F8F6] dark:hover:bg-[#0B1526]/60 px-2 transition-colors cursor-pointer"
                 >
                   <div className="min-w-0">
@@ -131,7 +125,7 @@ export const AboutPage: React.FC = () => {
                     </p>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#7A5E2E] dark:text-[#B5945B] shrink-0" aria-hidden="true" />
-                </button>
+                </AppLink>
               </li>
             ))}
           </ul>
