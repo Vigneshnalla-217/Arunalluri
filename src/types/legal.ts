@@ -39,6 +39,7 @@ export interface InsightArticle {
   readTime: BilingualText;
   title: BilingualText;
   summary: BilingualText;
+  seoDescription?: BilingualText;
   paragraphs: BilingualText[];
   keyTakeaways: BilingualText[];
 }

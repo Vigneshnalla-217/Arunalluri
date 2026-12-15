@@ -16,7 +16,7 @@ export const BUILTIN_PRACTICE_AREA_ROUTES: RouteSeoEntry[] = [
     path: '/criminal-lawyer-hyderabad',
     title: 'Criminal Defence & Bail Advocate in Hyderabad | Arun Alluri',
     description:
-      'General legal information on criminal trial defence, regular and anticipatory bail, and Section 482 CrPC / 528 BNSS quash matters before Telangana courts.',
+      'Information on criminal petitions, quash petitions, anticipatory bail, POCSO, and PMLA matters with Arun Alluri, Advocate at High Court Telangana, Hyderabad.',
     h1: 'Criminal Law — High Court & Trial Courts, Hyderabad',
     subtitle: 'Criminal petitions, quash petitions, anticipatory bail, POCSO matters, and PMLA proceedings.',
     paragraphs: [
@@ -37,7 +37,7 @@ export const BUILTIN_PRACTICE_AREA_ROUTES: RouteSeoEntry[] = [
     path: '/writ-petitions-telangana-high-court',
     title: 'Writ Petitions (Article 226) High Court Advocate | Arun Alluri',
     description:
-      'Procedural guide on Article 226 writ petitions, habeas corpus, mandamus, certiorari, and administrative law matters in the High Court for the State of Telangana.',
+      'Information on Article 226 writ petitions and writ appeals before the High Court for Telangana in Hyderabad by Arun Alluri, Advocate (TS/2834/2026).',
     h1: 'Constitutional & Writ Jurisdiction — High Court for the State of Telangana',
     subtitle: 'Writ petitions under Article 226 and intra-court writ appeals before the Division Bench.',
     paragraphs: [
@@ -57,7 +57,7 @@ export const BUILTIN_PRACTICE_AREA_ROUTES: RouteSeoEntry[] = [
     path: '/civil-lawyer-hyderabad',
     title: 'Civil Litigation & Property Disputes Advocate Hyderabad | Arun Alluri',
     description:
-      'Information on civil suits, declaration of title, perpetual injunctions, partition, first appeals, execution petitions, and land acquisition matters in Hyderabad and Telangana courts.',
+      'Information on civil suits, first appeals, review petitions, execution petitions, and land acquisition with Arun Alluri, Advocate in Hyderabad courts.',
     h1: 'Civil Law — Suits, First Appeals & Land Acquisition',
     subtitle: 'Civil suits, first appeals, review petitions, execution proceedings, original petitions, and land acquisition.',
     paragraphs: [
@@ -78,7 +78,7 @@ export const BUILTIN_PRACTICE_AREA_ROUTES: RouteSeoEntry[] = [
     path: '/family-divorce-lawyer-hyderabad',
     title: 'Family & Matrimonial Law Advocate Hyderabad | Arun Alluri',
     description:
-      'Informational overview of mutual consent divorce, maintenance proceedings, child custody, and domestic relations before Family Courts in Telangana.',
+      'General information on mutual consent divorce, contested petitions, maintenance, and child custody with Arun Alluri, Advocate at Family Courts, Hyderabad.',
     h1: 'Family Law — Matrimonial & Family Court Matters',
     subtitle: 'Divorce proceedings, mutual consent petitions, maintenance, child custody, and Family Court matters.',
     paragraphs: [
@@ -98,7 +98,7 @@ export const BUILTIN_PRACTICE_AREA_ROUTES: RouteSeoEntry[] = [
     path: '/motor-accident-claims-hyderabad',
     title: 'Motor Accident Claims (MACT) Advocate Hyderabad | Arun Alluri',
     description:
-      'General procedural details on Motor Accident Claims Tribunal (MACT) compensation petitions, FIR documentation, and insurance tribunal appearances.',
+      'Information on Motor Accident Claims Tribunal (MACT) petitions and High Court MACMA compensation appeals with Arun Alluri, Advocate in Hyderabad.',
     h1: 'Motor Accident & Insurance Claims (MACT & MACMA)',
     subtitle: 'Motor accident compensation claims before MACT and High Court appeals under the Motor Vehicles Act.',
     paragraphs: [
@@ -117,7 +117,7 @@ export const BUILTIN_PRACTICE_AREA_ROUTES: RouteSeoEntry[] = [
     path: '/commercial-arbitration-lawyer-hyderabad',
     title: 'Commercial Disputes & Arbitration Advocate Hyderabad | Arun Alluri',
     description:
-      'Information on commercial suits, contract disputes, Section 9/11/34/37 arbitration petitions, and company law appeals in Hyderabad.',
+      'General information on commercial court appeals, Section 34 arbitration challenges, and company law appeals with Arun Alluri, Advocate in Hyderabad.',
     h1: 'Commercial, Corporate & Arbitration Matters',
     subtitle: 'Commercial court appeals, arbitration proceedings under Sections 9, 11, 34, and 37, and company law appeals.',
     paragraphs: [
@@ -137,7 +137,7 @@ export const BUILTIN_PRACTICE_AREA_ROUTES: RouteSeoEntry[] = [
     path: '/election-petitions-telangana',
     title: 'Election Petitions & Municipal Law Advocate Telangana | Arun Alluri',
     description:
-      'Overview of municipal, panchayat, and assembly election petitions and statutory tribunal proceedings across Telangana.',
+      'General information on election petitions under the Representation of the People Act and local body laws with Arun Alluri, Advocate in Hyderabad.',
     h1: 'Election Law & Election Petitions — Telangana',
     subtitle: 'Election petitions before designated Election Tribunals and the High Court.',
     paragraphs: [
@@ -159,7 +159,7 @@ export const BUILTIN_INSIGHT_ROUTES: RouteSeoEntry[] = [
     path: '/insights/what-is-anticipatory-bail',
     title: 'What Is Anticipatory Bail & When Is It Sought? | Arun Alluri, Advocate',
     description:
-      'Plain-language procedural overview of pre-arrest bail provisions, jurisdiction, and conditions under Indian criminal procedure.',
+      'Plain-language explainer by Arun Alluri, Advocate in Hyderabad on anticipatory bail under BNSS Section 482, court factors, and required documents.',
     h1: 'What Is Anticipatory Bail and When Can Someone Apply for It?',
     subtitle: 'A plain-language overview of pre-arrest bail under BNSS Section 482 / CrPC Section 438.',
     paragraphs: [
@@ -179,7 +179,7 @@ export const BUILTIN_INSIGHT_ROUTES: RouteSeoEntry[] = [
     path: '/insights/how-long-does-divorce-take',
     title: 'How Mutual Consent & Contested Divorce Proceed in Family Court | Arun Alluri, Advocate',
     description:
-      'General overview of filing stages, statutory waiting periods, mediation, and evidentiary hearings in Indian Family Courts.',
+      'Overview by Arun Alluri, Advocate in Hyderabad explaining Family Court stages for mutual consent divorce and contested matrimonial cases in India.',
     h1: 'How Long Does a Divorce Proceeding Typically Take?',
     subtitle: 'Understanding procedural stages in Family Courts for mutual consent versus contested divorce petitions.',
     paragraphs: [
@@ -199,11 +199,11 @@ export const BUILTIN_INSIGHT_ROUTES: RouteSeoEntry[] = [
     path: '/insights/what-is-a-writ-petition',
     title: 'Understanding Article 226 Writ Petitions in the High Court | Arun Alluri, Advocate',
     description:
-      'Informational guide explaining constitutional writs of Mandamus, Certiorari, Habeas Corpus, Prohibition, and Quo Warranto.',
+      'Informational guide by Arun Alluri, Advocate in Hyderabad explaining Article 226 writ petitions, Mandamus, Certiorari, and High Court procedures.',
     h1: 'What Is a Writ Petition and When Do Citizens Approach the High Court?',
-    subtitle: 'How Article 226 empowers the High Court to review unlawful administrative action or inaction.',
+    subtitle: 'How Article 226 authorizes the High Court to review unlawful administrative action or inaction.',
     paragraphs: [
-      'Article 226 of the Constitution of India empowers every High Court to issue writs—including Mandamus, Certiorari, Habeas Corpus, Prohibition, and Quo Warranto—to any person or government authority within its territorial jurisdiction to enforce fundamental or legal rights.',
+      'Article 226 of the Constitution of India authorizes every High Court to issue writs—including Mandamus, Certiorari, Habeas Corpus, Prohibition, and Quo Warranto—to any person or government authority within its territorial jurisdiction to enforce fundamental or legal rights.',
       'Common situations include challenging orders passed without notice or fair hearing, seeking directions to decide pending statutory applications, or restraining unlawful interference without due process of law. General information only — not legal advice.',
     ],
     bullets: [
@@ -219,9 +219,9 @@ export const BUILTIN_INSIGHT_ROUTES: RouteSeoEntry[] = [
 export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
   {
     path: '/',
-    title: 'Arun Alluri, Advocate | High Court for the State of Telangana',
+    title: 'Arun Alluri, Advocate | High Court Telangana | Hyderabad',
     description:
-      'Practice website of Arun Alluri, Advocate (TS/2834/2026) in Hyderabad. General information on Criminal, Writ, Civil, Family, Motor Accident, Commercial, and Election matters.',
+      'Arun Alluri, Advocate (TS/2834/2026) in Hyderabad. General legal information across High Court Telangana, criminal, civil, writ, family, MACT, and arbitration.',
     h1: 'Arun Alluri, Advocate — High Court for the State of Telangana',
     subtitle: 'Bar Enrolment No. TS/2834/2026 · Chambers at 10-12, Saradhanagar, Saroor Nagar, Hyderabad · English & Telugu.',
     paragraphs: [
@@ -243,7 +243,7 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
     path: '/about',
     title: 'About Arun Alluri, Advocate | TS/2834/2026 Hyderabad',
     description:
-      'Profile of Advocate Arun Alluri, Bar Enrolment TS/2834/2026, practising before the High Court for the State of Telangana with chambers in Saroor Nagar, Hyderabad.',
+      'Profile of Arun Alluri, Advocate (TS/2834/2026), High Court for the State of Telangana, Hyderabad, with 3 years of experience across Telangana and AP courts.',
     h1: 'About Arun Alluri, Advocate (TS/2834/2026)',
     subtitle: 'High Court for the State of Telangana · Hyderabad Chambers · English & Telugu.',
     paragraphs: [
@@ -264,7 +264,7 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
     path: '/practice-areas',
     title: 'Practice Areas | Arun Alluri, Advocate Hyderabad',
     description:
-      'Overview of seven legal practice groups handled across Telangana and Andhra Pradesh courts, including Criminal, Writ, Civil, Family, Motor Accident, Commercial, and Election matters.',
+      'Overview of seven practice areas handled by Arun Alluri, Advocate in Hyderabad: criminal, constitutional writ, civil, family, MACT, commercial, and election.',
     h1: 'Areas of Practice — Telangana & Andhra Pradesh Courts',
     subtitle: 'Seven focused practice groups before the High Court for the State of Telangana and trial courts.',
     paragraphs: [
@@ -286,9 +286,9 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
   },
   {
     path: '/help-tools',
-    title: 'Help Tools & Document Checklists | Arun Alluri, Advocate',
+    title: 'Client Utilities & Checklists | Arun Alluri, Advocate Hyderabad',
     description:
-      'Interactive 3-question guide, printable document checklists, court timelines, High Court citation helper, and consultation booking status lookup.',
+      'Client utilities by Arun Alluri, Advocate in Hyderabad: 3-question matter guide, document checklists, court timelines, citation formatter, and status lookup.',
     h1: 'Client Utilities, Document Checklists & Booking Status',
     subtitle: 'Interactive matter triage guide, printable checklists, High Court citation helper, and booking reference lookup.',
     paragraphs: [
@@ -306,9 +306,9 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
   },
   {
     path: '/client-tools',
-    title: 'Help Tools & Document Checklists | Arun Alluri, Advocate',
+    title: 'Client Utilities & Checklists | Arun Alluri, Advocate Hyderabad',
     description:
-      'Interactive 3-question guide, printable document checklists, court timelines, High Court citation helper, and consultation booking status lookup.',
+      'Client utilities by Arun Alluri, Advocate in Hyderabad: 3-question matter guide, document checklists, court timelines, citation formatter, and status lookup.',
     h1: 'Client Utilities & Document Preparation Guides',
     subtitle: 'Structured checklists and consultation booking status lookup for Arun Alluri, Advocate.',
     paragraphs: [
@@ -321,9 +321,9 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
   },
   {
     path: '/insights',
-    title: 'Articles & Legal Guides | Arun Alluri, Advocate',
+    title: 'Legal Insights & Guides | Arun Alluri, Advocate Hyderabad',
     description:
-      'General-information legal explainers on anticipatory bail, divorce procedures, and Article 226 writ petitions in India.',
+      'Plain-language legal guides by Arun Alluri, Advocate in Hyderabad explaining anticipatory bail, divorce procedures, Article 226 writ petitions, and glossary.',
     h1: 'Plain-Language Legal Insights & Explainers',
     subtitle: 'General procedural overviews in English and Telugu — informational only, not legal advice.',
     paragraphs: [
@@ -341,9 +341,9 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
   },
   {
     path: '/articles',
-    title: 'Articles & Legal Guides | Arun Alluri, Advocate',
+    title: 'Legal Insights & Guides | Arun Alluri, Advocate Hyderabad',
     description:
-      'General-information legal explainers on anticipatory bail, divorce procedures, and Article 226 writ petitions in India.',
+      'Plain-language legal guides by Arun Alluri, Advocate in Hyderabad explaining anticipatory bail, divorce procedures, Article 226 writ petitions, and glossary.',
     h1: 'Legal Articles & Procedural Explainers',
     subtitle: 'General informational guides on Indian High Court and trial court procedures.',
     paragraphs: [
@@ -355,9 +355,9 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
   },
   {
     path: '/gallery',
-    title: 'Chamber Updates & Photo Gallery | Arun Alluri, Advocate',
+    title: 'Chamber Updates & Photo Gallery | Arun Alluri, Advocate Hyderabad',
     description:
-      'Official chamber updates, High Court archive photographs, and Saroor Nagar office visual records of Advocate Arun Alluri (TS/2834/2026).',
+      'Chamber updates and official photo archive of Arun Alluri, Advocate (TS/2834/2026) at Saroor Nagar chambers and High Court for Telangana in Hyderabad.',
     h1: 'Chamber Updates & Official Photo Gallery',
     subtitle: 'Chamber announcements and visual archive from Hyderabad — read-only public gallery.',
     paragraphs: [
@@ -369,9 +369,9 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
   },
   {
     path: '/updates',
-    title: 'Chamber Updates & Photo Gallery | Arun Alluri, Advocate',
+    title: 'Chamber Updates & Photo Gallery | Arun Alluri, Advocate Hyderabad',
     description:
-      'Official chamber updates, High Court archive photographs, and Saroor Nagar office visual records of Advocate Arun Alluri (TS/2834/2026).',
+      'Chamber updates and official photo archive of Arun Alluri, Advocate (TS/2834/2026) at Saroor Nagar chambers and High Court for Telangana in Hyderabad.',
     h1: 'Chamber Updates & Public Notices',
     subtitle: 'Verified updates and visual records from the chambers of Arun Alluri, Advocate.',
     paragraphs: [
@@ -385,7 +385,7 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
     path: '/contact',
     title: 'Contact & Consultation Booking | Arun Alluri, Advocate Hyderabad',
     description:
-      'Book a legal consultation, check request status, or contact Advocate Arun Alluri at 10-12, Saradhanagar, Saroor Nagar, Hyderabad. Phone & WhatsApp: 8790274174.',
+      'Contact Arun Alluri, Advocate in Saroor Nagar, Hyderabad to book an office, phone, or video consultation or check request status. Call +91 8790274174.',
     h1: 'Contact & Consultation Booking',
     subtitle: '10-12, Saradhanagar, Saroor Nagar, Hyderabad · Phone & WhatsApp: +91 8790274174.',
     paragraphs: [
@@ -405,7 +405,7 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
     path: '/legal-notice',
     title: 'Legal Notice & BCI Rule 36 Disclaimer | Arun Alluri, Advocate',
     description:
-      'Permanent Bar Council of India Rule 36 compliance notice and terms of access for Arun Alluri, Advocate.',
+      'Bar Council of India Rule 36 notice and statutory disclaimer for the informational website of Arun Alluri, Advocate (TS/2834/2026), Saroor Nagar, Hyderabad.',
     h1: 'Legal Notice & Bar Council of India Rule 36 Disclaimer',
     subtitle: 'Mandatory regulatory notice under the Rules framed by the Bar Council of India.',
     paragraphs: [
@@ -418,9 +418,9 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
   },
   {
     path: '/privacy-policy',
-    title: 'Privacy Policy | Arun Alluri, Advocate',
+    title: 'Privacy Policy | Arun Alluri, Advocate Hyderabad',
     description:
-      'Privacy and client confidentiality standards for consultation inquiries submitted to Arun Alluri, Advocate.',
+      'Privacy and confidentiality standards governing consultation requests and visitor inquiries submitted to Arun Alluri, Advocate in Saroor Nagar, Hyderabad.',
     h1: 'Privacy & Client Confidentiality Policy',
     subtitle: 'How consultation inquiries and contact records are safeguarded.',
     paragraphs: [
@@ -433,9 +433,9 @@ export const STATIC_PUBLIC_ROUTES: RouteSeoEntry[] = [
   },
   {
     path: '/terms',
-    title: 'Terms of Use & BCI Disclaimer | Arun Alluri, Advocate',
+    title: 'Terms of Use & BCI Disclaimer | Arun Alluri, Advocate Hyderabad',
     description:
-      'Bar Council of India compliance disclaimer and terms of use for the informational website of Arun Alluri, Advocate.',
+      'Terms of use and Bar Council of India Rule 36 informational disclaimer for the chambers website of Arun Alluri, Advocate in Saroor Nagar, Hyderabad.',
     h1: 'Terms of Use & Informational Disclaimer',
     subtitle: 'Conditions governing use of this informational website for Arun Alluri, Advocate.',
     paragraphs: [

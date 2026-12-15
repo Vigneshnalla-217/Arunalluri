@@ -206,12 +206,12 @@ export const SiteSearchModal: React.FC = () => {
       role="dialog"
       aria-modal="true"
       aria-label={lang === 'te' ? 'సైట్ శోధన' : 'Site-wide search'}
-      className="fixed inset-0 z-50 flex items-start justify-center pt-14 sm:pt-20 px-4 bg-[#0F1E36]/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-14 sm:pt-20 px-4 bg-[#0F1E36]/80"
       onClick={(e) => {
         if (e.target === e.currentTarget) setSearchOpen(false);
       }}
     >
-      <div className="w-full max-w-2xl bg-white dark:bg-[#11213A] border border-[#0F1E36]/15 dark:border-[#B5945B]/30 rounded-lg shadow-2xl overflow-hidden">
+      <div className="w-full max-w-2xl bg-white dark:bg-[#11213A] border border-[#0F1E36]/20 dark:border-[#B5945B]/45 rounded-lg overflow-hidden">
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#0F1E36]/12 dark:border-[#B5945B]/20 bg-[#F9F7F2] dark:bg-[#0B1526]">
           <Search className="w-5 h-5 text-[#7A5E2E] dark:text-[#B5945B] shrink-0" aria-hidden="true" />
           <input

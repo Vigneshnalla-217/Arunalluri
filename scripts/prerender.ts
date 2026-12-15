@@ -52,9 +52,12 @@ function buildStaticBodyHtml(route: RouteSeoEntry): string {
   return `<div class="min-h-screen bg-white text-[#0F1E36] flex flex-col">
       <header class="border-b border-[#0F1E36]/12 bg-white">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-          <a href="/" class="font-serif text-lg font-bold tracking-tight text-[#0F1E36]">
-            ${escapeHtmlText(SITE_NAME)}
-            <span class="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#8E6F3A]">High Court for the State of Telangana · TS/2834/2026</span>
+          <a href="/" class="inline-flex items-center gap-3 font-serif text-lg font-bold tracking-tight text-[#0F1E36]">
+            <img src="/assets/brand/scales-mark-navy.svg" alt="" width="34" height="34" />
+            <span>
+              ${escapeHtmlText(SITE_NAME)}
+              <span class="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#8E6F3A]">High Court for the State of Telangana · TS/2834/2026</span>
+            </span>
           </a>
           <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-4 text-sm font-medium text-[#0F1E36]">
             <a href="/about">About</a>
@@ -81,7 +84,10 @@ function buildStaticBodyHtml(route: RouteSeoEntry): string {
       </main>
       <footer class="border-t border-[#E5DEC9] bg-[#0F1E36] text-[#F9F7F2] py-6">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <span>Arun Alluri, Advocate · Bar Enrolment TS/2834/2026</span>
+          <span class="inline-flex items-center gap-2.5">
+            <img src="/assets/brand/scales-mark-light.svg" alt="" width="24" height="24" />
+            <span>Arun Alluri, Advocate · Bar Enrolment TS/2834/2026</span>
+          </span>
           <div class="flex flex-wrap gap-4">
             <a href="/legal-notice">Legal Notice</a>
             <a href="/privacy-policy">Privacy Policy</a>

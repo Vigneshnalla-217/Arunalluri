@@ -24,8 +24,8 @@ const EASE_EDITORIAL: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
-  y = 18,
-  duration = 0.48,
+  y = 10,
+  duration = 0.28,
   className = '',
   immediate = false,
   as = 'div',

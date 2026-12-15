@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Scale } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 import { useApp } from '../context/AppContext';
 import { ADVOCATE_PROFILE, BCI_MODAL_COPY } from '../data/advocateData';
 import { pickText } from '../utils/sanitize';
@@ -53,13 +53,13 @@ export const BciDisclaimerModal: React.FC = () => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="bci-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0F1E36]/80 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0F1E36]/85 overflow-y-auto"
     >
-      <div className="w-full max-w-xl bg-[#F9F7F2] dark:bg-[#11213A] border border-[#B5945B]/65 rounded-lg shadow-2xl p-5 sm:p-8 space-y-5 my-auto max-h-[90dvh] overflow-y-auto">
+      <div className="w-full max-w-xl bg-[#F9F7F2] dark:bg-[#11213A] border border-[#B5945B] rounded-lg p-5 sm:p-8 space-y-5 my-auto max-h-[90dvh] overflow-y-auto">
         <div className="flex items-start justify-between gap-4 border-b border-[#0F1E36]/12 dark:border-[#B5945B]/25 pb-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-md bg-[#0F1E36] border border-[#B5945B]/60 flex items-center justify-center shrink-0">
-              <Scale className="w-5 h-5 text-[#B5945B]" aria-hidden="true" />
+            <div className="w-11 h-11 rounded-md bg-[#0F1E36] border border-[#B5945B]/60 flex items-center justify-center shrink-0">
+              <BrandLogo size="mark-only" surface="dark" className="w-7 h-7" />
             </div>
             <div>
               <p className="text-xs font-mono-tabular text-[#7A5E2E] dark:text-[#B5945B] font-semibold">

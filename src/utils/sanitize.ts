@@ -85,6 +85,14 @@ export function updateDocumentSeo({ title, description, path, noindex = false }:
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
+  const ogImageUrl = `${SITE_URL}/og-image.jpg`;
+  const portraitUrl = `${SITE_URL}/arun-alluri-advocate-hyderabad.jpg`;
+  const logoUrl = `${SITE_URL}/favicon.svg`;
+  setMeta('meta[property="og:image"]', 'property', 'og:image', ogImageUrl);
+  setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', '1200');
+  setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', '630');
+  setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl);
+
   const robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
   if (noindex) {
     setMeta('meta[name="robots"]', 'name', 'robots', 'noindex, nofollow');
@@ -136,6 +144,7 @@ export function updateDocumentSeo({ title, description, path, noindex = false }:
         name: 'Arun Alluri',
         alternateName: SITE_ALTERNATE_NAME,
         url: origin,
+        image: portraitUrl,
         jobTitle: 'Advocate',
         identifier: ADVOCATE_PROFILE.barNumber,
         email: ADVOCATE_PROFILE.email,
@@ -160,6 +169,8 @@ export function updateDocumentSeo({ title, description, path, noindex = false }:
         name: 'Arun Alluri, Advocate',
         alternateName: SITE_ALTERNATE_NAME,
         url: origin,
+        image: portraitUrl,
+        logo: logoUrl,
         telephone: `+91-${ADVOCATE_PROFILE.phoneDisplay}`,
         email: ADVOCATE_PROFILE.email,
         availableLanguage: ['English', 'Telugu'],

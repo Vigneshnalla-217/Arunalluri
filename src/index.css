@@ -3,13 +3,13 @@
 
 @layer base {
   :root {
-    --font-serif: "Cormorant Garamond", "Playfair Display", "Noto Sans Telugu", Georgia, serif;
+    --font-serif: "Cormorant Garamond", "Noto Sans Telugu", Georgia, serif;
     --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
     --bg-primary: #FFFFFF;
     --bg-surface: #FFFFFF;
-    --bg-subtle: #F8F8F6;
+    --bg-subtle: #F9F7F2;
     --ink-primary: #0F1E36;
     --ink-secondary: #334155;
     --accent-gold: #B5945B;
@@ -87,26 +87,26 @@
 
 /* Constitutional architectural transitions & hairline utilities */
 .chamber-transition {
-  transition-property: color, background-color, border-color, transform, opacity, box-shadow;
-  transition-duration: 320ms;
+  transition-property: color, background-color, border-color, transform, opacity;
+  transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-rule {
   height: 1px;
-  background: linear-gradient(90deg, rgba(181, 148, 91, 0.6), rgba(181, 148, 91, 0.16), transparent);
+  background-color: rgba(181, 148, 91, 0.35);
 }
 
 [data-reveal='pending'] {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 10px, 0);
 }
 
 [data-reveal='visible'] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition-property: opacity, transform;
-  transition-duration: 480ms;
+  transition-duration: 280ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 

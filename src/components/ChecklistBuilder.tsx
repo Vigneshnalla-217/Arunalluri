@@ -330,7 +330,10 @@ export const ChecklistBuilder: React.FC = () => {
               ) : (
                 <ul className="space-y-1 text-xs text-[#334155] dark:text-slate-300">
                   {readyDocs.map((doc, idx) => (
-                    <li key={idx}>✓ {doc}</li>
+                    <li key={idx} className="flex items-start gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-[#7A5E2E] dark:text-[#B5945B] shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{doc}</span>
+                    </li>
                   ))}
                 </ul>
               )}

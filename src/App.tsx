@@ -5,13 +5,10 @@
 
 import React, { Suspense, lazy, useEffect } from 'react';
 import { AppLink } from './components/AppLink';
-import { AskArunChat } from './components/AskArunChat';
-import { BciDisclaimerModal } from './components/BciDisclaimerModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ScrollProgress } from './components/Reveal';
-import { SiteSearchModal } from './components/SiteSearchModal';
 import { StickyMobileBar } from './components/StickyMobileBar';
 import { AppProvider, useApp } from './context/AppContext';
 import { FirebaseAuthProvider } from './context/FirebaseAuthContext';
@@ -52,6 +49,15 @@ const AdminDashboardPage = lazy(() =>
 const GalleryPage = lazy(() =>
   import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
 );
+const BciDisclaimerModal = lazy(() =>
+  import('./components/BciDisclaimerModal').then((m) => ({ default: m.BciDisclaimerModal }))
+);
+const SiteSearchModal = lazy(() =>
+  import('./components/SiteSearchModal').then((m) => ({ default: m.SiteSearchModal }))
+);
+const AskArunChat = lazy(() =>
+  import('./components/AskArunChat').then((m) => ({ default: m.AskArunChat }))
+);
 
 const RouteLoadingFallback: React.FC = () => (
   <div className="py-24 text-center text-sm font-mono-tabular text-[#4A5568] dark:text-slate-300">
@@ -86,7 +92,7 @@ const AppRouter: React.FC = () => {
     if (matchedInsight) {
       updateDocumentSeo({
         title: `${pickText(matchedInsight.title, lang)} | Arun Alluri, Advocate`,
-        description: pickText(matchedInsight.summary, lang),
+        description: pickText(matchedInsight.seoDescription ?? matchedInsight.summary, lang),
         path: cleanPath,
       });
       return;
@@ -94,69 +100,69 @@ const AppRouter: React.FC = () => {
 
     const staticMeta: Record<string, { title: string; description: string }> = {
       '/': {
-        title: 'Arun Alluri, Advocate | High Court for the State of Telangana',
+        title: 'Arun Alluri, Advocate | High Court Telangana | Hyderabad',
         description:
-          'Practice website of Arun Alluri, Advocate (TS/2834/2026) in Hyderabad. General information on Criminal, Writ, Civil, Family, Motor Accident, Commercial, and Election matters.',
+          'Arun Alluri, Advocate (TS/2834/2026) in Hyderabad. General legal information across High Court Telangana, criminal, civil, writ, family, MACT, and arbitration.',
       },
       '/practice-areas': {
         title: 'Practice Areas | Arun Alluri, Advocate Hyderabad',
         description:
-          'Overview of seven legal practice groups handled across Telangana and Andhra Pradesh courts, including Criminal, Writ, Civil, Family, Motor Accident, Commercial, and Election matters.',
+          'Overview of seven practice areas handled by Arun Alluri, Advocate in Hyderabad: criminal, constitutional writ, civil, family, MACT, commercial, and election.',
       },
       '/about': {
         title: 'About Arun Alluri, Advocate | TS/2834/2026 Hyderabad',
         description:
-          'Profile of Advocate Arun Alluri, Bar Enrolment TS/2834/2026, practising before the High Court for the State of Telangana with chambers in Saroor Nagar, Hyderabad.',
+          'Profile of Arun Alluri, Advocate (TS/2834/2026), High Court for the State of Telangana, Hyderabad, with 3 years of experience across Telangana and AP courts.',
       },
       '/help-tools': {
-        title: 'Help Tools & Document Checklists | Arun Alluri, Advocate',
+        title: 'Client Utilities & Checklists | Arun Alluri, Advocate Hyderabad',
         description:
-          'Interactive 3-question guide, printable document checklists, court timelines, High Court citation helper, and consultation booking status lookup.',
+          'Client utilities by Arun Alluri, Advocate in Hyderabad: 3-question matter guide, document checklists, court timelines, citation formatter, and status lookup.',
       },
       '/client-tools': {
-        title: 'Help Tools & Document Checklists | Arun Alluri, Advocate',
+        title: 'Client Utilities & Checklists | Arun Alluri, Advocate Hyderabad',
         description:
-          'Interactive 3-question guide, printable document checklists, court timelines, High Court citation helper, and consultation booking status lookup.',
+          'Client utilities by Arun Alluri, Advocate in Hyderabad: 3-question matter guide, document checklists, court timelines, citation formatter, and status lookup.',
       },
       '/articles': {
-        title: 'Articles & Legal Guides | Arun Alluri, Advocate',
+        title: 'Legal Insights & Guides | Arun Alluri, Advocate Hyderabad',
         description:
-          'General-information legal explainers on anticipatory bail, divorce procedures, and Article 226 writ petitions in India.',
+          'Plain-language legal guides by Arun Alluri, Advocate in Hyderabad explaining anticipatory bail, divorce procedures, Article 226 writ petitions, and glossary.',
       },
       '/insights': {
-        title: 'Articles & Legal Guides | Arun Alluri, Advocate',
+        title: 'Legal Insights & Guides | Arun Alluri, Advocate Hyderabad',
         description:
-          'General-information legal explainers on anticipatory bail, divorce procedures, and Article 226 writ petitions in India.',
+          'Plain-language legal guides by Arun Alluri, Advocate in Hyderabad explaining anticipatory bail, divorce procedures, Article 226 writ petitions, and glossary.',
       },
       '/contact': {
         title: 'Contact & Consultation Booking | Arun Alluri, Advocate Hyderabad',
         description:
-          'Book a legal consultation, check request status, or contact Advocate Arun Alluri at 10-12, Saradhanagar, Saroor Nagar, Hyderabad. Phone & WhatsApp: 8790274174.',
+          'Contact Arun Alluri, Advocate in Saroor Nagar, Hyderabad to book an office, phone, or video consultation or check request status. Call +91 8790274174.',
       },
       '/privacy-policy': {
-        title: 'Privacy Policy | Arun Alluri, Advocate',
+        title: 'Privacy Policy | Arun Alluri, Advocate Hyderabad',
         description:
-          'Privacy and client confidentiality standards for consultation inquiries submitted to Arun Alluri, Advocate.',
+          'Privacy and confidentiality standards governing consultation requests and visitor inquiries submitted to Arun Alluri, Advocate in Saroor Nagar, Hyderabad.',
       },
       '/terms': {
-        title: 'Terms of Use & BCI Disclaimer | Arun Alluri, Advocate',
+        title: 'Terms of Use & BCI Disclaimer | Arun Alluri, Advocate Hyderabad',
         description:
-          'Bar Council of India compliance disclaimer and terms of use for the informational website of Arun Alluri, Advocate.',
+          'Terms of use and Bar Council of India Rule 36 informational disclaimer for the chambers website of Arun Alluri, Advocate in Saroor Nagar, Hyderabad.',
       },
       '/legal-notice': {
         title: 'Legal Notice & BCI Rule 36 Disclaimer | Arun Alluri, Advocate',
         description:
-          'Permanent Bar Council of India Rule 36 compliance notice and terms of access for Arun Alluri, Advocate.',
+          'Bar Council of India Rule 36 notice and statutory disclaimer for the informational website of Arun Alluri, Advocate (TS/2834/2026), Saroor Nagar, Hyderabad.',
       },
       '/gallery': {
-        title: 'Chamber Updates & Photo Gallery | Arun Alluri, Advocate',
+        title: 'Chamber Updates & Photo Gallery | Arun Alluri, Advocate Hyderabad',
         description:
-          'Official chamber updates, High Court archive photographs, and Saroor Nagar office visual records of Advocate Arun Alluri (TS/2834/2026).',
+          'Chamber updates and official photo archive of Arun Alluri, Advocate (TS/2834/2026) at Saroor Nagar chambers and High Court for Telangana in Hyderabad.',
       },
       '/updates': {
-        title: 'Chamber Updates & Photo Gallery | Arun Alluri, Advocate',
+        title: 'Chamber Updates & Photo Gallery | Arun Alluri, Advocate Hyderabad',
         description:
-          'Official chamber updates, High Court archive photographs, and Saroor Nagar office visual records of Advocate Arun Alluri (TS/2834/2026).',
+          'Chamber updates and official photo archive of Arun Alluri, Advocate (TS/2834/2026) at Saroor Nagar chambers and High Court for Telangana in Hyderabad.',
       },
       '/admin': {
         title: 'Chambers Admin Portal | Arun Alluri, Advocate',
@@ -244,14 +250,18 @@ const AppRouter: React.FC = () => {
       >
         {lang === 'te' ? 'ప్రధాన విషయానికి వెళ్లండి' : 'Skip to main content'}
       </a>
-      <BciDisclaimerModal />
-      <SiteSearchModal />
+      <Suspense fallback={null}>
+        <BciDisclaimerModal />
+        <SiteSearchModal />
+      </Suspense>
       <Header />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <Suspense fallback={<RouteLoadingFallback />}>{renderPage()}</Suspense>
       </main>
       <Footer />
-      <AskArunChat />
+      <Suspense fallback={null}>
+        <AskArunChat />
+      </Suspense>
       <StickyMobileBar />
     </div>
   );

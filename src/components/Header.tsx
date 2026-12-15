@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, Moon, Search, Sun, Type, X } from 'lucide-react';
 import { AppLink } from './AppLink';
+import { BrandLogo } from './BrandLogo';
 import { useApp } from '../context/AppContext';
-import { ADVOCATE_PROFILE, UI_COPY } from '../data/advocateData';
+import { UI_COPY } from '../data/advocateData';
 import { pickText } from '../utils/sanitize';
 
 export const Header: React.FC = () => {
@@ -58,9 +59,9 @@ export const Header: React.FC = () => {
 
   const desktopNavItems = [
     {
-      path: '/',
-      label: lang === 'te' ? 'ఛాంబర్' : 'Chambers',
-      active: currentPath === '/' || currentPath === '/about',
+      path: '/about',
+      label: pickText(UI_COPY.nav.about, lang),
+      active: currentPath === '/about',
     },
     {
       path: '/practice-areas',
@@ -90,7 +91,6 @@ export const Header: React.FC = () => {
   ];
 
   const mobileLinks = [
-    { path: '/', label: lang === 'te' ? 'హోమ్ / ఛాంబర్' : 'Chambers (Home)' },
     { path: '/about', label: pickText(UI_COPY.nav.about, lang) },
     { path: '/practice-areas', label: pickText(UI_COPY.nav.practiceAreas, lang) },
     { path: '/help-tools', label: pickText(UI_COPY.nav.helpTools, lang) },
@@ -100,20 +100,15 @@ export const Header: React.FC = () => {
   ];
 
   return (
-    <header className="no-print w-full sticky top-0 z-40 bg-white/95 dark:bg-[#0B1526]/95 backdrop-blur-md border-b border-[#0F1E36]/12 dark:border-[#B5945B]/20">
+    <header className="no-print w-full sticky top-0 z-40 bg-white dark:bg-[#0B1526] border-b border-[#0F1E36]/12 dark:border-[#B5945B]/25">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Brand Wordmark */}
+        {/* Brand Logo Lockup */}
         <AppLink
           to="/"
           onClick={closeMobileMenu}
           className="text-left min-w-0 cursor-pointer group shrink-0 block"
         >
-          <span className="block font-serif-display text-lg sm:text-xl font-semibold tracking-tight text-[#0F1E36] dark:text-[#F4F1EA] whitespace-nowrap leading-none">
-            {pickText(ADVOCATE_PROFILE.name, lang)}
-          </span>
-          <span className="hidden sm:block text-[10px] font-mono-tabular tracking-[0.1em] uppercase text-[#7A5E2E] dark:text-[#B5945B] mt-0.5 whitespace-nowrap">
-            {lang === 'te' ? 'న్యాయవాది · TS/2834/2026' : `Advocate · ${ADVOCATE_PROFILE.barNumber}`}
-          </span>
+          <BrandLogo size="header" />
         </AppLink>
 
         {/* Single-Row Editorial Desktop Navigation */}
@@ -193,7 +188,7 @@ export const Header: React.FC = () => {
           <AppLink
             to="/contact#booking-form"
             onClick={closeMobileMenu}
-            className="hidden sm:inline-flex items-center justify-center px-3.5 h-9 text-xs font-semibold text-[#F9F7F2] bg-[#0F1E36] dark:bg-[#B5945B] dark:text-[#0B1526] rounded-md hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center px-3.5 h-9 text-xs font-bold text-[#0F1E36] bg-[#B5945B] rounded-md hover:bg-[#C6A770] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {pickText(UI_COPY.nav.bookConsultation, lang)}
           </AppLink>
@@ -263,7 +258,7 @@ export const Header: React.FC = () => {
                 to="/contact#booking-form"
                 tabIndex={mobileOpen ? 0 : -1}
                 onClick={closeMobileMenu}
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center px-3 py-2 text-xs font-semibold text-[#F9F7F2] bg-[#0F1E36] dark:bg-[#B5945B] dark:text-[#0B1526] rounded-md cursor-pointer"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center px-3 py-2 text-xs font-bold text-[#0F1E36] bg-[#B5945B] rounded-md hover:bg-[#C6A770] cursor-pointer"
               >
                 {pickText(UI_COPY.nav.bookConsultation, lang)}
               </AppLink>

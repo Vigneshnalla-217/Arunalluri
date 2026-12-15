@@ -9,32 +9,45 @@ interface AdvocateImageProps {
 
 export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className = '' }) => {
   const { lang } = useApp();
+  const [useFallback, setUseFallback] = useState(false);
   const [hasError, setHasError] = useState(false);
 
   const isHero = variant === 'hero-portrait';
   const isStudio = variant === 'studio-portrait';
-  const src = isHero
+
+  const primarySrc = isHero
     ? ADVOCATE_PROFILE.photos.heroPortrait
     : isStudio
       ? ADVOCATE_PROFILE.photos.studioPortrait
       : ADVOCATE_PROFILE.photos.aboutFull;
 
+  const fallbackSrc = isHero ? ADVOCATE_PROFILE.photos.heroPortraitFallback : primarySrc;
+  const activeSrc = useFallback ? fallbackSrc : primarySrc;
+
   const altText = isHero
     ? lang === 'te'
-      ? 'నేపథ్యంలో న్యాయ త్రాసు (Scales of Justice)తో తెలంగాణ హైకోర్టు న్యాయవాది అరుణ్ అల్లూరి అధికారిక చిత్రం'
-      : 'Editorial chambers portrait of Advocate Arun Alluri in dark navy blazer against a burnished brass Scales of Justice backdrop'
+      ? 'హైదరాబాద్ సరూర్‌నగర్ ఛాంబర్‌లో న్యాయవాది అరుణ్ అల్లూరి చిత్రం'
+      : 'Arun Alluri, Advocate, in his chambers at Saroor Nagar, Hyderabad'
     : isStudio
       ? lang === 'te'
-        ? 'న్యాయవాది దుస్తులలో అరుణ్ అల్లూరి స్టూడియో పోర్ట్రెయిట్ చిత్రం'
-        : 'Formal studio portrait of Advocate Arun Alluri in black advocate gown and white bands'
+        ? 'న్యాయవాది దుస్తులలో అరుణ్ అల్లూరి పోర్ట్రెయిట్ చిత్రం'
+        : 'Arun Alluri, Advocate, in advocate robes and white neckbands'
       : lang === 'te'
-        ? 'తెలంగాణ హైకోర్టు ప్రాంగణంలో న్యాయవాది దుస్తులలో అరుణ్ అల్లూరి చిత్రం'
-        : 'Advocate Arun Alluri standing in court attire at the High Court for the State of Telangana';
+        ? 'తెలంగాణ హైకోర్టు ప్రాంగణంలో అరుణ్ అల్లూరి, న్యాయవాది'
+        : 'Arun Alluri, Advocate, at the High Court for the State of Telangana, Hyderabad';
+
+  const handleImageError = () => {
+    if (!useFallback && fallbackSrc !== primarySrc) {
+      setUseFallback(true);
+      return;
+    }
+    setHasError(true);
+  };
 
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#0F1E36] text-[#F9F7F2] p-8 text-center border border-[#B5945B]/35 ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#0F1E36] text-[#F9F7F2] p-8 text-center border border-[#B5945B]/35 aspect-[3/4] ${className}`}
         role="img"
         aria-label={altText}
       >
@@ -56,109 +69,57 @@ export const AdvocateImage: React.FC<AdvocateImageProps> = ({ variant, className
     );
   }
 
-  if (isHero) {
-    return (
-      <div
-        className={`relative overflow-hidden bg-[#0F1E36] aspect-[3/4] ${className}`}
-      >
-        <img
-          src={src}
-          alt={altText}
-          loading="eager"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onError={() => setHasError(true)}
-          className="w-full h-full object-cover object-top"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F1E36]/95 via-[#0F1E36]/55 to-transparent"
-        />
-        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3 border-t border-[#B5945B]/20">
-          <div>
-            <p className="text-[11px] font-mono-tabular font-medium text-[#B5945B] tracking-[0.08em] uppercase">
-              {ADVOCATE_PROFILE.barNumber}
-            </p>
-            <p className="text-sm font-medium text-[#F9F7F2] mt-0.5">
-              {lang === 'te'
-                ? 'తెలంగాణ రాష్ట్ర హైకోర్టు, హైదరాబాద్'
-                : 'High Court for the State of Telangana, Hyderabad'}
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   if (isStudio) {
     return (
       <div className={`relative overflow-hidden bg-[#0F1E36] aspect-[3/4] ${className}`}>
         <img
-          src={src}
+          src={activeSrc}
           alt={altText}
+          width={600}
+          height={800}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setHasError(true)}
+          onError={handleImageError}
           className="w-full h-full object-cover object-top"
         />
       </div>
     );
   }
 
-  // About Photo: Tightly cropped on Advocate Arun Alluri with soft architectural blur
   return (
     <div
-      className={`relative overflow-hidden bg-[#0F1E36] aspect-[2/3] ${className}`}
+      className={`relative overflow-hidden bg-[#0F1E36] aspect-[3/4] ${className}`}
     >
       <img
-        src={src}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-        onError={() => setHasError(true)}
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: '4%',
-          width: '190%',
-          maxWidth: 'none',
-          height: 'auto',
-          transform: 'translate(-39%, -45%) scale(1.04)',
-          filter: 'blur(14px) brightness(0.86)',
-        }}
-      />
-      <img
-        src={src}
+        src={activeSrc}
         alt={altText}
-        loading="lazy"
+        width={600}
+        height={800}
+        loading={isHero ? 'eager' : 'lazy'}
+        fetchPriority={isHero ? 'high' : undefined}
         decoding="async"
         referrerPolicy="no-referrer"
-        onError={() => setHasError(true)}
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: '4%',
-          width: '190%',
-          maxWidth: 'none',
-          height: 'auto',
-          transform: 'translate(-39%, -45%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 28% 80% at 50% 56%, #000 62%, rgba(0,0,0,0) 88%)',
-          maskImage:
-            'radial-gradient(ellipse 28% 80% at 50% 56%, #000 62%, rgba(0,0,0,0) 88%)',
-        }}
+        onError={handleImageError}
+        className={
+          isHero
+            ? 'w-full h-full object-cover object-top'
+            : 'w-full h-full object-cover object-[40%_45%]'
+        }
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F1E36]/90 via-[#0F1E36]/40 to-transparent"
-      />
-      <div className="absolute inset-x-0 bottom-0 p-4">
-        <p className="text-xs text-[#B5945B] font-mono-tabular">{ADVOCATE_PROFILE.barNumber}</p>
-        <p className="text-sm text-white font-medium">
-          {lang === 'te' ? ADVOCATE_PROFILE.fullTitle.te : ADVOCATE_PROFILE.fullTitle.en}
+
+      <div className="bg-[#0F1E36] px-4 py-3 sm:px-5 sm:py-3.5 border-t border-[#B5945B]/35">
+        <p className="text-[11px] font-mono-tabular font-medium text-[#B5945B] tracking-[0.08em] uppercase">
+          {ADVOCATE_PROFILE.barNumber}
+        </p>
+        <p className="text-sm font-medium text-[#F9F7F2] mt-0.5">
+          {isHero
+            ? lang === 'te'
+              ? 'తెలంగాణ రాష్ట్ర హైకోర్టు, హైదరాబాద్'
+              : 'High Court for the State of Telangana, Hyderabad'
+            : lang === 'te'
+              ? ADVOCATE_PROFILE.fullTitle.te
+              : ADVOCATE_PROFILE.fullTitle.en}
         </p>
       </div>
     </div>

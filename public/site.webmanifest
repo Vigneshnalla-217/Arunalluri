@@ -1,0 +1,24 @@
+{
+  "name": "Arun Alluri, Advocate",
+  "short_name": "Arun Alluri",
+  "description": "Informational practice website of Arun Alluri, Advocate (TS/2834/2026), practising before the High Court for the State of Telangana and courts across Telangana and Andhra Pradesh.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F1D37",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

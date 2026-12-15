@@ -65,7 +65,7 @@ export const GalleryPage: React.FC = () => {
 
       {/* Recent Legal Guides & Procedural Updates */}
       {latestUpdates.length > 0 && (
-        <section className="py-12 sm:py-16 bg-[#F8F8F6] dark:bg-[#0F1E36]">
+        <section className="py-10 sm:py-16 bg-[#F9F7F2] dark:bg-[#0F1E36]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#B5945B]/40 pb-4">
               <div>

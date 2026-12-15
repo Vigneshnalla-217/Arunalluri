@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Search, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, MessageSquare, Search } from 'lucide-react';
 import { AppLink } from '../components/AppLink';
 import { PublicResourcesSection } from '../components/PublicResourcesSection';
 import { useApp } from '../context/AppContext';
@@ -65,7 +65,7 @@ export const InsightsIndexPage: React.FC = () => {
   const revealRef = useAutoReveal(`${selectedCategory}-${filteredArticles.length}-${lang}`);
 
   return (
-    <div ref={revealRef} className="bg-white dark:bg-[#0F1E36] py-12 sm:py-16 overflow-x-clip">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-10 sm:py-16 overflow-x-clip">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
         <header className="space-y-4 border-b border-[#B5945B]/40 pb-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -88,8 +88,8 @@ export const InsightsIndexPage: React.FC = () => {
               onClick={() => openAskArun()}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0F1E36] text-xs font-semibold hover:bg-[#11213A] dark:hover:bg-[#E5C16E] transition-colors cursor-pointer self-start md:self-auto shrink-0"
             >
-              <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{lang === 'te' ? 'ASK ARUN ను అడగండి' : 'Ask Arun AI'}</span>
+              <MessageSquare className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{lang === 'te' ? 'ASK ARUN ను అడగండి' : 'Ask Arun Info Guide'}</span>
             </button>
           </div>
 
@@ -257,7 +257,7 @@ export const InsightDetailPage: React.FC<{ article: InsightArticle }> = ({ artic
   const revealRef = useAutoReveal(`${article.slug}-${lang}`);
 
   return (
-    <div ref={revealRef} className="bg-white dark:bg-[#0F1E36] py-12 sm:py-16 overflow-x-clip">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-10 sm:py-16 overflow-x-clip">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <AppLink
           to="/insights"
@@ -314,7 +314,7 @@ export const InsightDetailPage: React.FC<{ article: InsightArticle }> = ({ artic
                 }
                 className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md border border-[#0F1E36] dark:border-[#B5945B] text-[#0F1E36] dark:text-[#B5945B] text-xs font-semibold hover:bg-[#0F1E36] hover:text-white dark:hover:bg-[#B5945B] dark:hover:text-[#0F1E36] transition-colors cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <MessageSquare className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{lang === 'te' ? 'సందేహం అడగండి' : 'Ask Question'}</span>
               </button>
               <AppLink

@@ -118,7 +118,7 @@ export const ClientToolsPage: React.FC = () => {
   const revealRef = useAutoReveal(`${activeTab}-${lang}`);
 
   return (
-    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-16 overflow-x-clip">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-10 sm:py-16 overflow-x-clip">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
         <header className="space-y-2 border-b border-[#B5945B]/40 pb-6">
           <p className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.12em] text-[#7A5E2E] dark:text-[#B5945B]">

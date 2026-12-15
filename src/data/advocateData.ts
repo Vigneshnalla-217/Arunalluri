@@ -1,4 +1,3 @@
-import { EDITORIAL_IMAGES } from './editorialAssets';
 import {
   BilingualText,
   GalleryPhoto,
@@ -8,6 +7,7 @@ import {
   SocialLinks,
   TemplateItem,
 } from '../types/legal';
+import { EDITORIAL_IMAGES } from './editorialAssets';
 
 /**
  * SINGLE EDITABLE DATA SOURCE
@@ -71,7 +71,8 @@ export const ADVOCATE_PROFILE = {
   },
   photos: {
     aboutFull: '/assets/chambers/arun-chambers-full.webp',
-    heroPortrait: EDITORIAL_IMAGES.heroPortrait,
+    heroPortrait: '/arun-alluri-advocate-hyderabad.jpg',
+    heroPortraitFallback: EDITORIAL_IMAGES.heroPortrait,
     studioPortrait: '/assets/chambers/arun-studio.webp',
   },
   bciDisclaimer: {
@@ -174,7 +175,7 @@ export const UI_COPY = {
     {
       step: '01',
       title: {
-        en: 'Tell us your matter',
+        en: 'Submit your brief summary',
         te: 'మీ విషయాన్ని వివరించండి',
       },
       description: {
@@ -241,7 +242,7 @@ export const UI_COPY = {
     bookThisMatter: { en: 'Book a consultation', te: 'సంప్రదింపు బుక్ చేయండి' },
     subMattersHeading: { en: 'Matters Worked On', te: 'పనిచేసిన ప్రధాన అంశాలు' },
     commonQuestionsHeading: { en: 'Common Questions', te: 'సాధారణ ప్రశ్నలు' },
-    documentsHeading: { en: 'Documents to Bring', te: 'తీసుకురావాల్సిన పత్రాలు' },
+    documentsHeading: { en: 'Documents usually needed', te: 'సాధారణంగా అవసరమైన పత్రాలు' },
     courtForumLabel: { en: 'Primary Forum', te: 'ప్రధాన కోర్టు పరిధి' },
     confidentialityBadge: { en: 'Strict Confidentiality Notice', te: 'అత్యంత గోప్యతా గమనిక' },
     generalInfoNote: {
@@ -266,7 +267,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'క్రిమినల్ లా & బెయిల్ పిటిషన్లు | అరుణ్ అల్లూరి, న్యాయవాది హైదరాబాద్',
     },
     seoDescription: {
-      en: 'Information on criminal petitions, quash petitions, anticipatory bail, POCSO matters, and PMLA proceedings before the Telangana High Court.',
+      en: 'Information on criminal petitions, quash petitions, anticipatory bail, POCSO, and PMLA matters with Arun Alluri, Advocate at High Court Telangana, Hyderabad.',
       te: 'తెలంగాణ హైకోర్టులో క్రిమినల్ పిటిషన్లు, క్వాష్ పిటిషన్లు, ముందస్తు బెయిల్, పోక్సో మరియు PMLA కేసుల గురించి సాధారణ సమాచారం.',
     },
     title: {
@@ -278,14 +279,15 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'క్రిమినల్ పిటిషన్లు, క్వాష్ పిటిషన్లు, ముందస్తు బెయిల్, పోక్సో మరియు మనీలాండరింగ్ (PMLA) కేసులు.',
     },
     plainExplanation: {
-      en: 'Criminal proceedings carry immediate personal liberty implications and strict procedural timelines. Through internship and practice under senior guidance, we have worked on drafting and assisting in High Court criminal petitions, quash petitions under Section 482 CrPC / Section 528 BNSS, anticipatory bail applications, sensitive POCSO matters, and proceedings under the Prevention of Money Laundering Act (PMLA).',
-      te: 'క్రిమినల్ కేసులు వ్యక్తిగత స్వేచ్ఛపై తక్షణ ప్రభావం చూపుతాయి మరియు కఠినమైన గడువులను కలిగి ఉంటాయి. సీనియర్ న్యాయవాది మార్గదర్శకత్వంలో హైకోర్టు క్రిమినల్ పిటిషన్లు, క్వాష్ పిటిషన్లు (Section 482 CrPC / Section 528 BNSS), ముందస్తు బెయిల్ దరఖాస్తులు, పోక్సో కేసులు మరియు PMLA సంబంధిత విచారణలలో పనిచేసిన అనుభవం ఉంది.',
+      en: 'Criminal proceedings carry immediate personal liberty implications and strict statutory timelines across Telangana and Andhra Pradesh. Through three years of internship and active practice under senior guidance, Arun Alluri, Advocate has worked on drafting pleadings, verifying charge-sheet records, and assisting in hearings before Magistrate Courts, Sessions Courts, Special Courts, and the High Court for the State of Telangana.\n\nWork in this area covers regular and anticipatory bail applications under Section 482 BNSS (formerly Section 438 CrPC), criminal petitions and FIR quash petitions under Section 528 BNSS (formerly Section 482 CrPC), criminal revisions and appeals, statutory notice compliance under Section 35 BNSS, sensitive matters under the POCSO Act, and proceedings under the Prevention of Money Laundering Act (PMLA). Each brief begins with a structured reading of the First Information Report, remand report, witness statements, and documentary timeline before filing any application.',
+      te: 'క్రిమినల్ కేసులు వ్యక్తిగత స్వేచ్ఛపై తక్షణ ప్రభావం చూపుతాయి మరియు తెలంగాణ, ఆంధ్రప్రదేశ్ న్యాయస్థానాలలో కఠినమైన కాలపరిమితులను కలిగి ఉంటాయి. సీనియర్ న్యాయవాది మార్గదర్శకత్వంలో మూడు సంవత్సరాల ఇంటర్న్‌షిప్ మరియు ప్రాక్టీస్ ద్వారా, అరుణ్ అల్లూరి మేజిస్ట్రేట్ కోర్టులు, సెషన్స్ కోర్టులు, ప్రత్యేక కోర్టులు మరియు తెలంగాణ రాష్ట్ర హైకోర్టు ముందు పిటిషన్ల తయారీ, చార్జిషీట్ రికార్డుల పరిశీలన మరియు విచారణలలో పనిచేశారు.\n\nఈ విభాగంలో BNSS సెక్షన్ 482 (పాత CrPC 438) కింద ముందస్తు బెయిల్ మరియు సాధారణ బెయిల్ దరఖాస్తులు, BNSS సెక్షన్ 528 (పాత CrPC 482) కింద ఎఫ్‌ఐఆర్ క్వాష్ పిటిషన్లు, క్రిమినల్ రివిజన్లు, సెక్షన్ 35 BNSS నోటీసు అంశాలు, పోక్సో (POCSO) కేసులు మరియు PMLA విచారణలు ఉంటాయి. ఏ దరఖాస్తు దాఖలు చేసే ముందైనా ఎఫ్‌ఐఆర్, రిమాండ్ రిపోర్టు మరియు సంబంధిత పత్రాలను క్రమపద్ధతిలో పరిశీలిస్తారు.',
     },
     subMatters: [
-      { en: 'Criminal petitions and quash petitions', te: 'క్రిమినల్ పిటిషన్లు మరియు క్వాష్ పిటిషన్లు' },
-      { en: 'Anticipatory bail applications', te: 'ముందస్తు బెయిల్ (Anticipatory Bail) దరఖాస్తులు' },
-      { en: 'POCSO matters', te: 'పోక్సో (POCSO) చట్టం సంబంధిత కేసులు' },
-      { en: 'Money laundering matters (PMLA)', te: 'మనీలాండరింగ్ నిరోధక చట్టం (PMLA) కేసులు' },
+      { en: 'Criminal petitions and FIR / charge-sheet quash petitions (Section 528 BNSS / 482 CrPC)', te: 'క్రిమినల్ పిటిషన్లు మరియు ఎఫ్‌ఐఆర్ క్వాష్ పిటిషన్లు (528 BNSS / 482 CrPC)' },
+      { en: 'Anticipatory bail and regular bail applications before Sessions & High Court', te: 'సెషన్స్ మరియు హైకోర్టులలో ముందస్తు బెయిల్ మరియు సాధారణ బెయిల్ దరఖాస్తులు' },
+      { en: 'Criminal revision petitions, criminal appeals, and stay of proceedings', te: 'క్రిమినల్ రివిజన్ పిటిషన్లు, అప్పీళ్లు మరియు విచారణ స్టే దరఖాస్తులు' },
+      { en: 'POCSO matters before designated Special Courts with statutory confidentiality', te: 'ప్రత్యేక కోర్టులలో గోప్యతా నిబంధనలతో కూడిన పోక్సో (POCSO) కేసులు' },
+      { en: 'Prevention of Money Laundering Act (PMLA) bail and attachment proceedings', te: 'మనీలాండరింగ్ నిరోధక చట్టం (PMLA) బెయిల్ మరియు అటాచ్‌మెంట్ కేసులు' },
     ],
     confidentialityNotice: {
       en: 'For POCSO and sensitive criminal matters, client identity, family details, and case records are kept strictly confidential in accordance with statutory protections.',
@@ -328,11 +330,11 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       },
     ],
     documentsToBring: [
-      { en: 'Copy of FIR, Private Complaint, or ECIR / Summons', te: 'ఎఫ్‌ఐఆర్, ప్రైవేట్ ఫిర్యాదు లేదా ECIR / సమన్ల కాపీ' },
-      { en: 'Police notice (Section 41A CrPC / Section 35 BNSS), if issued', te: 'పోలీసు నోటీసు (41A CrPC / 35 BNSS), జారీ అయినట్లయితే' },
-      { en: 'Charge sheet or Remand Case Diary, if filed', te: 'చార్జిషీట్ లేదా రిమాండ్ కేస్ డైరీ (దాఖలైతే)' },
-      { en: 'Earlier bail rejection orders from Trial or Sessions Court', te: 'దిగువ కోర్టు లేదా సెషన్స్ కోర్టు బెయిల్ తిరస్కరణ ఉత్తర్వులు' },
-      { en: 'Supporting agreements, messages, or medical/bank records relevant to the defence', te: 'వివాదానికి సంబంధించిన ఒప్పందాలు, సందేశాలు లేదా బ్యాంకు/వైద్య రికార్డులు' },
+      { en: 'Copy of FIR, Private Complaint, or ECIR / Summons issued by the court or agency', te: 'ఎఫ్‌ఐఆర్, ప్రైవేట్ ఫిర్యాదు లేదా ECIR / సమన్ల కాపీ' },
+      { en: 'Police notice (Section 41A CrPC / Section 35 BNSS), if issued by the station', te: 'పోలీసు నోటీసు (41A CrPC / 35 BNSS), జారీ అయినట్లయితే' },
+      { en: 'Charge sheet, witness statements, or Remand Case Diary, if filed', te: 'చార్జిషీట్, సాక్షుల వాంగ్మూలాలు లేదా రిమాండ్ కేస్ డైరీ (దాఖలైతే)' },
+      { en: 'Earlier bail rejection orders or docket orders from Trial or Sessions Court', te: 'దిగువ కోర్టు లేదా సెషన్స్ కోర్టు బెయిల్ తిరస్కరణ ఉత్తర్వులు' },
+      { en: 'Supporting agreements, messages, or medical and bank records relevant to the defence', te: 'వివాదానికి సంబంధించిన ఒప్పందాలు, సందేశాలు లేదా బ్యాంకు/వైద్య రికార్డులు' },
     ],
   },
   {
@@ -344,7 +346,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'రిట్ పిటిషన్లు & రిట్ అప్పీళ్లు | తెలంగాణ హైకోర్టు న్యాయవాది',
     },
     seoDescription: {
-      en: 'Overview of Article 226 writ petitions and writ appeals before the High Court for the State of Telangana.',
+      en: 'Information on Article 226 writ petitions and writ appeals before the High Court for Telangana in Hyderabad by Arun Alluri, Advocate (TS/2834/2026).',
       te: 'తెలంగాణ రాష్ట్ర హైకోర్టులో ఆర్టికల్ 226 రిట్ పిటిషన్లు మరియు రిట్ అప్పీళ్ల గురించి సమాచారం.',
     },
     title: {
@@ -356,12 +358,14 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'ప్రభుత్వ లేదా చట్టబద్ధ సంస్థల ఉత్తర్వులను సవాలు చేసే ఆర్టికల్ 226 రిట్ పిటిషన్లు మరియు రిట్ అప్పీళ్లు.',
     },
     plainExplanation: {
-      en: 'When a government department, municipal authority, revenue office, police official, or public body acts without jurisdiction, ignores principles of natural justice, or fails to perform a statutory duty, citizens may approach the High Court under Article 226 of the Constitution. We have assisted on writ petitions and division-bench writ appeals involving administrative, revenue, service, and regulatory orders.',
-      te: 'ప్రభుత్వ శాఖ, మున్సిపల్ అధికారి, రెవెన్యూ కార్యాలయం లేదా ప్రభుత్వ సంస్థ చట్ట విరుద్ధంగా వ్యవహరించినప్పుడు లేదా సహజ న్యాయ సూత్రాలను పాటించనప్పుడు భారత రాజ్యాంగంలోని ఆర్టికల్ 226 కింద హైకోర్టును ఆశ్రయించవచ్చు. రెవెన్యూ, పరిపాలనా, ఉద్యోగ మరియు నియంత్రణ ఉత్తర్వులపై రిట్ పిటిషన్లు మరియు రిట్ అప్పీళ్లలో పనిచేసిన అనుభవం ఉంది.',
+      en: 'When a government department, municipal corporation, revenue officer, police authority, or statutory body acts without jurisdiction, ignores principles of natural justice, or fails to decide a pending statutory application, affected citizens may approach the High Court under Article 226 of the Constitution of India. Chambers assist with preparing sworn writ affidavits, compiling material papers, and addressing submissions before the Single Judge and Division Bench of the High Court for the State of Telangana.\n\nCommon areas include challenges to demolition or eviction notices without prior show-cause hearing, revenue mutation or Dharani / land record grievances, police inaction or interference in purely civil disputes, municipal and licensing permissions, public employment and service matters, and intra-court Writ Appeals under Clause 15 of the Letters Patent. Care is taken to verify prior written representations, statutory appeal remedies, and limitation before filing.',
+      te: 'ప్రభుత్వ శాఖ, మున్సిపల్ కార్పొరేషన్, రెవెన్యూ అధికారి, పోలీసు అధికారి లేదా చట్టబద్ధ సంస్థ అధికారం లేకుండా వ్యవహరించినప్పుడు, సహజ న్యాయ సూత్రాలను ఉల్లంఘించినప్పుడు లేదా పెండింగ్ దరఖాస్తుపై స్పందించనప్పుడు పౌరులు భారత రాజ్యాంగంలోని ఆర్టికల్ 226 కింద హైకోర్టును ఆశ్రయించవచ్చు. తెలంగాణ రాష్ట్ర హైకోర్టులో సింగిల్ జడ్జి మరియు డివిజన్ బెంచ్ ముందు రిట్ అఫిడవిట్లు మరియు మెటీరియల్ పేపర్ల తయారీలో ఛాంబర్ సహాయం అందిస్తుంది.\n\nషో-కాజ్ నోటీసు లేకుండా కూల్చివేత నోటీసులు, రెవెన్యూ రికార్డుల అభ్యంతరాలు, సివిల్ వివాదాలలో పోలీసు జోక్యం, మున్సిపల్ అనుమతులు, ఉద్యోగ సర్వీస్ అంశాలు మరియు లెటర్స్ పేటెంట్ క్లాజ్ 15 కింద రిట్ అప్పీళ్లు ఇందులో ఉంటాయి. దరఖాస్తుకు ముందు మునుపటి వినతిపత్రాలు మరియు ప్రత్యామ్నాయ అప్పీల్ మార్గాలను సరిచూస్తారు.',
     },
     subMatters: [
       { en: 'Writ petitions (Mandamus, Certiorari, Habeas Corpus, Prohibition, Quo Warranto)', te: 'రిట్ పిటిషన్లు (మాండమస్, సెర్టియోరరి, హెబియస్ కార్పస్ మొదలైనవి)' },
-      { en: 'Writ appeals before the Division Bench', te: 'డివిజన్ బెంచ్ ముందు రిట్ అప్పీళ్లు' },
+      { en: 'Intra-court Writ Appeals before the Division Bench (Clause 15 Letters Patent)', te: 'డివిజన్ బెంచ్ ముందు రిట్ అప్పీళ్లు (క్లాజ్ 15 లెటర్స్ పేటెంట్)' },
+      { en: 'Revenue, municipal, licensing, and statutory inaction challenges under Article 226', te: 'రెవెన్యూ, మున్సిపల్, లైసెన్సింగ్ మరియు చట్టబద్ధ అధికారుల నిర్లక్ష్యంపై రిట్లు' },
+      { en: 'Contempt cases arising from non-compliance with High Court writ directions', te: 'హైకోర్టు రిట్ ఆదేశాలు అమలు చేయని పక్షంలో కంటెంప్ట్ పిటిషన్లు' },
     ],
     courtForum: {
       en: 'High Court for the State of Telangana (Single Judge & Division Bench)',
@@ -388,12 +392,22 @@ export const PRACTICE_AREAS: PracticeArea[] = [
           te: 'రిట్ పిటిషన్‌పై సింగిల్ జడ్జి ఇచ్చిన ఉత్తర్వుతో సంతృప్తి చెందని పక్షం, నిర్ణీత గడువులోగా హైకోర్టు డివిజన్ బెంచ్ (ఇద్దరు న్యాయమూర్తుల ధర్మాసనం) ముందు రిట్ అప్పీల్ దాఖలు చేయవచ్చు.',
         },
       },
+      {
+        question: {
+          en: 'Why are prior written representations important before filing a Mandamus?',
+          te: 'మాండమస్ రిట్ దాఖలుకు ముందు రాతపూర్వక వినతిపత్రం ఎందుకు అవసరం?',
+        },
+        answer: {
+          en: 'Courts normally look for proof that the petitioner first demanded performance from the competent authority in writing and allowed reasonable time before seeking a Writ of Mandamus.',
+          te: 'హైకోర్టులో మాండమస్ ఆదేశాలు కోరే ముందు, సంబంధిత అధికారికి లిఖితపూర్వకంగా దరఖాస్తు ఇచ్చి తగిన సమయం ఇచ్చిన ఆధారాలను కోర్టు పరిశీలిస్తుంది.',
+        },
+      },
     ],
     documentsToBring: [
-      { en: 'Impugned order, notice, memo, or proceeding challenged', te: 'సవాలు చేయదలిచిన ప్రభుత్వ ఉత్తర్వు, నోటీసు లేదా మెమో' },
-      { en: 'Copies of representations submitted to authorities with acknowledgement', te: 'అధికారులకు సమర్పించిన వినతిపత్రాలు మరియు రశీదులు' },
-      { en: 'Title deeds, patta passbooks, or service records (as applicable)', te: 'ఆస్తి పత్రాలు, పట్టాదార్ పాస్‌బుక్ లేదా సర్వీస్ రికార్డులు' },
-      { en: 'Chronological list of dates and events', te: 'తేదీల వారీగా సంఘటనల క్రమ పట్టిక' },
+      { en: 'Impugned order, show-cause notice, memo, or proceeding challenged', te: 'సవాలు చేయదలిచిన ప్రభుత్వ ఉత్తర్వు, షో-కాజ్ నోటీసు లేదా మెమో' },
+      { en: 'Copies of written representations submitted to authorities with acknowledgement or postal receipt', te: 'అధికారులకు సమర్పించిన వినతిపత్రాలు మరియు రశీదులు / పోస్టల్ రశీదు' },
+      { en: 'Title deeds, patta passbooks, building permissions, or service records (as applicable)', te: 'ఆస్తి పత్రాలు, పట్టాదార్ పాస్‌బుక్, భవన అనుమతులు లేదా సర్వీస్ రికార్డులు' },
+      { en: 'Chronological list of dates, earlier court orders, and statutory notices', te: 'తేదీల వారీగా సంఘటనల క్రమ పట్టిక మరియు మునుపటి కోర్టు ఉత్తర్వులు' },
     ],
   },
   {
@@ -405,7 +419,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'సివిల్ దావాలు, అప్పీళ్లు & భూసేకరణ | అరుణ్ అల్లూరి, న్యాయవాది',
     },
     seoDescription: {
-      en: 'Civil disputes, civil suits, first appeals, review petitions, execution petitions, original petitions, and land acquisition matters across Telangana & AP.',
+      en: 'Information on civil suits, first appeals, review petitions, execution petitions, and land acquisition with Arun Alluri, Advocate in Hyderabad courts.',
       te: 'తెలంగాణ మరియు ఆంధ్రప్రదేశ్‌లలో సివిల్ వివాదాలు, ఫస్ట్ అప్పీళ్లు, రివ్యూ పిటిషన్లు, ఎగ్జిక్యూషన్ పిటిషన్లు మరియు భూసేకరణ కేసులు.',
     },
     title: {
@@ -417,16 +431,15 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'సివిల్ దావాలు, ఫస్ట్ అప్పీళ్లు, రివ్యూ పిటిషన్లు, ఎగ్జిక్యూషన్ పిటిషన్లు, ఒరిజినల్ పిటిషన్లు మరియు భూసేకరణ కేసులు.',
     },
     plainExplanation: {
-      en: 'Civil litigation involves property rights, injunctions, specific performance, recovery of money, partition, and statutory compensation. Our experience spans trial-stage pleadings as well as appellate and execution proceedings in District Courts and the High Court, including land acquisition compensation enhancement and reference matters.',
-      te: 'ఆస్తి హక్కులు, ఇంజంక్షన్ ఆర్డర్లు, ఒప్పంద అమలు (Specific Performance), డబ్బు వసూలు, వాటాల పంపిణీ మరియు భూసేకరణ నష్టపరిహారం వంటి అంశాలు సివిల్ విభాగంలో ఉంటాయి. జిల్లా కోర్టులు మరియు హైకోర్టులలో సివిల్ దావాలు, అప్పీళ్లు మరియు అమలు పిటిషన్లలో పనిచేసిన అనుభవం ఉంది.',
+      en: 'Civil litigation addresses immovable property rights, title declarations, perpetual and temporary injunctions, specific performance of agreements of sale, partition suits among co-owners, money recovery, and statutory land compensation across Telangana and Andhra Pradesh. Experience gained under senior guidance covers trial-stage drafting in City Civil and District Courts alongside appellate and revisional work in the High Court.\n\nParticular care is given to verifying chain of title documents, registration entries, limitation under the Limitation Act, pecuniary jurisdiction, and interlocutory preservation orders before instituting a suit or defending one. Chambers also work on First Appeals (A.S.), Civil Revision Petitions (C.R.P.), Review Petitions, Original Petitions, Execution Petitions (E.P.) to enforce court decrees, and land acquisition compensation reference and enhancement proceedings.',
+      te: 'సివిల్ వ్యాజ్యాలు స్థిరాస్తి హక్కులు, టైటిల్ డిక్లరేషన్, తాత్కాలిక మరియు శాశ్వత నిషేధాజ్ఞలు (ఇంజంక్షన్స్), విక్రయ ఒప్పందాల అమలు (Specific Performance), ఉమ్మడి ఆస్తి వాటాల పంపిణీ, డబ్బు వసూలు మరియు భూసేకరణ నష్టపరిహార అంశాలను కవర్ చేస్తాయి. సీనియర్ మార్గదర్శకత్వంలో పొందిన అనుభవంతో సిటీ సివిల్ కోర్టులు, జిల్లా కోర్టులు మరియు హైకోర్టులో డ్రాఫ్టింగ్ మరియు వాదనలలో సహాయం అందిస్తారు.\n\nదావా దాఖలు లేదా కౌంటర్‌కు ముందు లింక్ డాక్యుమెంట్లు, ఈసీ, కాలపరిమితి (Limitation Act) మరియు కోర్టు పరిధిని జాగ్రత్తగా పరిశీలిస్తారు. ఫస్ట్ అప్పీళ్లు (A.S.), సివిల్ రివిజన్ పిటిషన్లు (C.R.P.), రివ్యూ పిటిషన్లు, ఎగ్జిక్యూషన్ పిటిషన్లు (E.P.) మరియు భూసేకరణ పరిహార పెంపు పిటిషన్లు ఈ విభాగంలో భాగంగా ఉంటాయి.',
     },
     subMatters: [
-      { en: 'Civil disputes and civil suits', te: 'సివిల్ వివాదాలు మరియు సివిల్ దావాలు' },
-      { en: 'First appeals', te: 'ఫస్ట్ అప్పీళ్లు (First Appeals)' },
-      { en: 'Review petitions', te: 'రివ్యూ పిటిషన్లు (Review Petitions)' },
-      { en: 'Execution petitions and appeals', te: 'ఎగ్జిక్యూషన్ పిటిషన్లు మరియు అప్పీళ్లు' },
-      { en: 'Original petitions', te: 'ఒరిజినల్ పిటిషన్లు (Original Petitions)' },
-      { en: 'Land acquisition matters', te: 'భూసేకరణ (Land Acquisition) కేసులు' },
+      { en: 'Civil disputes and original civil suits (declaration, injunction, partition, recovery)', te: 'సివిల్ వివాదాలు మరియు అసలు దావాలు (డిక్లరేషన్, ఇంజంక్షన్, పంపిణీ, వసూలు)' },
+      { en: 'First appeals (A.S.) and Civil Miscellaneous Appeals (C.M.A.)', te: 'ఫస్ట్ అప్పీళ్లు (A.S.) మరియు సివిల్ మిసెలేనియస్ అప్పీళ్లు (C.M.A.)' },
+      { en: 'Review petitions and Civil Revision Petitions (Article 227 / Sec. 115 CPC)', te: 'రివ్యూ పిటిషన్లు మరియు సివిల్ రివిజన్ పిటిషన్లు (Art. 227 / Sec. 115 CPC)' },
+      { en: 'Execution petitions (E.P.) and decree enforcement appeals', te: 'ఎగ్జిక్యూషన్ పిటిషన్లు (E.P.) మరియు డిక్రీ అమలు అప్పీళ్లు' },
+      { en: 'Original petitions and land acquisition compensation reference matters', te: 'ఒరిజినల్ పిటిషన్లు మరియు భూసేకరణ నష్టపరిహార కేసులు' },
     ],
     courtForum: {
       en: 'City Civil Courts, District Courts & High Court for the State of Telangana / AP',
@@ -453,12 +466,22 @@ export const PRACTICE_AREAS: PracticeArea[] = [
           te: 'సివిల్ కోర్టు డిక్రీ ఇచ్చిన తర్వాత అవతలి పక్షం స్వచ్ఛందంగా అమలు చేయకపోతే, ఆస్తి స్వాధీనం లేదా డబ్బు వసూలు కోసం కోర్టు ద్వారా అమలు చేయడానికి ఎగ్జిక్యూషన్ పిటిషన్ దాఖలు చేస్తారు.',
         },
       },
+      {
+        question: {
+          en: 'How are land acquisition compensation enhancement claims initiated?',
+          te: 'భూసేకరణ పరిహార పెంపు పిటిషన్లు ఎలా ప్రారంభమవుతాయి?',
+        },
+        answer: {
+          en: 'Where a landowner accepts an award under protest and seeks higher market value compensation, a written reference application must be submitted within statutory time limits before the Land Acquisition Collector or designated Authority.',
+          te: 'భూ యజమాని అభ్యంతరంతో అవార్డును స్వీకరించి అధిక మార్కెట్ విలువను కోరితే, నిర్ణీత గడువులోపు సంబంధిత అధికారికి రాతపూర్వక రెఫరెన్స్ దరఖాస్తు ఇవ్వాలి.',
+        },
+      },
     ],
     documentsToBring: [
-      { en: 'Registered sale deeds, link documents, and encumbrance certificates (EC)', te: 'రిజిస్టర్డ్ సేల్ డీడ్లు, లింక్ డాక్యుమెంట్లు మరియు ఈసీ (EC)' },
-      { en: 'Plaint, Written Statement, Judgment, and Decree (for appeals/execution)', te: 'ప్లెయింట్, రిటన్ స్టేట్‌మెంట్, తీర్పు మరియు డిక్రీ సర్టిఫైడ్ కాపీలు' },
-      { en: 'Land acquisition award notice (Section 18 / Section 64 reference records)', te: 'భూసేకరణ అవార్డు నోటీసు మరియు సంబంధిత రెఫరెన్స్ పత్రాలు' },
-      { en: 'Agreements, receipts, legal notices exchanged, and tax/utility receipts', te: 'ఒప్పంద పత్రాలు, రశీదులు, పంపిన లీగల్ నోటీసులు' },
+      { en: 'Registered sale deeds, link documents, patta passbooks, and encumbrance certificates (EC)', te: 'రిజిస్టర్డ్ సేల్ డీడ్లు, లింక్ డాక్యుమెంట్లు మరియు ఈసీ (EC)' },
+      { en: 'Plaint, Written Statement, Issues, Judgment, and Decree (for appeals or execution)', te: 'ప్లెయింట్, రిటన్ స్టేట్‌మెంట్, తీర్పు మరియు డిక్రీ సర్టిఫైడ్ కాపీలు' },
+      { en: 'Land acquisition award notice and Section 18 / Section 64 reference records', te: 'భూసేకరణ అవార్డు నోటీసు మరియు సంబంధిత రెఫరెన్స్ పత్రాలు' },
+      { en: 'Sale agreements, payment receipts, legal notices exchanged, and municipal tax receipts', te: 'ఒప్పంద పత్రాలు, చెల్లింపు రశీదులు, లీగల్ నోటీసులు మరియు పన్ను రశీదులు' },
     ],
   },
   {
@@ -470,7 +493,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'కుటుంబ న్యాయశాస్త్రం & విడాకుల కేసులు | అరుణ్ అల్లూరి, న్యాయవాది',
     },
     seoDescription: {
-      en: 'Guidance and representation in mutual consent divorce, contested divorce, maintenance, custody, and Family Court matters in Hyderabad.',
+      en: 'General information on mutual consent divorce, contested petitions, maintenance, and child custody with Arun Alluri, Advocate at Family Courts, Hyderabad.',
       te: 'హైదరాబాద్ కుటుంబ న్యాయస్థానాలలో పరస్పర అంగీకార విడాకులు, వివాదాస్పద విడాకులు, మెయింటెనెన్స్ మరియు కస్టడీ కేసుల సమాచారం.',
     },
     title: {
@@ -482,12 +505,14 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'విడాకుల కేసులు, పరస్పర అంగీకార విడాకులు, భరణం మరియు కుటుంబ న్యాయస్థాన అంశాలు.',
     },
     plainExplanation: {
-      en: 'Family disputes require calm, respectful handling and privacy. We have worked on matters before Family Courts and the High Court involving mutual consent divorce, contested matrimonial petitions, restitution of conjugal rights, maintenance, and child custody arrangements.',
-      te: 'కుటుంబ వివాదాలను ప్రశాంతంగా, గౌరవప్రదంగా మరియు గోప్యంగా నిర్వహించాల్సి ఉంటుంది. ఫ్యామిలీ కోర్టులు మరియు హైకోర్టులలో పరస్పర అంగీకార విడాకులు, వివాదాస్పద విడాకుల పిటిషన్లు, భరణం (Maintenance) మరియు పిల్లల కస్టడీ అంశాలలో పనిచేసిన అనుభవం ఉంది.',
+      en: 'Matrimonial and family disputes affect households deeply and require calm, dignified preparation along with strict personal privacy. Practice in this branch covers Family Courts across Hyderabad, District Courts in Telangana and Andhra Pradesh, and appellate proceedings before the High Court in relation to personal and statutory family laws.\n\nMatters handled under senior guidance include joint petitions for divorce by mutual consent, contested divorce petitions, restitution of conjugal rights, interim and permanent maintenance claims under applicable personal laws or Section 144 BNSS, child custody and visitation arrangements, and transfer petitions between courts. Every matter is evaluated with careful attention to statutory waiting periods, settlement feasibility, and complete confidentiality of family records.',
+      te: 'కుటుంబ మరియు వైవాహిక వివాదాలు కుటుంబాలపై లోతైన ప్రభావం చూపుతాయి; అందువల్ల ప్రశాంతమైన, గౌరవప్రదమైన మరియు గోప్యమైన నిర్వహణ అవసరం. హైదరాబాద్‌లోని ఫ్యామిలీ కోర్టులు, తెలంగాణ మరియు ఆంధ్రప్రదేశ్ జిల్లా కోర్టులు మరియు హైకోర్టులో కుటుంబ న్యాయ అంశాలపై ఈ విభాగంలో పనిచేస్తారు.\n\nపరస్పర అంగీకార విడాకుల ఉమ్మడి పిటిషన్లు, వివాదాస్పద విడాకులు, వైవాహిక హక్కుల పునరుద్ధరణ, సెక్షన్ 144 BNSS లేదా వ్యక్తిగత చట్టాల కింద భరణం (Maintenance), పిల్లల కస్టడీ మరియు సందర్శన హక్కులు మరియు కేసు బదిలీ పిటిషన్లు ఇందులో ఉంటాయి. ప్రతి కేసులో చట్టపరమైన కాలపరిమితులు, రాజీ అవకాశాలు మరియు కుటుంబ వివరాల గోప్యతకు ప్రాధాన్యత ఇస్తారు.',
     },
     subMatters: [
-      { en: 'Divorce cases (Mutual Consent & Contested)', te: 'విడాకుల కేసులు (పరస్పర అంగీకారం & వివాదాస్పద)' },
-      { en: 'Family court matters (Maintenance, Custody & Restitution)', te: 'కుటుంబ న్యాయస్థాన కేసులు (భరణం, కస్టడీ & వైవాహిక హక్కులు)' },
+      { en: 'Mutual consent divorce petitions (first motion, second motion & waiver applications)', te: 'పరస్పర అంగీకార విడాకుల పిటిషన్లు (మొదటి & రెండవ మోషన్)' },
+      { en: 'Contested divorce, judicial separation, and restitution of conjugal rights', te: 'వివాదాస్పద విడాకులు మరియు వైవాహిక హక్కుల పునరుద్ధరణ పిటిషన్లు' },
+      { en: 'Maintenance and alimony claims before Family Courts & Magistrate Courts', te: 'ఫ్యామిలీ కోర్టులు & మేజిస్ట్రేట్ కోర్టులలో భరణం మరియు అలిమొనీ కేసులు' },
+      { en: 'Child custody, guardianship, and visitation scheduling matters', te: 'పిల్లల కస్టడీ, గార్డియన్‌షిప్ మరియు సందర్శన హక్కుల పిటిషన్లు' },
     ],
     confidentialityNotice: {
       en: 'Client identity, personal correspondence, and family records are kept strictly confidential at every stage of consultation and court proceedings.',
@@ -518,12 +543,22 @@ export const PRACTICE_AREAS: PracticeArea[] = [
           te: 'అవును. విచారణకు ముందు సామరస్యపూర్వక పరిష్కారం లేదా అంగీకార షరతుల కోసం ఫ్యామిలీ కోర్టులు సాధారణంగా కౌన్సెలింగ్ లేదా మీడియేషన్‌కు పంపిస్తాయి.',
         },
       },
+      {
+        question: {
+          en: 'Can child custody and visitation arrangements be modified later?',
+          te: 'పిల్లల కస్టడీ లేదా సందర్శన ఉత్తర్వులను తర్వాత మార్చవచ్చా?',
+        },
+        answer: {
+          en: 'Custody and visitation orders are guided by the welfare of the child and may be reconsidered by the Family Court if material circumstances change.',
+          te: 'పిల్లల సంక్షేమం ఆధారంగా కస్టడీ ఉత్తర్వులు ఉంటాయి; పరిస్థితులలో ముఖ్యమైన మార్పులు వస్తే కోర్టు ద్వారా పునఃపరిశీలన కోరవచ్చు.',
+        },
+      },
     ],
     documentsToBring: [
-      { en: 'Marriage certificate and wedding photographs / invitation card', te: 'వివాహ ధృవీకరణ పత్రం మరియు వివాహ ఫోటోలు / శుభలేఖ' },
-      { en: 'Address and identity proof of spouse(s)', te: 'భార్యాభర్తల చిరునామా మరియు గుర్తింపు పత్రాలు' },
-      { en: 'Proof of separation duration or prior legal notices', te: 'వేరుగా ఉంటున్న కాలానికి ఆధారాలు లేదా మునుపటి నోటీసులు' },
-      { en: 'Income details / bank statements (relevant where maintenance is involved)', te: 'ఆదాయ వివరాలు / బ్యాంకు స్టేట్‌మెంట్లు (భరణం అంశాలలో)' },
+      { en: 'Marriage certificate, wedding photographs, and marriage invitation card', te: 'వివాహ ధృవీకరణ పత్రం, వివాహ ఫోటోలు మరియు శుభలేఖ' },
+      { en: 'Address proof, Aadhaar/identity records, and current residence details of spouses', te: 'భార్యాభర్తల చిరునామా మరియు గుర్తింపు పత్రాలు' },
+      { en: 'Proof of separate living period, prior notices, or prior mediation agreements', te: 'వేరుగా ఉంటున్న కాలానికి ఆధారాలు, నోటీసులు లేదా మునుపటి ఒప్పందాలు' },
+      { en: 'Income statements, bank statements, and child school records (where relevant)', te: 'ఆదాయ వివరాలు, బ్యాంకు స్టేట్‌మెంట్లు మరియు పిల్లల విద్యా వివరాలు' },
     ],
   },
   {
@@ -535,7 +570,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'మోటార్ యాక్సిడెంట్ క్లెయిమ్స్ & MV చట్టం | అరుణ్ అల్లూరి, న్యాయవాది',
     },
     seoDescription: {
-      en: 'Information on Motor Accident Claims Tribunal (MACT) petitions, compensation appeals, and Motor Vehicles Act matters in Telangana & AP.',
+      en: 'Information on Motor Accident Claims Tribunal (MACT) petitions and High Court MACMA compensation appeals with Arun Alluri, Advocate in Hyderabad.',
       te: 'తెలంగాణ మరియు ఆంధ్రప్రదేశ్‌లలో మోటార్ యాక్సిడెంట్ క్లెయిమ్స్ ట్రిబ్యునల్ (MACT) పిటిషన్లు మరియు MV చట్టం అప్పీళ్ల గురించి సమాచారం.',
     },
     title: {
@@ -547,12 +582,13 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'మోటార్ యాక్సిడెంట్ నష్టపరిహార క్లెయిమ్స్ (MACT), బీమా సంస్థల వివాదాలు మరియు హైకోర్టు అప్పీళ్లు.',
     },
     plainExplanation: {
-      en: 'Road accidents often leave injured persons and families dealing with medical costs, loss of earnings, and complex insurer objections. We have assisted on Motor Vehicle Original Petitions (MVOP) before Tribunals and Motor Accident Civil Miscellaneous Appeals (MACMA) before the High Court under the Motor Vehicles Act.',
-      te: 'రోడ్డు ప్రమాదాలు జరిగినప్పుడు బాధితులు మరియు కుటుంబాలు వైద్య ఖర్చులు, ఆదాయ నష్టం మరియు బీమా సంస్థల అభ్యంతరాలను ఎదుర్కోవాల్సి వస్తుంది. మోటార్ వాహనాల చట్టం కింద ట్రిబ్యునల్స్‌లో MVOP పిటిషన్లు మరియు హైకోర్టులో MACMA అప్పీళ్లలో పనిచేసిన అనుభవం ఉంది.',
+      en: 'Road accidents often leave injured claimants and bereaved families managing hospital bills, loss of livelihood, long-term disability assessment, and technical defences raised by insurers under the Motor Vehicles Act. Practice in this area—developed through internship and work under senior guidance—covers Motor Vehicle Original Petitions (MVOP) before Motor Accident Claims Tribunals (MACT) as well as Motor Accident Civil Miscellaneous Appeals (MACMA) before the High Court for the State of Telangana.\n\nPreparation focuses on aligning the criminal investigation record (FIR, charge sheet, scene panchanama, and Motor Vehicle Inspector report) with verified medical treatment summaries, disability certificates, salary or occupation records, multiplier computation, and vehicle insurance particulars. Where Tribunal awards require enhancement or raise contributory negligence, policy breach, or pay-and-recover questions, appellate pleadings are prepared for review under Section 173 of the Motor Vehicles Act.',
+      te: 'రోడ్డు ప్రమాదాలు జరిగినప్పుడు గాయపడినవారు మరియు బాధిత కుటుంబాలు ఆసుపత్రి ఖర్చులు, ఆదాయ నష్టం, శాశ్వత వైకల్యం మరియు బీమా సంస్థల అభ్యంతరాలను ఎదుర్కోవాల్సి ఉంటుంది. సీనియర్ న్యాయవాది మార్గదర్శకత్వంలో పొందిన అనుభవంతో మోటార్ వాహనాల చట్టం కింద ట్రిబ్యునల్స్‌లో MVOP పిటిషన్లు మరియు తెలంగాణ రాష్ట్ర హైకోర్టులో MACMA అప్పీళ్లపై ఈ విభాగంలో పనిచేస్తారు.\n\nదర్యాప్తు పత్రాలు (ఎఫ్‌ఐఆర్, చార్జిషీట్, పంచనామా, MVI నివేదిక) మరియు ఆసుపత్రి బిల్లులు, వైకల్య ధృవీకరణ పత్రం, ఆదాయ ఆధారాలు మరియు బీమా పాలసీ వివరాలను సమగ్రంగా జతపరచడంపై దృష్టి పెడతారు. ట్రిబ్యునల్ అవార్డుల పెంపు లేదా బాధ్యత అప్పీళ్ల కోసం మోటార్ వాహనాల చట్టం సెక్షన్ 173 కింద హైకోర్టులో MACMA అప్పీళ్లను సిద్ధం చేస్తారు.',
     },
     subMatters: [
-      { en: 'Motor accident claims (injury and fatal claims before MACT)', te: 'మోటార్ యాక్సిడెంట్ నష్టపరిహార క్లెయిమ్స్ (గాయాలు మరియు మరణ క్లెయిమ్స్)' },
-      { en: 'Matters and appeals under the Motor Vehicles Act (MACMA)', te: 'మోటార్ వాహనాల చట్టం కింద హైకోర్టు అప్పీళ్లు (MACMA)' },
+      { en: 'Injury and fatal motor accident compensation claims (MVOP) before MACT Tribunals', te: 'MACT ట్రిబ్యునల్స్‌లో గాయాలు మరియు మరణ నష్టపరిహార క్లెయిమ్స్ (MVOP)' },
+      { en: 'High Court compensation enhancement and insurer appeals (MACMA under Sec. 173 MV Act)', te: 'మోటార్ వాహనాల చట్టం సెక్షన్ 173 కింద హైకోర్టు MACMA అప్పీళ్లు' },
+      { en: 'Insurance policy coverage, driving licence, and pay-and-recover liability issues', te: 'బీమా పాలసీ, డ్రైవింగ్ లైసెన్స్ మరియు బాధ్యత నిర్ధారణ వివాదాలు' },
     ],
     courtForum: {
       en: 'Motor Accident Claims Tribunals (MACT) & High Court (MACMA)',
@@ -579,12 +615,22 @@ export const PRACTICE_AREAS: PracticeArea[] = [
           te: 'అవును. నష్టపరిహారాన్ని పెంచాలని కోరుతూ బాధితులు లేదా బాధ్యతను సవాలు చేస్తూ బీమా సంస్థలు మోటార్ వాహనాల చట్టం సెక్షన్ 173 కింద హైకోర్టులో MACMA అప్పీల్ దాఖలు చేయవచ్చు.',
         },
       },
+      {
+        question: {
+          en: 'How is disability assessed in personal injury claims?',
+          te: 'వ్యక్తిగత గాయాల క్లెయిమ్స్‌లో వైకల్యాన్ని ఎలా లెక్కిస్తారు?',
+        },
+        answer: {
+          en: 'Tribunals examine medical evidence from treating orthopaedic or neurological doctors alongside Medical Board disability certificates to distinguish physical disability from functional loss of earning capacity.',
+          te: 'చికిత్స అందించిన వైద్యుల సాక్ష్యం మరియు మెడికల్ బోర్డు వైకల్య ధృవీకరణ పత్రం ఆధారంగా శారీరక వైకల్యం మరియు సంపాదన సామర్థ్య నష్టాన్ని ట్రిబ్యునల్ అంచనా వేస్తుంది.',
+        },
+      },
     ],
     documentsToBring: [
-      { en: 'FIR, Charge Sheet, and Motor Vehicle Inspector (MVI) report', te: 'ఎఫ్‌ఐఆర్, చార్జిషీట్ మరియు MVI నివేదిక' },
-      { en: 'Insurance policy copy, RC, and driving licence details (if available)', te: 'బీమా పాలసీ కాపీ, RC మరియు డ్రైవింగ్ లైసెన్స్ వివరాలు' },
-      { en: 'Hospital records, bills, prescriptions, and disability certificate', te: 'ఆసుపత్రి రికార్డులు, బిల్లులు మరియు వైకల్య ధృవీకరణ పత్రం' },
-      { en: 'Salary slips, IT returns, or occupation proof and family legal heir/Aadhaar records', te: 'జీతం/ఆదాయ ఆధారాలు మరియు కుటుంబ ఆధార్/వారసత్వ వివరాలు' },
+      { en: 'FIR, Charge Sheet, Scene Panchanama, and Motor Vehicle Inspector (MVI) report', te: 'ఎఫ్‌ఐఆర్, చార్జిషీట్, పంచనామా మరియు MVI నివేదిక' },
+      { en: 'Vehicle insurance policy copy, registration certificate (RC), and driving licence details', te: 'బీమా పాలసీ కాపీ, RC మరియు డ్రైవింగ్ లైసెన్స్ వివరాలు' },
+      { en: 'Hospital discharge summaries, bills, prescriptions, and Medical Board disability certificate', te: 'ఆసుపత్రి రికార్డులు, బిల్లులు మరియు వైకల్య ధృవీకరణ పత్రం' },
+      { en: 'Salary slips, IT returns, or occupation proof and family legal heir / Aadhaar records', te: 'జీతం/ఆదాయ ఆధారాలు మరియు కుటుంబ ఆధార్/వారసత్వ వివరాలు' },
     ],
   },
   {
@@ -596,7 +642,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'వాణిజ్య అప్పీళ్లు, ఆర్బిట్రేషన్ & కంపెనీ లా | అరుణ్ అల్లూరి',
     },
     seoDescription: {
-      en: 'Commercial court appeals, arbitration settlements and Section 34/37 appeals, and company law appeals in Hyderabad.',
+      en: 'General information on commercial court appeals, Section 34 arbitration challenges, and company law appeals with Arun Alluri, Advocate in Hyderabad.',
       te: 'హైదరాబాద్‌లో వాణిజ్య కోర్టు అప్పీళ్లు, ఆర్బిట్రేషన్ సెటిల్‌మెంట్లు మరియు కంపెనీ లా అప్పీళ్ల గురించి సమాచారం.',
     },
     title: {
@@ -608,13 +654,13 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'వాణిజ్య కోర్టు అప్పీళ్లు, ఆర్బిట్రేషన్ ఒప్పందాలు/అప్పీళ్లు మరియు కంపెనీ లా అప్పీళ్లు.',
     },
     plainExplanation: {
-      en: 'Commercial disputes demand attention to contract wording, invoices, timelines, and statutory remedies under the Commercial Courts Act and the Arbitration and Conciliation Act. We have worked on commercial appeals, arbitration settlement agreements, applications/appeals concerning arbitral awards, and company law appellate matters.',
-      te: 'వాణిజ్య వివాదాలలో ఒప్పంద నిబంధనలు, ఇన్‌వాయిస్‌లు మరియు కమర్షియల్ కోర్టులు, ఆర్బిట్రేషన్ చట్టాల ప్రకారం చర్యలు ముఖ్యం. వాణిజ్య అప్పీళ్లు, ఆర్బిట్రేషన్ పరిష్కారాలు మరియు అప్పీళ్లు, అలాగే కంపెనీ లా అప్పీళ్లలో పనిచేసిన అనుభవం ఉంది.',
+      en: 'Commercial and corporate disputes turn on precise contract clauses, documented correspondence, ledger reconciliations, and strict statutory timelines under the Commercial Courts Act, 2015 and the Arbitration and Conciliation Act, 1996. Chambers assist businesses, partnerships, contractors, and corporate directors in Hyderabad and across Telangana and Andhra Pradesh with commercial pleadings, High Court commercial appeals, arbitral proceedings, and corporate appellate records.\n\nMatters worked on under senior supervision include commercial recovery and breach of contract suits, Section 9 interim protection applications before courts, Section 11 appointment petitions, structured settlement agreements in arbitration, Section 34 applications to set aside arbitral awards within the strict three-month statutory period, Section 37 statutory appeals, pre-institution mediation compliance under Section 12A, execution of arbitral awards, and company law appellate proceedings before NCLT, NCLAT, and the High Court.',
+      te: 'వాణిజ్య మరియు కార్పొరేట్ వివాదాలు ఒప్పంద నిబంధనలు, అధికారిక ఉత్తరప్రత్యుత్తరాలు, ఖాతాల వివరాలు మరియు కమర్షియల్ కోర్ట్స్ చట్టం (2015), ఆర్బిట్రేషన్ చట్టం (1996) లోని కఠినమైన కాలపరిమితులపై ఆధారపడి ఉంటాయి. హైదరాబాద్ మరియు తెలంగాణ, ఆంధ్రప్రదేశ్‌లలో వ్యాపార సంస్థలు, భాగస్వామ్యాలు మరియు డైరెక్టర్లకు వాణిజ్య పిటిషన్లు, హైకోర్టు కమర్షియల్ అప్పీళ్లు మరియు కార్పొరేట్ రికార్డులలో ఛాంబర్ సహాయం అందిస్తుంది.\n\nసీనియర్ న్యాయవాది పర్యవేక్షణలో సెక్షన్ 9 తాత్కాలిక రక్షణ దరఖాస్తులు, సెక్షన్ 11 మధ్యవర్తి నియామక పిటిషన్లు, ఆర్బిట్రేషన్ పరిష్కార ఒప్పందాలు, సెక్షన్ 34 అవార్డు సవాలు పిటిషన్లు, సెక్షన్ 37 అప్పీళ్లు, సెక్షన్ 12A మీడియేషన్, అవార్డు అమలు మరియు NCLT/NCLAT/హైకోర్టు కంపెనీ లా అప్పీళ్లు ఈ విభాగంలో భాగంగా ఉంటాయి.',
     },
     subMatters: [
-      { en: 'Commercial appeals (under the Commercial Courts Act)', te: 'వాణిజ్య అప్పీళ్లు (కమర్షియల్ కోర్ట్స్ చట్టం కింద)' },
-      { en: 'Arbitration (settlements, Section 9/11/34/37 proceedings and appeals)', te: 'ఆర్బిట్రేషన్ (సెటిల్‌మెంట్లు, సెక్షన్ 9/11/34/37 మరియు అప్పీళ్లు)' },
-      { en: 'Company law appeals', te: 'కంపెనీ లా అప్పీళ్లు' },
+      { en: 'Commercial Court suits and High Court Commercial Appeals under Commercial Courts Act', te: 'కమర్షియల్ కోర్ట్స్ చట్టం కింద వాణిజ్య దావాలు మరియు హైకోర్టు కమర్షియల్ అప్పీళ్లు' },
+      { en: 'Arbitration interim measures, appointment, settlements, and Section 34 / 37 appeals', te: 'ఆర్బిట్రేషన్ తాత్కాలిక ఆదేశాలు, సెటిల్‌మెంట్లు మరియు సెక్షన్ 34 / 37 అప్పీళ్లు' },
+      { en: 'Company law petitions and appellate proceedings before NCLT / NCLAT and High Court', te: 'NCLT / NCLAT మరియు హైకోర్టు ముందు కంపెనీ లా పిటిషన్లు మరియు అప్పీళ్లు' },
     ],
     courtForum: {
       en: 'Commercial Courts, Arbitral Tribunals, NCLT / NCLAT & High Court',
@@ -641,12 +687,22 @@ export const PRACTICE_AREAS: PracticeArea[] = [
           te: 'ఆర్బిట్రేషన్ చట్టం సెక్షన్ 34 కింద అవార్డు అందిన మూడు నెలలలోపు సవాలు చేయాలి (సరైన కారణం చూపితే గరిష్టంగా 30 రోజుల పొడిగింపు మాత్రమే సాధ్యం).',
         },
       },
+      {
+        question: {
+          en: 'Can interim protection be sought before an arbitral tribunal is constituted?',
+          te: 'ఆర్బిట్రల్ ట్రిబ్యునల్ ఏర్పడకముందే తాత్కాలిక రక్షణ కోరవచ్చా?',
+        },
+        answer: {
+          en: 'Yes. A party to an arbitration agreement may apply to a Commercial Court or High Court under Section 9 of the Arbitration and Conciliation Act for interim preservation measures.',
+          te: 'అవును. ఆర్బిట్రేషన్ ఒప్పందం ఉన్న పక్షం ట్రిబ్యునల్ ఏర్పడకముందు తాత్కాలిక రక్షణ కోసం సెక్షన్ 9 కింద కోర్టును ఆశ్రయించవచ్చు.',
+        },
+      },
     ],
     documentsToBring: [
       { en: 'Executed contracts, MOUs, work orders, and arbitration clauses', te: 'సంతకం చేసిన ఒప్పందాలు, MOUలు మరియు ఆర్బిట్రేషన్ నిబంధనలు' },
-      { en: 'Invoices, purchase orders, ledger statements, and correspondence', te: 'ఇన్‌వాయిస్‌లు, పర్చేజ్ ఆర్డర్లు, లెడ్జర్ స్టేట్‌మెంట్లు మరియు ఇమెయిల్స్' },
-      { en: 'Impugned Commercial Court order, Arbitral Award, or NCLT order', te: 'కమర్షియల్ కోర్టు ఉత్తర్వు, ఆర్బిట్రేషన్ అవార్డు లేదా NCLT ఉత్తర్వు' },
-      { en: 'Board resolution or authorisation letter for corporate entities', te: 'కంపెనీ తరపున బోర్డు తీర్మానం లేదా అధికార పత్రం' },
+      { en: 'Invoices, purchase orders, ledger statements, and formal email correspondence', te: 'ఇన్‌వాయిస్‌లు, పర్చేజ్ ఆర్డర్లు, లెడ్జర్ స్టేట్‌మెంట్లు మరియు ఇమెయిల్స్' },
+      { en: 'Impugned Commercial Court order, signed Arbitral Award, or NCLT order', te: 'కమర్షియల్ కోర్టు ఉత్తర్వు, సంతకం చేసిన ఆర్బిట్రేషన్ అవార్డు లేదా NCLT ఉత్తర్వు' },
+      { en: 'Board resolution, partnership deed, or authorisation letter for entities', te: 'కంపెనీ తరపున బోర్డు తీర్మానం, భాగస్వామ్య ఒప్పందం లేదా అధికార పత్రం' },
     ],
   },
   {
@@ -658,7 +714,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'ఎన్నికల పిటిషన్లు & ఎన్నికల చట్టం | అరుణ్ అల్లూరి, న్యాయవాది',
     },
     seoDescription: {
-      en: 'Information regarding election petitions under the Representation of the People Act and local body election laws in Telangana & AP.',
+      en: 'General information on election petitions under the Representation of the People Act and local body laws with Arun Alluri, Advocate in Hyderabad.',
       te: 'తెలంగాణ మరియు ఆంధ్రప్రదేశ్‌లలో ప్రజా ప్రాతినిధ్య చట్టం మరియు స్థానిక సంస్థల ఎన్నికల పిటిషన్ల గురించి సమాచారం.',
     },
     title: {
@@ -670,11 +726,13 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       te: 'ఎన్నికల ట్రిబ్యునల్స్ మరియు హైకోర్టు ముందు దాఖలు చేసే ఎన్నికల పిటిషన్లు.',
     },
     plainExplanation: {
-      en: 'Election challenges are governed by strict statutory rules on pleading, verification, security deposits, and tight limitation timelines (such as 45 days under the Representation of the People Act, 1951). We have assisted on election petitions and related interlocutory applications concerning nomination scrutiny, electoral rolls, and statutory compliance.',
-      te: 'ఎన్నికల పిటిషన్లు కఠినమైన చట్టపరమైన నిబంధనలు, ధృవీకరణలు మరియు స్వల్ప కాలపరిమితికి (ఉదాహరణకు ప్రజా ప్రాతినిధ్య చట్టం, 1951 కింద 45 రోజులు) లోబడి ఉంటాయి. నామినేషన్ల పరిశీలన, ఓటర్ల జాబితా మరియు ఎన్నికల నిబంధనల ఉల్లంఘనలకు సంబంధించిన ఎన్నికల పిటిషన్లలో పనిచేసిన అనుభవం ఉంది.',
+      en: 'Election challenges are governed by strict statutory frameworks under the Representation of the People Act, 1951 as well as state municipal, cooperative, and panchayat election statutes across Telangana and Andhra Pradesh. Unlike ordinary civil litigation, election petitions carry strict rules on verification of material facts, personal affidavits under Sections 81 to 83, mandatory security deposits, arraying of every necessary candidate, and non-extendable limitation periods such as 45 days from declaration of results.\n\nWork in this practice group—developed during internship and practice under senior counsel—covers reviewing Returning Officer rejection or acceptance orders, Form 26 asset, educational, and criminal antecedent disclosures, postal ballot and recount objections, statutory voter roll disputes, corrupt practice allegations, and preparing election petitions or interlocutory applications before designated High Court Election Benches and local body Election Tribunals.',
+      te: 'ఎన్నికల వివాదాలు ప్రజా ప్రాతినిధ్య చట్టం, 1951 మరియు తెలంగాణ, ఆంధ్రప్రదేశ్ రాష్ట్ర మున్సిపల్, సహకార, పంచాయతీ ఎన్నికల చట్టాల ప్రకారం కఠినమైన నియమాలకు లోబడి ఉంటాయి. సాధారణ సివిల్ కేసుల కంటే భిన్నంగా, ఎన్నికల పిటిషన్లలో అఫిడవిట్ ధృవీకరణ, సెక్షన్లు 81–83 నిబంధనలు, సెక్యూరిటీ డిపాజిట్, అవసరమైన ప్రతివాదులను చేర్చడం మరియు ఫలితాల ప్రకటన నుండి 45 రోజుల వంటి కఠిన కాలపరిమితులు ఉంటాయి.\n\nసీనియర్ న్యాయవాది మార్గదర్శకత్వంలో పొందిన అనుభవంతో రిటర్నింగ్ ఆఫీసర్ ఉత్తర్వుల పరిశీలన, ఫారమ్ 26 అఫిడవిట్ తనిఖీ, ఓటర్ల జాబితా వివాదాలు, ఓట్ల లెక్కింపు అభ్యంతరాలు మరియు హైకోర్టు ఎన్నికల ధర్మాసనం లేదా స్థానిక సంస్థల ఎన్నికల ట్రిబ్యునల్స్ ముందు పిటిషన్ల తయారీలో సహాయం అందిస్తారు.',
     },
     subMatters: [
-      { en: 'Election petitions (Assembly / Parliamentary & local body election challenges)', te: 'ఎన్నికల పిటిషన్లు (అసెంబ్లీ / పార్లమెంటు & స్థానిక సంస్థల ఎన్నికల వివాదాలు)' },
+      { en: 'Assembly and Parliamentary election petitions before High Court Election Benches', te: 'హైకోర్టు ఎన్నికల ధర్మాసనం ముందు అసెంబ్లీ మరియు పార్లమెంటు ఎన్నికల పిటిషన్లు' },
+      { en: 'Municipal, ZPTC / MPTC, and Gram Panchayat election challenges before Tribunals', te: 'ఎన్నికల ట్రిబ్యునల్స్ ముందు మున్సిపల్ మరియు పంచాయతీ ఎన్నికల వివాదాలు' },
+      { en: 'Nomination scrutiny objections, Form 26 affidavit checks, and interlocutory applications', te: 'నామినేషన్ పరిశీలన అభ్యంతరాలు మరియు ఫారమ్ 26 అఫిడవిట్ చట్టపరమైన అంశాలు' },
     ],
     courtForum: {
       en: 'High Court (Designated Election Bench) & Election Tribunals',
@@ -691,11 +749,31 @@ export const PRACTICE_AREAS: PracticeArea[] = [
           te: 'ప్రజా ప్రాతినిధ్య చట్టం సెక్షన్లు 81–83 నిబంధనలను కోర్టులు కఠినంగా అమలు చేస్తాయి. అఫిడవిట్ లోపాలు, సంతకాల లోపాలు లేదా గడువు దాటిన తర్వాత ఫైలింగ్‌ను సాధారణంగా తర్వాత సరిదిద్దలేరు.',
         },
       },
+      {
+        question: {
+          en: 'What is the limitation period to challenge an Assembly or Parliamentary election?',
+          te: 'అసెంబ్లీ లేదా పార్లమెంటు ఎన్నికల ఫలితాన్ని సవాలు చేయడానికి గడువు ఎంత?',
+        },
+        answer: {
+          en: 'Under Section 81 of the Representation of the People Act, 1951, an election petition must be presented within 45 days from the date of election of the returned candidate.',
+          te: 'ప్రజా ప్రాతినిధ్య చట్టం, 1951 సెక్షన్ 81 ప్రకారం విజేత అభ్యర్థి ఎన్నిక తేదీ నుండి 45 రోజులలోపు ఎన్నికల పిటిషన్ దాఖలు చేయాలి.',
+        },
+      },
+      {
+        question: {
+          en: 'Can rejected nomination papers be challenged during or after the election?',
+          te: 'తిరస్కరించబడిన నామినేషన్ పత్రాలను ఎప్పుడు సవాలు చేయవచ్చు?',
+        },
+        answer: {
+          en: 'Under Article 329(b) of the Constitution, once the election process begins, improper rejection or acceptance of a nomination paper is ordinarily questioned through an election petition after the declaration of results.',
+          te: 'రాజ్యాంగంలోని ఆర్టికల్ 329(b) ప్రకారం, ఎన్నికల ప్రక్రియ ప్రారంభమైన తర్వాత నామినేషన్ అంశాలను సాధారణంగా ఫలితాల ప్రకటన అనంతరం ఎన్నికల పిటిషన్ ద్వారా సవాలు చేస్తారు.',
+        },
+      },
     ],
     documentsToBring: [
-      { en: 'Gazette notification of election result and declaration form', te: 'ఎన్నికల ఫలితాల గెజిట్ నోటిఫికేషన్ మరియు డిక్లరేషన్ ఫారమ్' },
+      { en: 'Official Gazette notification of election result and Form 21C / 21E declaration', te: 'ఎన్నికల ఫలితాల గెజిట్ నోటిఫికేషన్ మరియు డిక్లరేషన్ ఫారమ్' },
       { en: 'Copies of nomination papers, Form 26 affidavit, and Returning Officer orders', te: 'నామినేషన్ పత్రాలు, ఫారమ్ 26 అఫిడవిట్ మరియు రిటర్నింగ్ ఆఫీసర్ ఉత్తర్వులు' },
-      { en: 'Contemporaneous written objections filed before the Returning Officer', te: 'రిటర్నింగ్ ఆఫీసర్ ముందు దాఖలు చేసిన రాతపూర్వక అభ్యంతరాలు' },
+      { en: 'Contemporaneous written objections and postal / counting agent records', te: 'రిటర్నింగ్ ఆఫీసర్ ముందు దాఖలు చేసిన రాతపూర్వక అభ్యంతరాలు మరియు కౌంటింగ్ రికార్డులు' },
     ],
   },
 ];
@@ -713,6 +791,10 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     summary: {
       en: 'A plain-language overview of pre-arrest bail under Indian criminal procedure, what courts consider, and why documents matter early.',
       te: 'భారతీయ క్రిమినల్ ప్రక్రియలో అరెస్టుకు ముందు బెయిల్ ఎలా పనిచేస్తుంది, కోర్టు ఏ అంశాలను పరిశీలిస్తుంది మరియు పత్రాల ప్రాముఖ్యత ఏమిటో సులభమైన వివరణ.',
+    },
+    seoDescription: {
+      en: 'Plain-language explainer by Arun Alluri, Advocate in Hyderabad on anticipatory bail under BNSS Section 482, court factors, and required documents.',
+      te: 'ముందస్తు బెయిల్ గురించి హైదరాబాద్ న్యాయవాది అరుణ్ అల్లూరి అందించే సాధారణ సమాచార వివరణ.',
     },
     paragraphs: [
       {
@@ -756,6 +838,10 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       en: 'Understanding the procedural stages in Family Courts for mutual consent petitions versus contested divorce cases.',
       te: 'ఫ్యామిలీ కోర్టులలో పరస్పర అంగీకార విడాకులు మరియు వివాదాస్పద విడాకుల దశలు, సమయ వ్యవధిని అర్థం చేసుకోవడం.',
     },
+    seoDescription: {
+      en: 'Overview by Arun Alluri, Advocate in Hyderabad explaining Family Court stages for mutual consent divorce and contested matrimonial cases in India.',
+      te: 'ఫ్యామిలీ కోర్టు విడాకుల ప్రక్రియ దశల గురించి హైదరాబాద్ న్యాయవాది అరుణ్ అల్లూరి అందించే సాధారణ సమాచారం.',
+    },
     paragraphs: [
       {
         en: 'The duration of a divorce proceeding depends primarily on whether both spouses agree to separate amicably (mutual consent) or whether one spouse files a contested petition on statutory grounds. No advocate can promise a fixed completion date, because timelines depend on court dockets, mediation outcomes, and service of notice.',
@@ -795,8 +881,12 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       te: 'రిట్ పిటిషన్ అంటే ఏమిటి మరియు పౌరులు హైకోర్టును ఎప్పుడు ఆశ్రయిస్తారు?',
     },
     summary: {
-      en: 'How Article 226 empowers the High Court to review unlawful government actions, inaction on representations, and denial of fair hearing.',
+      en: 'How Article 226 authorizes the High Court to review unlawful government actions, inaction on representations, and denial of fair hearing.',
       te: 'ప్రభుత్వ లేదా అధికారుల చట్టవిరుద్ధమైన చర్యలపై ఆర్టికల్ 226 కింద హైకోర్టు ఎలా సమీక్షిస్తుందో సులభమైన అవగాహన.',
+    },
+    seoDescription: {
+      en: 'Informational guide by Arun Alluri, Advocate in Hyderabad explaining Article 226 writ petitions, Mandamus, Certiorari, and High Court procedures.',
+      te: 'ఆర్టికల్ 226 రిట్ పిటిషన్ల గురించి హైదరాబాద్ న్యాయవాది అరుణ్ అల్లూరి అందించే సాధారణ సమాచారం.',
     },
     paragraphs: [
       {
@@ -1067,7 +1157,7 @@ export const LEGAL_DOCUMENTS = {
       {
         heading: { en: '1. Information You Provide', te: '1. మీరు అందించే సమాచారం' },
         body: {
-          en: 'When you submit a consultation inquiry, booking form, or WhatsApp message, we collect only the details you voluntarily provide—such as your name, phone number, preferred language, and a brief summary of your matter—solely to respond to your request and schedule a consultation.',
+          en: 'When you submit a consultation inquiry, booking form, or WhatsApp message, chambers collect only the details you voluntarily provide—such as your name, phone number, preferred language, and a brief summary of your matter—solely to respond to your request and schedule a consultation.',
           te: 'మీరు సంప్రదింపు ఫారమ్ లేదా వాట్సాప్ ద్వారా వివరాలను పంపినప్పుడు, మీ పేరు, ఫోన్ నంబర్ మరియు మీ విషయానికి సంబంధించిన క్లుప్త సమాచారం మాత్రమే మేము స్వీకరిస్తాము. ఇది మీకు స్పందించడానికి మరియు అపాయింట్‌మెంట్ ఏర్పాటు చేయడానికి మాత్రమే ఉపయోగించబడుతుంది.',
         },
       },
@@ -1513,7 +1603,7 @@ export const LEGAL_GLOSSARY: LegalGlossaryTerm[] = [
     },
     statuteRef: 'Order III CPC · Bar Rules',
     definition: {
-      en: 'A written authorization signed by a litigant empowering a duly enrolled Advocate to appear, plead, and act on their behalf before a specific court or tribunal.',
+      en: 'A written authorization signed by a litigant authorizing a duly enrolled Advocate to appear, plead, and act on their behalf before a specific court or tribunal.',
       te: 'నిర్దిష్ట కోర్టు లేదా ట్రిబ్యునల్ ముందు తమ తరఫున వాదించడానికి మరియు ప్రాతినిధ్యం వహించడానికి న్యాయవాదికి కక్షిదారు ఇచ్చే వ్రాతపూర్వక అధికారం.',
     },
   },

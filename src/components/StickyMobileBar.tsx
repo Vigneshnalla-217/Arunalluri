@@ -12,7 +12,7 @@ export const StickyMobileBar: React.FC = () => {
     <div
       role="region"
       aria-label="Quick Contact Actions"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#0B1526]/95 backdrop-blur-md border-t border-[#0F1E36]/15 dark:border-[#B5945B]/35 px-2.5 py-1.5"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#0B1526] border-t border-[#0F1E36]/15 dark:border-[#B5945B]/35 px-2.5 py-1.5"
     >
       <div className="grid grid-cols-3 gap-2">
         <a

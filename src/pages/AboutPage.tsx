@@ -13,8 +13,8 @@ export const AboutPage: React.FC = () => {
   const revealRef = useAutoReveal(lang);
 
   return (
-    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-20 overflow-x-clip">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-14">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-10 sm:py-16 overflow-x-clip">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Profile Overview */}
         <section className="print-hide-when-chamber grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start bg-white dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-10">
           <div className="lg:col-span-5">
@@ -84,7 +84,7 @@ export const AboutPage: React.FC = () => {
             <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <AppLink
                 to="/contact#booking-form"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#0F1E36] dark:bg-[#B5945B] text-white dark:text-[#0B1526] text-sm font-semibold hover:bg-[#162B4A] dark:hover:bg-[#C6A770] transition-colors cursor-pointer text-center"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#B5945B] text-[#0F1E36] text-sm font-bold hover:bg-[#C6A770] transition-colors cursor-pointer text-center"
               >
                 <span>{pickText(UI_COPY.nav.bookConsultation, lang)}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -114,7 +114,7 @@ export const AboutPage: React.FC = () => {
               <li key={area.id}>
                 <AppLink
                   to={`/${area.slug}`}
-                  className="w-full py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F8F8F6] dark:hover:bg-[#0B1526]/60 px-2 transition-colors cursor-pointer"
+                  className="w-full py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F9F7F2] dark:hover:bg-[#0B1526]/60 px-2 transition-colors cursor-pointer"
                 >
                   <div className="min-w-0">
                     <p className="font-mono-tabular text-xs text-[#7A5E2E] dark:text-[#B5945B]">

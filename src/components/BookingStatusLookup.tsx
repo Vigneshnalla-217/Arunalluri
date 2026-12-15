@@ -20,22 +20,22 @@ const STATUS_BADGE: Record<
   new: {
     en: 'Received · Pending Review',
     te: 'నమోదు అయింది · సమీక్షలో ఉంది',
-    classes: 'bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-800',
+    classes: 'bg-[#F9F7F2] text-[#0F1E36] border-[#0F1E36]/25 dark:bg-[#11213A] dark:text-[#F9F7F2] dark:border-[#B5945B]/45',
   },
   reviewed: {
     en: 'Reviewed by Chambers',
     te: 'ఛాంబర్ ద్వారా సమీక్షించబడింది',
-    classes: 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800',
+    classes: 'bg-[#F9F7F2] text-[#7A5E2E] border-[#B5945B] dark:bg-[#142744] dark:text-[#B5945B] dark:border-[#B5945B]',
   },
   scheduled: {
     en: 'Consultation Scheduled',
     te: 'సంప్రదింపు సమయం ఖరారైంది',
-    classes: 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-800',
+    classes: 'bg-[#0F1E36] text-[#F9F7F2] border-[#B5945B] dark:bg-[#B5945B] dark:text-[#0F1E36] dark:border-[#B5945B]',
   },
   closed: {
     en: 'Completed / Closed',
     te: 'పూర్తయింది / మూసివేయబడింది',
-    classes: 'bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
+    classes: 'bg-[#F9F7F2] text-[#334155] border-[#0F1E36]/15 dark:bg-[#0B1526] dark:text-slate-300 dark:border-[#243A57]',
   },
 };
 
@@ -91,6 +91,15 @@ export const BookingStatusLookup: React.FC = () => {
         error?: string;
       };
 
+      if (res.status === 429) {
+        setError(
+          lang === 'te'
+            ? 'ఈ పరికరం నుండి చాలా స్థితి తనిఖీ అభ్యర్థనలు వచ్చాయి. దయచేసి ఒక నిమిషం ఆగి మళ్లీ ప్రయత్నించండి లేదా +91 8790274174 కు కాల్ చేయండి.'
+            : 'Too many status lookup requests right now. Please wait a minute and try again, or call +91 8790274174.'
+        );
+        return;
+      }
+
       if (!res.ok || !data.ok || !data.consultation) {
         setError(
           data.error ||
@@ -117,7 +126,7 @@ export const BookingStatusLookup: React.FC = () => {
   return (
     <div
       id="check-status"
-      className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-5 sm:p-7 space-y-5 shadow-sm"
+      className="bg-white dark:bg-[#11213A] border border-[#E6E1D6] dark:border-[#243A57] rounded-lg p-5 sm:p-7 space-y-5"
     >
       <div className="space-y-1.5 border-b border-[#E6E1D6] dark:border-[#243A57] pb-4">
         <p className="text-xs font-mono-tabular font-semibold text-[#7A5E2E] dark:text-[#B5945B] uppercase tracking-wider">

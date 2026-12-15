@@ -18,7 +18,7 @@ export const ContactPage: React.FC = () => {
   const revealRef = useAutoReveal(lang);
 
   return (
-    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-20 overflow-x-clip">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-10 sm:py-16 overflow-x-clip">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
         <header className="space-y-2 border-b border-[#B5945B]/45 pb-6 max-w-3xl">
           <p className="font-mono-tabular text-xs font-semibold text-[#7A5E2E] dark:text-[#B5945B]">
@@ -37,7 +37,7 @@ export const ContactPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct Channels + Google Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#F8F8F6] dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-6 space-y-5">
+            <div className="bg-[#F9F7F2] dark:bg-[#11213A] border border-[#0F1E36]/12 dark:border-[#B5945B]/25 rounded-lg p-5 sm:p-6 space-y-5">
               <h2 className="font-serif-display text-2xl font-semibold text-[#0F1E36] dark:text-white">
                 {lang === 'te' ? 'నేరుగా సంప్రదించండి' : 'Direct Chamber Contact'}
               </h2>

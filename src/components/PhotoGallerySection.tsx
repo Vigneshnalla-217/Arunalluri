@@ -85,6 +85,10 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
   const [editError, setEditError] = useState<string | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
 
+  // Confirm Delete state (authorized admins only)
+  const [pendingDeletePhoto, setPendingDeletePhoto] = useState<GalleryPhoto | null>(null);
+  const [isDeletingPhoto, setIsDeletingPhoto] = useState(false);
+
   useEffect(() => {
     const unsubscribe = subscribePublicGallery((photos, hiddenIds) => {
       setManagedPhotos(photos);
@@ -114,22 +118,24 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
   const hasHiddenDefaults = hiddenDefaultIds.length > 0;
 
   useEffect(() => {
-    if (lightboxIndex === null && !showPostModal && !editingPhoto) return;
+    if (lightboxIndex === null && !showPostModal && !editingPhoto && !pendingDeletePhoto) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (editingPhoto) {
+        if (pendingDeletePhoto) {
+          if (!isDeletingPhoto) setPendingDeletePhoto(null);
+        } else if (editingPhoto) {
           setEditingPhoto(null);
         } else if (showPostModal) {
           setShowPostModal(false);
         } else {
           setLightboxIndex(null);
         }
-      } else if (lightboxIndex !== null && e.key === 'ArrowRight') {
+      } else if (lightboxIndex !== null && !pendingDeletePhoto && e.key === 'ArrowRight') {
         setLightboxIndex((prev) =>
           prev === null ? null : (prev + 1) % Math.max(displayedPhotos.length, 1)
         );
-      } else if (lightboxIndex !== null && e.key === 'ArrowLeft') {
+      } else if (lightboxIndex !== null && !pendingDeletePhoto && e.key === 'ArrowLeft') {
         setLightboxIndex((prev) =>
           prev === null
             ? null
@@ -141,7 +147,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIndex, displayedPhotos.length, showPostModal, editingPhoto]);
+  }, [lightboxIndex, displayedPhotos.length, showPostModal, editingPhoto, pendingDeletePhoto, isDeletingPhoto]);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormError(null);
@@ -346,18 +352,22 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
   };
 
   const handleDeletePhoto = async (photo: GalleryPhoto) => {
-    if (!isAdmin) return;
+    if (!isAdmin || isDeletingPhoto) return;
     setActionBanner(null);
+    setIsDeletingPhoto(true);
     try {
       const token = await getAdminIdToken();
       if (!token) {
         throw new Error('Administrator authorization session expired.');
       }
       await adminDeleteGalleryPhoto(photo, token);
+      setPendingDeletePhoto(null);
       setLightboxIndex(null);
       setActionBanner(lang === 'te' ? 'ఫోటో గ్యాలరీ నుండి తొలగించబడింది.' : 'Photo removed from gallery.');
     } catch (err) {
       setActionBanner(err instanceof Error ? err.message : 'Failed to remove photo.');
+    } finally {
+      setIsDeletingPhoto(false);
     }
   };
 
@@ -558,12 +568,8 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                       />
                     )}
 
-                    {/* Subtle Editorial Gradient Overlay */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B1526]/85 via-[#0B1526]/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"
-                    />
-                    <div className="pointer-events-none absolute bottom-3 left-3 right-12">
+                    {/* Category & Date Caption Strip */}
+                    <div className="bg-[#0F1E36] px-3 py-2 border-t border-[#B5945B]/30">
                       <p className="text-[11px] font-mono-tabular text-[#B5945B]">
                         {photo.category} · {photo.createdAt}
                       </p>
@@ -589,7 +595,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          void handleDeletePhoto(photo);
+                          setPendingDeletePhoto(photo);
                         }}
                         title={lang === 'te' ? 'ఫోటో తొలగించండి' : 'Remove photo'}
                         aria-label={`Remove ${photo.title}`}
@@ -647,7 +653,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
           aria-modal="true"
           aria-label={currentLightboxPhoto.title}
           onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-50 bg-[#0B1526]/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0B1526]/90 flex items-center justify-center p-2 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -673,7 +679,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                 );
               }
             }}
-            className="relative w-full max-w-4xl bg-white dark:bg-[#11213A] border border-[#B5945B]/60 rounded-xl overflow-hidden shadow-2xl my-auto max-h-[88dvh] flex flex-col"
+            className="relative w-full max-w-4xl bg-white dark:bg-[#11213A] border border-[#B5945B] rounded-xl overflow-hidden my-auto max-h-[88dvh] flex flex-col"
           >
             <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 bg-[#0F1E36] text-white border-b border-[#B5945B]/40 shrink-0">
               <p className="text-xs font-mono-tabular text-[#B5945B] truncate">
@@ -760,7 +766,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                   </button>
                   <button
                     type="button"
-                    onClick={() => void handleDeletePhoto(currentLightboxPhoto)}
+                    onClick={() => setPendingDeletePhoto(currentLightboxPhoto)}
                     className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#6B1D1D]/40 text-xs font-semibold text-[#6B1D1D] dark:text-rose-200 hover:bg-[#F9F7F2] dark:hover:bg-[#6B1D1D]/30 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -779,9 +785,9 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
           role="dialog"
           aria-modal="true"
           aria-labelledby="post-photo-title"
-          className="fixed inset-0 z-50 bg-[#0B1526]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0B1526]/85 flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
         >
-          <div className="w-full max-w-lg bg-white dark:bg-[#11213A] border border-[#B5945B]/70 rounded-xl shadow-2xl overflow-hidden my-auto max-h-[88dvh] flex flex-col">
+          <div className="w-full max-w-lg bg-white dark:bg-[#11213A] border border-[#B5945B] rounded-xl overflow-hidden my-auto max-h-[88dvh] flex flex-col">
             <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0F1E36] text-white border-b border-[#B5945B]/40 flex items-center justify-between gap-3 shrink-0">
               <div className="min-w-0">
                 <h3
@@ -1012,9 +1018,9 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-photo-title"
-          className="fixed inset-0 z-50 bg-[#0B1526]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0B1526]/85 flex items-center justify-center p-3 sm:p-4 pb-20 md:pb-4 overflow-y-auto"
         >
-          <div className="w-full max-w-md bg-white dark:bg-[#11213A] border border-[#B5945B]/70 rounded-xl shadow-2xl overflow-hidden my-auto max-h-[88dvh] flex flex-col">
+          <div className="w-full max-w-md bg-white dark:bg-[#11213A] border border-[#B5945B] rounded-xl overflow-hidden my-auto max-h-[88dvh] flex flex-col">
             <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0F1E36] text-white border-b border-[#B5945B]/40 flex items-center justify-between shrink-0">
               <h3 id="edit-photo-title" className="font-serif-display text-lg sm:text-xl font-semibold">
                 {lang === 'te' ? 'ఫోటో వివరాలు సవరించండి' : 'Edit Photo Title & Description'}
@@ -1115,6 +1121,77 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ maxIte
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Confirm Delete Photo Modal (Authorized Admins Only) */}
+      {isAdmin && pendingDeletePhoto && (
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="gallery-confirm-delete-title"
+          aria-describedby="gallery-confirm-delete-desc"
+          className="fixed inset-0 z-[60] bg-[#0B1526]/85 flex items-center justify-center p-4"
+          onClick={() => {
+            if (!isDeletingPhoto) setPendingDeletePhoto(null);
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-[#F9F7F2] dark:bg-[#11213A] border border-[#B5945B] rounded-xl overflow-hidden"
+          >
+            <div className="px-5 py-4 bg-[#0F1E36] text-white border-b border-[#B5945B]/40 flex items-center justify-between gap-2">
+              <h3 id="gallery-confirm-delete-title" className="font-serif-display text-lg font-semibold">
+                {lang === 'te' ? 'ఫోటో తొలగింపు నిర్ధారణ' : 'Confirm Deletion'}
+              </h3>
+              <button
+                type="button"
+                disabled={isDeletingPhoto}
+                onClick={() => setPendingDeletePhoto(null)}
+                aria-label="Close delete confirmation"
+                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded text-slate-300 hover:text-white cursor-pointer disabled:opacity-50"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 space-y-4">
+              <p
+                id="gallery-confirm-delete-desc"
+                className="text-sm text-[#0F1E36] dark:text-slate-200 leading-relaxed"
+              >
+                {lang === 'te'
+                  ? `మీరు "${pendingDeletePhoto.title}" ఫోటోను గ్యాలరీ నుండి శాశ్వతంగా తొలగించాలనుకుంటున్నారా?`
+                  : `Are you sure you want to remove "${pendingDeletePhoto.title}" from the chambers gallery?`}
+              </p>
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5 pt-2 border-t border-[#E6E1D6] dark:border-[#243A57]">
+                <button
+                  type="button"
+                  disabled={isDeletingPhoto}
+                  onClick={() => setPendingDeletePhoto(null)}
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md border border-[#E6E1D6] dark:border-[#243A57] bg-white dark:bg-[#0B1526] text-xs font-semibold text-[#0F1E36] dark:text-slate-200 hover:border-[#B5945B] cursor-pointer disabled:opacity-50"
+                >
+                  {lang === 'te' ? 'రద్దు చేయండి' : 'Cancel'}
+                </button>
+                <button
+                  type="button"
+                  disabled={isDeletingPhoto}
+                  onClick={() => void handleDeletePhoto(pendingDeletePhoto)}
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-[#6B1D1D] hover:bg-[#822525] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                >
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>
+                    {isDeletingPhoto
+                      ? lang === 'te'
+                        ? 'తొలగిస్తోంది...'
+                        : 'Removing...'
+                      : lang === 'te'
+                        ? 'తొలగించండి'
+                        : 'Confirm Delete'}
+                  </span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

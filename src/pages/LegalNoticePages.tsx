@@ -12,7 +12,7 @@ export const LegalNoticePage: React.FC<{ type: 'privacy' | 'terms' }> = ({ type 
   const revealRef = useAutoReveal(`${type}-${lang}`);
 
   return (
-    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-12 sm:py-16 overflow-x-clip">
+    <div ref={revealRef} className="bg-white dark:bg-[#0B1526] py-10 sm:py-16 overflow-x-clip">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <AppLink
           to="/"

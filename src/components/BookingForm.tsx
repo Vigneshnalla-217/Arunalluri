@@ -300,6 +300,14 @@ export const BookingForm: React.FC = () => {
         error?: string;
       };
 
+      if (res.status === 429) {
+        throw new Error(
+          lang === 'te'
+            ? 'ఈ పరికరం నుండి చాలా సంప్రదింపు అభ్యర్థనలు వచ్చాయి. దయచేసి ఒక నిమిషం ఆగి మళ్లీ ప్రయత్నించండి లేదా +91 8790274174 కు కాల్ చేయండి.'
+            : 'Too many consultation requests from this device right now. Please wait a minute and try again, or call +91 8790274174.'
+        );
+      }
+
       if (!res.ok || !payload.ok || !payload.referenceCode) {
         throw new Error(
           payload.error ||

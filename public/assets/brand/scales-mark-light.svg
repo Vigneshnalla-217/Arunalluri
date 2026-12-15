@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <!-- Pillar, Crossbar & Base -->
+  <rect x="122" y="40" width="12" height="190" rx="6" fill="#FFFFFF" />
+  <rect x="30" y="66" width="196" height="12" rx="6" fill="#FFFFFF" />
+  <rect x="74" y="228" width="108" height="13" rx="6.5" fill="#FFFFFF" />
+  <!-- Top Finial Orb -->
+  <circle cx="128" cy="27" r="13.5" fill="#B4945B" />
+  <!-- Left Scale Pan -->
+  <path d="M35 73 L9 152 H61 Z" stroke="#B4945B" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M1 151 H69 C60 183 10 183 1 151 Z" fill="#B4945B" />
+  <!-- Right Scale Pan -->
+  <path d="M221 73 L195 152 H247 Z" stroke="#B4945B" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M187 151 H255 C246 183 196 183 187 151 Z" fill="#B4945B" />
+</svg>
